@@ -9,23 +9,26 @@ using namespace std;
 
 #define SYSTEMTIME clock_t
 
- 
+#ifndef TEST_MODE
 void OnMult(int m_ar, int m_br) 
 {
-	
+	double *phc;
+	phc = (double *)malloc((m_ar * m_ar) * sizeof(double));
+# else
+void OnMult(int m_ar, int m_br, double* phc) {
+#endif
 	SYSTEMTIME Time1, Time2;
 	
 	char st[100];
 	double temp;
 	int i, j, k;
 
-	double *pha, *phb, *phc;
+	double *pha, *phb;
 	
 
 		
     pha = (double *)malloc((m_ar * m_ar) * sizeof(double));
 	phb = (double *)malloc((m_ar * m_ar) * sizeof(double));
-	phc = (double *)malloc((m_ar * m_ar) * sizeof(double));
 
 	for(i=0; i<m_ar; i++)
 		for(j=0; j<m_ar; j++)
@@ -67,27 +70,289 @@ void OnMult(int m_ar, int m_br)
 
     free(pha);
     free(phb);
+
+#ifndef TEST_MODE
     free(phc);
-	
-	
+#endif
 }
 
 // add code here for line x line matriz multiplication
-void OnMultLine(int m_ar, int m_br)
-{
-    
-    
+#ifndef TEST_MODE
+void OnMultLine(int matrix_a_size, int matrix_b_size) {
+	double *matrix_c_pointer;
+	matrix_c_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+#else
+void OnMultLine(int matrix_a_size, int matrix_b_size, double* matrix_c_pointer) {
+#endif
+
+	SYSTEMTIME Time1, Time2;
+	
+	char st[100];
+	double temp;
+	int i, j, k;
+
+	double *matrix_a_pointer, *matrix_b_pointer;
+	
+    matrix_a_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+	matrix_b_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+
+	for(i=0; i<matrix_a_size; i++)
+		for(j=0; j<matrix_a_size; j++)
+			matrix_a_pointer[i*matrix_a_size + j] = (double)1.0;
+
+	for(i=0; i<matrix_b_size; i++)
+		for(j=0; j<matrix_b_size; j++)
+			matrix_b_pointer[i*matrix_b_size + j] = (double)(i+1);
+
+	for (i = 0; i < matrix_a_size; i++) {
+		for (j = 0; j < matrix_a_size; j++) {
+			matrix_c_pointer[i*matrix_a_size + j] = (double) 0;
+		}
+	}
+
+	int matrix_a_line;
+	int matrix_a_column;
+	int matrix_b_column;
+	int current_matrix_a_line_start_index;
+
+    Time1 = clock();
+	// start of algorithm
+
+	// for each line in matrix a
+	for(matrix_a_line = 0; matrix_a_line < matrix_a_size; matrix_a_line++) {
+		// for each column in matrix a (we effectively have selected a specific element of the a matrix by having a line and column index of the matrix a)
+		for (matrix_a_column = 0; matrix_a_column < matrix_a_size; matrix_a_column++) {
+			current_matrix_a_line_start_index = matrix_a_line * matrix_a_size; // so we don't have to calculate it multiple times
+			// for each column in matrix b (we are going to use the same line as matrix a so we only need to iterate over each column of b, to get each element)
+			for (matrix_b_column = 0; matrix_b_column < matrix_a_size; matrix_b_column++) {
+				// instead of relying on a temp variable to accumulate the values, we accumulate them directly in the result matrix (matrix c)
+				// matrix_c[i, j] += matrix_a[i, k] * matrix_b[k, j]
+				matrix_c_pointer[current_matrix_a_line_start_index + matrix_b_column] += matrix_a_pointer[current_matrix_a_line_start_index + matrix_a_column] * matrix_b_pointer[(matrix_a_column * matrix_a_size)+ matrix_b_column];
+			}
+		}
+	}
+
+	// end of algorithm
+    Time2 = clock();
+	sprintf(st, "Time: %3.3f seconds\n", (double)(Time2 - Time1) / CLOCKS_PER_SEC);
+	cout << st;
+
+	// display 10 elements of the result matrix tto verify correctness
+	cout << "Result matrix: " << endl;
+	for(i=0; i<1; i++)
+	{	for(j=0; j<min(10,matrix_b_size); j++)
+			cout << matrix_c_pointer[j] << " ";
+	}
+	cout << endl;
+
+    free(matrix_a_pointer);
+    free(matrix_b_pointer);
+
+#ifndef TEST_MODE
+    free(matrix_c_pointer);    
+#endif
 }
 
 // add code here for block x block matriz multiplication
-void OnMultBlock(int m_ar, int m_br, int bkSize)
-{
-    
-    
+#ifndef TEST_MODE
+void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize) {
+	double *matrix_c_pointer;
+	matrix_c_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+#else
+void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matrix_c_pointer) {
+#endif
+    SYSTEMTIME Time1, Time2;
+	
+	char st[100];
+	double temp;
+	int i, j, k;
+
+	double *matrix_a_pointer, *matrix_b_pointer;
+	
+    matrix_a_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+	matrix_b_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+
+	for(i=0; i<matrix_a_size; i++)
+		for(j=0; j<matrix_a_size; j++)
+			matrix_a_pointer[i*matrix_a_size + j] = (double)1.0;
+
+	for(i=0; i<matrix_b_size; i++)
+		for(j=0; j<matrix_b_size; j++)
+			matrix_b_pointer[i*matrix_b_size + j] = (double)(i+1);
+
+	for (i = 0; i < matrix_a_size; i++) {
+		for (j = 0; j < matrix_a_size; j++) {
+			matrix_c_pointer[i*matrix_a_size + j] = (double) 0;
+		}
+	}
+
+	int matrix_a_line;
+	int matrix_a_column;
+	int matrix_b_column;
+	int current_matrix_a_line_start_index;
+
+    Time1 = clock();
+	// start of algorithm
+
+
+
+
+
+
+	// end of algorithm
+    Time2 = clock();
+	sprintf(st, "Time: %3.3f seconds\n", (double)(Time2 - Time1) / CLOCKS_PER_SEC);
+	cout << st;
+
+	// display 10 elements of the result matrix tto verify correctness
+	cout << "Result matrix: " << endl;
+	for(i=0; i<1; i++)
+	{	for(j=0; j<min(10,matrix_b_size); j++)
+			cout << matrix_c_pointer[j] << " ";
+	}
+	cout << endl;
+
+    free(matrix_a_pointer);
+    free(matrix_b_pointer);
+
+#ifndef TEST_MODE
+    free(matrix_c_pointer);
+#endif
 }
 
+#ifndef TEST_MODE
+void OnMultMultiCore(int matrix_a_size, int matrix_b_size) {
+	double *matrix_c_pointer;
+	matrix_c_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+#else
+void OnMultMultiCore(int matrix_a_size, int matrix_b_size, double *matrix_c_pointer) {
+#endif
+	SYSTEMTIME Time1, Time2;
+	
+	char st[100];
+	double temp;
+	int i, j, k;
+
+	double *matrix_a_pointer, *matrix_b_pointer;
+	
+    matrix_a_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+	matrix_b_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+
+	for(i=0; i<matrix_a_size; i++)
+		for(j=0; j<matrix_a_size; j++)
+			matrix_a_pointer[i*matrix_a_size + j] = (double)1.0;
+
+	for(i=0; i<matrix_b_size; i++)
+		for(j=0; j<matrix_b_size; j++)
+			matrix_b_pointer[i*matrix_b_size + j] = (double)(i+1);
+
+	for (i = 0; i < matrix_a_size; i++) {
+		for (j = 0; j < matrix_a_size; j++) {
+			matrix_c_pointer[i*matrix_a_size + j] = (double) 0;
+		}
+	}
+
+	int matrix_a_line;
+	int matrix_a_column;
+	int matrix_b_column;
+	int current_matrix_a_line_start_index;
+
+    Time1 = clock();
+	// start of algorithm
+
+	
 
 
+
+
+	// end of algorithm
+    Time2 = clock();
+	sprintf(st, "Time: %3.3f seconds\n", (double)(Time2 - Time1) / CLOCKS_PER_SEC);
+	cout << st;
+
+	// display 10 elements of the result matrix tto verify correctness
+	cout << "Result matrix: " << endl;
+	for(i=0; i<1; i++)
+	{	for(j=0; j<min(10,matrix_b_size); j++)
+			cout << matrix_c_pointer[j] << " ";
+	}
+	cout << endl;
+
+    free(matrix_a_pointer);
+    free(matrix_b_pointer);
+
+#ifndef TEST_MODE
+    free(matrix_c_pointer);    
+#endif
+}
+
+#ifndef TEST_MODE
+void OnMultLineMultiCore(int matrix_a_size, int matrix_b_size) {
+	double *matrix_c_pointer;
+	matrix_c_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+#else
+void OnMultLineMultiCore(int matrix_a_size, int matrix_b_size, double *matrix_c_pointer) {
+#endif
+	SYSTEMTIME Time1, Time2;
+	
+	char st[100];
+	double temp;
+	int i, j, k;
+
+	double *matrix_a_pointer, *matrix_b_pointer;
+	
+    matrix_a_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+	matrix_b_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+
+	for(i=0; i<matrix_a_size; i++)
+		for(j=0; j<matrix_a_size; j++)
+			matrix_a_pointer[i*matrix_a_size + j] = (double)1.0;
+
+	for(i=0; i<matrix_b_size; i++)
+		for(j=0; j<matrix_b_size; j++)
+			matrix_b_pointer[i*matrix_b_size + j] = (double)(i+1);
+
+	for (i = 0; i < matrix_a_size; i++) {
+		for (j = 0; j < matrix_a_size; j++) {
+			matrix_c_pointer[i*matrix_a_size + j] = (double) 0;
+		}
+	}
+
+	int matrix_a_line;
+	int matrix_a_column;
+	int matrix_b_column;
+	int current_matrix_a_line_start_index;
+
+    Time1 = clock();
+	// start of algorithm
+
+	
+
+
+
+
+	// end of algorithm
+    Time2 = clock();
+	sprintf(st, "Time: %3.3f seconds\n", (double)(Time2 - Time1) / CLOCKS_PER_SEC);
+	cout << st;
+
+	// display 10 elements of the result matrix tto verify correctness
+	cout << "Result matrix: " << endl;
+	for(i=0; i<1; i++)
+	{	for(j=0; j<min(10,matrix_b_size); j++)
+			cout << matrix_c_pointer[j] << " ";
+	}
+	cout << endl;
+
+    free(matrix_a_pointer);
+    free(matrix_b_pointer);
+
+#ifndef TEST_MODE
+    free(matrix_c_pointer);
+#endif
+}
+
+#ifndef EXCLUDE_ORIGINAL_MAIN_FUNCTION // so we are able to test in a non native Linux environment
 void handle_error (int retval)
 {
   printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
@@ -106,7 +371,6 @@ void init_papi() {
             << " MINOR: " << PAPI_VERSION_MINOR(retval)
             << " REVISION: " << PAPI_VERSION_REVISION(retval) << "\n";
 }
-
 
 int main (int argc, char *argv[])
 {
@@ -142,6 +406,8 @@ int main (int argc, char *argv[])
 		cout << endl << "1. Multiplication" << endl;
 		cout << "2. Line Multiplication" << endl;
 		cout << "3. Block Multiplication" << endl;
+		cout << "4. Multiplication multi-core" << endl;
+		cout << "5. Line Multiplication multi-core" << endl;
 		cout << "Selection?: ";
 		cin >>op;
 		if (op == 0)
@@ -167,7 +433,12 @@ int main (int argc, char *argv[])
 				cin >> blockSize;
 				OnMultBlock(lin, col, blockSize);  
 				break;
-
+			case 4:
+				OnMultMultiCore(lin, col);
+				break;
+			case 5:
+				OnMultLineMultiCore(lin, col);
+				break;
 		}
 
   		ret = PAPI_stop(EventSet, values);
@@ -196,3 +467,5 @@ int main (int argc, char *argv[])
 		std::cout << "FAIL destroy" << endl;
 
 }
+#endif
+
