@@ -126,7 +126,7 @@ void OnMultLine(int matrix_a_size, int matrix_b_size, double* matrix_c_pointer) 
 			// for each column in matrix b (we are going to use the same line as matrix a so we only need to iterate over each column of b, to get each element)
 			for (matrix_b_column = 0; matrix_b_column < matrix_a_size; matrix_b_column++) {
 				// instead of relying on a temp variable to accumulate the values, we accumulate them directly in the result matrix (matrix c)
-				// matrix_c[i, j] += matrix_a[i, k] * matrix_b[k, j]
+				// matrix_c[i, j] += matrix_a[i, k] * matrix_b[k, j]             (for all possible values of k)
 				matrix_c_pointer[current_matrix_a_line_start_index + matrix_b_column] += matrix_a_pointer[current_matrix_a_line_start_index + matrix_a_column] * matrix_b_pointer[(matrix_a_column * matrix_a_size)+ matrix_b_column];
 			}
 		}
