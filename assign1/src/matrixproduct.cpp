@@ -3,7 +3,10 @@
 #include <iomanip>
 #include <time.h>
 #include <cstdlib>
+
+#ifndef EXCLUDE_ORIGINAL_MAIN_FUNCTION
 #include <papi.h>
+#endif
 
 using namespace std;
 
