@@ -41,10 +41,10 @@ int main (int argc, char *argv[]) {
 				OnMultBlock(lin, col, blockSize);  
 				break;
 			case 4:
-				OnMultMultiCore(lin, col);
+				OnMultLineMultiCoreListing1(lin, col);
 				break;
 			case 5:
-				OnMultLineMultiCore(lin, col);
+				OnMultLineMultiCoreListing2(lin, col);
 				break;
 		}
 

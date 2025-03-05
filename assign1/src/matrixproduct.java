@@ -1,5 +1,4 @@
-public class MatrixProduct {
-    
+public class matrixproduct {
     public static void OnMult(int m_ar, int m_br) {
         double[] phc;
         phc = new double[m_ar * m_ar];

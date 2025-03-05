@@ -2,6 +2,8 @@
 
 ## C++
 
+Fazer ```make clean``` sempre depois de se fazerem mudanças.
+
 ### With PAPI
 
 ```make matrixproduct```

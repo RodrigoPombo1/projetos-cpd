@@ -82,10 +82,10 @@ int main (int argc, char *argv[]) {
 		}
 	}
 
-    OnMultMultiCore(lin, col, temp_matrix);
+    OnMultLineMultiCoreListing1(lin, col, temp_matrix);
     if (!compareMatrices(result_matrix, temp_matrix, lin)) {
         is_correct = false;
-        cout << "Test failed for OnMultMultiCore" << endl;
+        cout << "Test failed for OnMultLineMultiCoreListing1" << endl;
         printMatrix(temp_matrix, lin);
     }
     
@@ -98,10 +98,10 @@ int main (int argc, char *argv[]) {
 		}
 	}
 
-    OnMultLineMultiCore(lin, col, temp_matrix);
+    OnMultLineMultiCoreListing2(lin, col, temp_matrix);
     if (!compareMatrices(result_matrix, temp_matrix, lin)) {
         is_correct = false;
-        cout << "Test failed for OnMultiLineMultiCore" << endl;
+        cout << "Test failed for OnMultiLineMultiCoreListing2" << endl;
         printMatrix(temp_matrix, lin);
     }
 

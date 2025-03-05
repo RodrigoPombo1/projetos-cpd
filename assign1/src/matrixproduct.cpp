@@ -91,8 +91,7 @@ void OnMultLine(int matrix_a_size, int matrix_b_size, double* matrix_c_pointer) 
 	SYSTEMTIME Time1, Time2;
 	
 	char st[100];
-	double temp;
-	int i, j, k;
+	int i, j;
 
 	double *matrix_a_pointer, *matrix_b_pointer;
 	
@@ -167,8 +166,7 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
     SYSTEMTIME Time1, Time2;
 	
 	char st[100];
-	double temp;
-	int i, j, k;
+	int i, j, k, ii, jj;
 
 	double *matrix_a_pointer, *matrix_b_pointer;
 	
@@ -189,19 +187,14 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
 		}
 	}
 
-	int matrix_a_line;
-	int matrix_a_column;
-	int matrix_b_column;
-	int current_matrix_a_line_start_index;
-
     Time1 = clock();
 	// start of algorithm
 
-	for (int i = 0; i < matrix_a_size; i += bkSize) {
-		for (int j = 0; j < matrix_a_size; j += bkSize) {
-			for (int k = 0; k < matrix_a_size; k += bkSize) {
-				for (int ii = i; ii < min(i + bkSize, matrix_a_size); ii++) {
-					for (int jj = j; jj < min(j + bkSize, matrix_a_size); jj++) {
+	for (i = 0; i < matrix_a_size; i += bkSize) {
+		for (j = 0; j < matrix_a_size; j += bkSize) {
+			for (k = 0; k < matrix_a_size; k += bkSize) {
+				for (ii = i; ii < min(i + bkSize, matrix_a_size); ii++) {
+					for (jj = j; jj < min(j + bkSize, matrix_a_size); jj++) {
 						if (k == 0) {
 							matrix_c_pointer[ii * matrix_a_size + jj] = 0.0;
 						}
@@ -240,17 +233,16 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
 }
 
 #ifndef TEST_MODE
-void OnMultMultiCore(int matrix_a_size, int matrix_b_size) {
+void OnMultLineMultiCoreListing1(int matrix_a_size, int matrix_b_size) {
 	double *matrix_c_pointer;
 	matrix_c_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
 #else
-void OnMultMultiCore(int matrix_a_size, int matrix_b_size, double *matrix_c_pointer) {
+void OnMultLineMultiCoreListing1(int matrix_a_size, int matrix_b_size, double *matrix_c_pointer) {
 #endif
 	SYSTEMTIME Time1, Time2;
 	
 	char st[100];
-	double temp;
-	int i, j, k;
+	int i, j;
 
 	double *matrix_a_pointer, *matrix_b_pointer;
 	
@@ -279,9 +271,15 @@ void OnMultMultiCore(int matrix_a_size, int matrix_b_size, double *matrix_c_poin
     Time1 = clock();
 	// start of algorithm
 
-	
-
-
+	#pragma omp parallel for
+	for (matrix_a_line = 0; matrix_a_line < matrix_a_size ; matrix_a_line++) {
+		for (matrix_a_column = 0; matrix_a_column < matrix_a_size ; matrix_a_column++) {
+			current_matrix_a_line_start_index = matrix_a_line * matrix_a_size;
+			for (matrix_b_column = 0; matrix_b_column < matrix_a_size ; matrix_b_column++) {
+				matrix_c_pointer[current_matrix_a_line_start_index + matrix_b_column] += matrix_a_pointer[current_matrix_a_line_start_index + matrix_a_column] * matrix_b_pointer[(matrix_a_column * matrix_a_size)+ matrix_b_column];
+			}
+		}
+	}
 
 
 	// end of algorithm
@@ -306,17 +304,16 @@ void OnMultMultiCore(int matrix_a_size, int matrix_b_size, double *matrix_c_poin
 }
 
 #ifndef TEST_MODE
-void OnMultLineMultiCore(int matrix_a_size, int matrix_b_size) {
+void OnMultLineMultiCoreListing2(int matrix_a_size, int matrix_b_size) {
 	double *matrix_c_pointer;
 	matrix_c_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
 #else
-void OnMultLineMultiCore(int matrix_a_size, int matrix_b_size, double *matrix_c_pointer) {
+void OnMultLineMultiCoreListing2(int matrix_a_size, int matrix_b_size, double *matrix_c_pointer) {
 #endif
 	SYSTEMTIME Time1, Time2;
 	
 	char st[100];
-	double temp;
-	int i, j, k;
+	int i, j;
 
 	double *matrix_a_pointer, *matrix_b_pointer;
 	
@@ -340,15 +337,19 @@ void OnMultLineMultiCore(int matrix_a_size, int matrix_b_size, double *matrix_c_
 	int matrix_a_line;
 	int matrix_a_column;
 	int matrix_b_column;
-	int current_matrix_a_line_start_index;
 
     Time1 = clock();
 	// start of algorithm
-
 	
-
-
-
+	#pragma omp parallel private(matrix_a_line, matrix_a_column, matrix_b_column) shared(matrix_a_pointer, matrix_b_pointer, matrix_c_pointer)
+	for (matrix_a_line = 0; matrix_a_line < matrix_a_size ; matrix_a_line++) {
+		for (matrix_a_column = 0; matrix_a_column < matrix_a_size ; matrix_a_column++) {
+			# pragma omp for
+			for (matrix_b_column = 0; matrix_b_column < matrix_a_size ; matrix_b_column++) {
+				matrix_c_pointer[(matrix_a_line * matrix_a_size) + matrix_b_column] += matrix_a_pointer[(matrix_a_line * matrix_a_size) + matrix_a_column] * matrix_b_pointer[(matrix_a_column * matrix_a_size)+ matrix_b_column];
+			}
+		}
+	}
 
 	// end of algorithm
     Time2 = clock();
@@ -453,10 +454,10 @@ int main (int argc, char *argv[])
 				OnMultBlock(lin, col, blockSize);  
 				break;
 			case 4:
-				OnMultMultiCore(lin, col);
+				OnMultLineMultiCoreListing1(lin, col);
 				break;
 			case 5:
-				OnMultLineMultiCore(lin, col);
+				OnMultLineMultiCoreListing2(lin, col);
 				break;
 		}
 
