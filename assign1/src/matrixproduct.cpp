@@ -197,9 +197,25 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
     Time1 = clock();
 	// start of algorithm
 
-
-
-
+	for (int i = 0; i < matrix_a_size; i += bkSize) {
+		for (int j = 0; j < matrix_a_size; j += bkSize) {
+			for (int k = 0; k < matrix_a_size; k += bkSize) {
+				for (int ii = i; ii < min(i + bkSize, matrix_a_size); ii++) {
+					for (int jj = j; jj < min(j + bkSize, matrix_a_size); jj++) {
+						if (k == 0) {
+							matrix_c_pointer[ii * matrix_a_size + jj] = 0.0;
+						}
+						
+						for (int kk = k; kk < min(k + bkSize, matrix_a_size); kk++) {
+							matrix_c_pointer[ii * matrix_a_size + jj] += 
+								matrix_a_pointer[ii * matrix_a_size + kk] * 
+								matrix_b_pointer[kk * matrix_a_size + jj];
+						}
+					}
+				}
+			}
+		}
+	}
 
 
 	// end of algorithm
