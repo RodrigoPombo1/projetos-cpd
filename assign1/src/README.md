@@ -2,7 +2,7 @@
 
 ## C++
 
-Fazer ```make clean``` sempre depois de se fazerem mudanças.
+All of the C++ make commands will do ```make clean``` automatically before compiling and running.
 
 ### With PAPI
 
@@ -21,13 +21,15 @@ Fazer ```make clean``` sempre depois de se fazerem mudanças.
 ## Java
 
 To run java version:
-Compile with: ```javac matrixproduct.java```
-and then run : ```java matrixproduct```
 
-ainda faltam as coisas do multi core 
+Compile with: ```javac matrixproduct.java```
+
+and then run : ```java matrixproduct``` 
 
 ## Data collection
 
-[TODO]
+Run the python script:
 
-Run the python script to generate the data.csv file inside the bin directory.
+```python3 automatic_data_gathering.py```
+
+This python script will generate the data.csv file inside the bin directory.

@@ -18,8 +18,8 @@ int main (int argc, char *argv[]) {
 		cout << endl << "1. Multiplication" << endl;
 		cout << "2. Line Multiplication" << endl;
 		cout << "3. Block Multiplication" << endl;
-		cout << "4. Multiplication multi-core" << endl;
-		cout << "5. Line Multiplication multi-core" << endl;
+		cout << "4. Line Multiplication multi-core Listing 1" << endl;
+		cout << "5. Line Multiplication multi-core Listing 2" << endl;
 		cout << "Selection?: ";
 		cin >>op;
 		if (op == 0)

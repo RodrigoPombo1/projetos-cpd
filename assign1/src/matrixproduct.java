@@ -54,8 +54,9 @@ public class matrixproduct {
         long Time1, Time2;
         
         String st;
-        double temp;
-        int i, j, k;
+        // double temp;
+        int i, j;
+        // int k;
         
         double[] matrix_a_pointer, matrix_b_pointer;
         
