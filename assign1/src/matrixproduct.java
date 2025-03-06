@@ -42,7 +42,7 @@ public class matrixproduct {
         System.out.println("Result matrix: ");
         for(i=0; i<1; i++) {
             for(j=0; j<Math.min(10,m_br); j++)
-                System.out.print(phc[j] + " ");
+                System.out.print((int)phc[j] + " ");
         }
         System.out.println();
     }
@@ -109,8 +109,110 @@ public class matrixproduct {
         System.out.println("Result matrix: ");
         for(i=0; i<1; i++) {
             for(j=0; j<Math.min(10,matrix_b_size); j++)
-                System.out.print(matrix_c_pointer[j] + " ");
+                System.out.print((int)matrix_c_pointer[j] + " ");
         }
         System.out.println();
+    }
+    
+    public static void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize) {
+        double[] matrix_c_pointer;
+        matrix_c_pointer = new double[matrix_a_size * matrix_a_size];
+        
+        long Time1, Time2;
+        
+        String st;
+        int i, j, k, ii, jj;
+        
+        double[] matrix_a_pointer, matrix_b_pointer;
+        
+        matrix_a_pointer = new double[matrix_a_size * matrix_a_size];
+        matrix_b_pointer = new double[matrix_a_size * matrix_a_size];
+        
+        for(i=0; i<matrix_a_size; i++)
+            for(j=0; j<matrix_a_size; j++)
+                matrix_a_pointer[i*matrix_a_size + j] = (double)1.0;
+        
+        for(i=0; i<matrix_b_size; i++)
+            for(j=0; j<matrix_b_size; j++)
+                matrix_b_pointer[i*matrix_b_size + j] = (double)(i+1);
+        
+        for (i = 0; i < matrix_a_size; i++) {
+            for (j = 0; j < matrix_a_size; j++) {
+                matrix_c_pointer[i*matrix_a_size + j] = (double) 0;
+            }
+        }
+        
+        Time1 = System.currentTimeMillis();
+        // start of algorithm
+        
+        for (i = 0; i < matrix_a_size; i += bkSize) {
+            for (j = 0; j < matrix_a_size; j += bkSize) {
+                for (k = 0; k < matrix_a_size; k += bkSize) {
+                    for (ii = i; ii < Math.min(i + bkSize, matrix_a_size); ii++) {
+                        for (jj = j; jj < Math.min(j + bkSize, matrix_a_size); jj++) {
+                            if (k == 0) {
+                                matrix_c_pointer[ii * matrix_a_size + jj] = 0.0;
+                            }
+                            
+                            for (int kk = k; kk < Math.min(k + bkSize, matrix_a_size); kk++) {
+                                matrix_c_pointer[ii * matrix_a_size + jj] += 
+                                    matrix_a_pointer[ii * matrix_a_size + kk] * 
+                                    matrix_b_pointer[kk * matrix_a_size + jj];
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        // end of algorithm
+        Time2 = System.currentTimeMillis();
+        st = String.format("Time: %3.3f seconds\n", (double)(Time2 - Time1) / 1000);
+        System.out.print(st);
+        
+        // display 10 elements of the result matrix to verify correctness
+        System.out.println("Result matrix: ");
+        for(i=0; i<1; i++) {
+            for(j=0; j<Math.min(10,matrix_b_size); j++)
+                System.out.print((int)matrix_c_pointer[j] + " ");
+        }
+        System.out.println();
+    }
+    
+    public static void main(String[] args) {
+        java.util.Scanner scanner = new java.util.Scanner(System.in);
+        int op = 1;
+        int lin, col, blockSize;
+        
+        do {
+            System.out.println("\n1. Multiplication");
+            System.out.println("2. Line Multiplication");
+            System.out.println("3. Block Multiplication");
+            System.out.println("Selection?: ");
+            op = scanner.nextInt();
+            
+            if (op == 0)
+                break;
+                
+            System.out.print("Dimensions: lins=cols ? ");
+            lin = scanner.nextInt();
+            col = lin;
+            
+            switch (op) {
+                case 1:
+                    OnMult(lin, col);
+                    break;
+                case 2:
+                    OnMultLine(lin, col);
+                    break;
+                case 3:
+                    System.out.print("Block Size? ");
+                    blockSize = scanner.nextInt();
+                    OnMultBlock(lin, col, blockSize);
+                    break;
+            }
+        } while (op != 0);
+        
+        scanner.close();
     }
 }

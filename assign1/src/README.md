@@ -20,7 +20,11 @@ Fazer ```make clean``` sempre depois de se fazerem mudanças.
 
 ## Java
 
-[TODO]
+To run java version:
+Compile with: ```javac matrixproduct.java```
+and then run : ```java matrixproduct```
+
+ainda faltam as coisas do multi core 
 
 ## Data collection
 
