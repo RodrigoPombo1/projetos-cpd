@@ -166,7 +166,7 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
     SYSTEMTIME Time1, Time2;
 	
 	char st[100];
-	int i, j, k, ii, jj;
+	int i, j, k, ii, jj, kk, i_end, j_end, k_end;
 
 	double *matrix_a_pointer, *matrix_b_pointer;
 	
@@ -191,15 +191,23 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
 	// start of algorithm
 
 	for (i = 0; i < matrix_a_size; i += bkSize) {
+		i_end = i + bkSize;
+		if (i_end > matrix_a_size) {
+			i_end = matrix_a_size;
+		}
 		for (j = 0; j < matrix_a_size; j += bkSize) {
+			j_end = j + bkSize;
+			if (j_end > matrix_a_size) {
+				j_end = matrix_a_size;
+			}
 			for (k = 0; k < matrix_a_size; k += bkSize) {
-				for (ii = i; ii < min(i + bkSize, matrix_a_size); ii++) {
-					for (jj = j; jj < min(j + bkSize, matrix_a_size); jj++) {
-						if (k == 0) {
-							matrix_c_pointer[ii * matrix_a_size + jj] = 0.0;
-						}
-						
-						for (int kk = k; kk < min(k + bkSize, matrix_a_size); kk++) {
+				k_end = k + bkSize;
+				if (k_end > matrix_a_size) {
+					k_end = matrix_a_size;
+				}
+				for (ii = i; ii < i_end; ii++) {
+					for (jj = j; jj < j_end; jj++) {
+						for (kk = k; kk < k_end; kk++) {
 							matrix_c_pointer[ii * matrix_a_size + jj] += 
 								matrix_a_pointer[ii * matrix_a_size + kk] * 
 								matrix_b_pointer[kk * matrix_a_size + jj];
