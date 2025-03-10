@@ -8,6 +8,8 @@ import subprocess
 import csv
 
 def run_cpp_program(option, matrix_size, block_size=None):
+    print(f"DEBUG: Starting run_cpp_program with option={option}, matrix_size={matrix_size}, block_size={block_size}")
+
     """
     Runs the compiled C++ matrixproduct binary with a given option, matrix size, and optional block size. Returns (execution_time, L1_dcm, L2_dcm).
     """
@@ -22,10 +24,14 @@ def run_cpp_program(option, matrix_size, block_size=None):
         input_lines += f"{block_size}\n"
     input_lines += "0\n"
 
+    print(f"DEBUG: Input to be sent: {repr(input_lines)}")
+
     # Run make to ensure matrixproduct is built
-    subprocess.run(["make", "matrixproduct"], capture_output=True)
+    print("DEBUG: Compiling matrixproduct")
+    subprocess.run(["g++", "-o", "bin/matrixproduct", "matrixproduct.cpp", "-lpapi", "-O2"], capture_output=True)
     
     # Run the binary
+    print("DEBUG: Running matrixproduct")
     process = subprocess.Popen(
         ["./bin/matrixproduct"],
         stdin=subprocess.PIPE,
@@ -53,6 +59,13 @@ def run_cpp_program(option, matrix_size, block_size=None):
             l1_dcm = line.split(":")[-1].strip()
         elif "L2 DCM:" in line:
             l2_dcm = line.split(":")[-1].strip()
+
+    # DEBUG PRINT
+    print(f"Option: {option}, Matrix Size: {matrix_size}, Block Size: {block_size}")
+    print(f"Execution Time: {execution_time}, L1 DCM: {l1_dcm}, L2 DCM: {l2_dcm}")
+    print(f"Output: {out}")
+    if err != "":
+        print(f"Error: {err}")
 
     return execution_time, l1_dcm, l2_dcm
 
@@ -83,12 +96,18 @@ def run_java_program(option, matrix_size, block_size=None):
         if "Time:" in line:
             execution_time = line.split(":")[-1].strip().split()[0]
 
+    # DEBUG PRINT
+    print(f"Option: {option}, Matrix Size: {matrix_size}, Block Size: {block_size}")
+    print(f"Execution Time: {execution_time}")
+    print(f"Output: {out}")
+    print(f"Error: {err}")
+
     return execution_time
 
 def main():
     # Remove previous data.csv if present
-    if os.path.exists("data.csv"):
-        os.remove("data.csv")
+    if os.path.exists("bin/data.csv"):
+        os.remove("bin/data.csv")
 
     # Define columns in data.csv
     fieldnames = [
@@ -102,7 +121,7 @@ def main():
     ]
 
     # Create and open data.csv
-    with open("data.csv", mode="w", newline="") as csv_file:
+    with open("bin/data.csv", mode="w", newline="") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
         writer.writeheader()
 
@@ -121,6 +140,7 @@ def main():
         # We'll do the standard matrix sizes first
         for s in sizes_1:
             # 1) Multiplication
+            print(f"Running C++ Multiplication for size {s}")
             time_, l1, l2 = run_cpp_program(option=1, matrix_size=s)
             writer.writerow({
                 "language": "C++",
@@ -132,6 +152,7 @@ def main():
                 "L2_DCM": l2
             })
             # 2) Line Multiplication
+            print(f"Running C++ Line Multiplication for size {s}")
             time_, l1, l2 = run_cpp_program(option=2, matrix_size=s)
             writer.writerow({
                 "language": "C++",
@@ -145,6 +166,7 @@ def main():
             # 3) Block Multiplication (need block size)
             # we do it for every size in the block sizes list
             for current_block_size in block_size_list:
+                print(f"Running C++ Block Multiplication for size {s} and block size {current_block_size}")
                 time_, l1, l2 = run_cpp_program(option=3, matrix_size=s, block_size=current_block_size)
                 writer.writerow({
                     "language": "C++",
@@ -156,6 +178,7 @@ def main():
                     "L2_DCM": l2
                 })
             # 4) Line Multiplication MultiCore Listing 1
+            print(f"Running C++ Line Multiplication MultiCore Listing 1 for size {s}")
             time_, l1, l2 = run_cpp_program(option=4, matrix_size=s)
             writer.writerow({
                 "language": "C++",
@@ -167,6 +190,7 @@ def main():
                 "L2_DCM": l2
             })
             # 5) Line Multiplication MultiCore Listing 2
+            print(f"Running C++ Line Multiplication MultiCore Listing 2 for size {s}")
             time_, l1, l2 = run_cpp_program(option=5, matrix_size=s)
             writer.writerow({
                 "language": "C++",
@@ -181,7 +205,9 @@ def main():
         # Then we'll run the block multiplication again for sizes_2
         for s in sizes_2:
             # we do it for every size in the block sizes list
+            print(f"Running C++ Block Multiplication (large sizes) for size {s}")
             for current_block_size in block_size_list:
+                print(f"Running C++ Block Multiplication for size {s} and block size {current_block_size}")
                 time_, l1, l2 = run_cpp_program(option=3, matrix_size=s, block_size=current_block_size)
                 writer.writerow({
                     "language": "C++",
@@ -199,6 +225,7 @@ def main():
         # Options: 1,2,3
         for s in sizes_1:
             # 1) Multiplication
+            print(f"Running Java Multiplication for size {s}")
             time_ = run_java_program(option=1, matrix_size=s)
             writer.writerow({
                 "language": "Java",
@@ -210,6 +237,7 @@ def main():
                 "L2_DCM": ""
             })
             # 2) Line Multiplication
+            print(f"Running Java Line Multiplication for size {s}")
             time_ = run_java_program(option=2, matrix_size=s)
             writer.writerow({
                 "language": "Java",
@@ -222,7 +250,9 @@ def main():
             })
             # 3) Block Multiplication
             # we do it for every size in the block sizes list
+            print(f"Running Java Block Multiplication for size {s}")
             for current_block_size in block_size_list:
+                print(f"Running Java Block Multiplication for size {s} and block size {current_block_size}")
                 time_ = run_java_program(option=3, matrix_size=s, block_size=current_block_size)
                 writer.writerow({
                     "language": "Java",

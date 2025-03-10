@@ -11,7 +11,7 @@ BIN = bin/
 all: clean $(BIN)/matrixproduct $(BIN)/no_papi_matrixproduct $(BIN)/test_matrixproduct
 
 $(BIN)/matrixproduct: matrixproduct.cpp
-	$(CC) $(CFLAGS) -o $@ $^ -O2
+	$(CC) -o $@ $^ -O2 -lpapi -fopenmp
 
 $(BIN)/no_papi_matrixproduct: no_papi_matrixproduct.cpp
 	$(CC) $(CFLAGS) -o $@ $^ -O2
