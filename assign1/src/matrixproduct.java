@@ -35,7 +35,7 @@ public class matrixproduct {
         }
         
         Time2 = System.currentTimeMillis();
-        st = String.format("Time: %3.3f seconds\n", (double)(Time2 - Time1) / 1000);
+        st = String.format("Time: %3.3f seconds\n", (double)(Time2 - Time1) / 1000000);
         System.out.print(st);
         
         // display 10 elements of the result matrix to verify correctness
@@ -103,7 +103,7 @@ public class matrixproduct {
         
         // end of algorithm
         Time2 = System.currentTimeMillis();
-        st = String.format("Time: %3.3f seconds\n", (double)(Time2 - Time1) / 1000);
+        st = String.format("Time: %3.3f seconds\n", (double)(Time2 - Time1) / 1000000);
         System.out.print(st);
         
         // display 10 elements of the result matrix to verify correctness
@@ -178,7 +178,7 @@ public class matrixproduct {
         
         // end of algorithm
         Time2 = System.currentTimeMillis();
-        st = String.format("Time: %3.3f seconds\n", (double)(Time2 - Time1) / 1000);
+        st = String.format("Time: %3.3f seconds\n", (double)(Time2 - Time1) / 1000000);
         System.out.print(st);
         
         // display 10 elements of the result matrix to verify correctness
