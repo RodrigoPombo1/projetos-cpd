@@ -52,8 +52,9 @@ def run_cpp_program(option, matrix_size, block_size=None):
 
     for line in out.splitlines():
         if "Time:" in line:
-            # Example: Time: 0.123 seconds
-            execution_time = line.split(":")[-1].strip().split()[0]
+            time_str = line.split(":")[-1].strip().split()[0]
+            time_str = time_str.replace(',', '.')
+            execution_time = time_str
         elif "L1 DCM:" in line:
             # Example: L1 DCM: 12345
             l1_dcm = line.split(":")[-1].strip()
@@ -94,7 +95,9 @@ def run_java_program(option, matrix_size, block_size=None):
     execution_time = ""
     for line in out.splitlines():
         if "Time:" in line:
-            execution_time = line.split(":")[-1].strip().split()[0]
+            time_str = line.split(":")[-1].strip().split()[0]
+            time_str = time_str.replace(',', '.')
+            execution_time = time_str
 
     # DEBUG PRINT
     print(f"Option: {option}, Matrix Size: {matrix_size}, Block Size: {block_size}")
