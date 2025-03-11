@@ -166,7 +166,7 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
     SYSTEMTIME Time1, Time2;
 	
 	char st[100];
-	int i, j, k, ii, jj, kk, i_end, j_end, k_end;
+	int i, j, k, ii, jj, kk, i_end, j_end, k_end, ii_x_matrix_a_size, jj_p_ii_x_matrix_a_size;
 
 	double *matrix_a_pointer, *matrix_b_pointer;
 	
@@ -206,10 +206,12 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
 					k_end = matrix_a_size;
 				}
 				for (ii = i; ii < i_end; ii++) {
+					ii_x_matrix_a_size = ii * matrix_a_size;
 					for (jj = j; jj < j_end; jj++) {
+						jj_p_ii_x_matrix_a_size = ii_x_matrix_a_size + jj;
 						for (kk = k; kk < k_end; kk++) {
-							matrix_c_pointer[ii * matrix_a_size + jj] += 
-								matrix_a_pointer[ii * matrix_a_size + kk] * 
+							matrix_c_pointer[jj_p_ii_x_matrix_a_size] += 
+								matrix_a_pointer[ii_x_matrix_a_size + kk] * 
 								matrix_b_pointer[kk * matrix_a_size + jj];
 						}
 					}

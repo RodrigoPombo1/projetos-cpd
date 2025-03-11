@@ -100,7 +100,8 @@ def run_java_program(option, matrix_size, block_size=None):
     print(f"Option: {option}, Matrix Size: {matrix_size}, Block Size: {block_size}")
     print(f"Execution Time: {execution_time}")
     print(f"Output: {out}")
-    print(f"Error: {err}")
+    if err != "":
+        print(f"Error: {err}")
 
     return execution_time
 

@@ -146,33 +146,35 @@ public class matrixproduct {
         Time1 = System.currentTimeMillis();
         // start of algorithm
         
-        for (i = 0; i < matrix_a_size; i += bkSize) {
-            i_end = i + bkSize;
-            if (i_end > matrix_a_size) {
-                i_end = matrix_a_size;
-            }
-            for (j = 0; j < matrix_a_size; j += bkSize) {
-                j_end = j + bkSize;
-                if (j_end > matrix_a_size) {
-                    j_end = matrix_a_size;
-                }
-                for (k = 0; k < matrix_a_size; k += bkSize) {
-                    k_end = k + bkSize;
-                    if (k_end > matrix_a_size) {
-                        k_end = matrix_a_size;
-                    }
-                    for (ii = i; ii < i_end; ii++) {
-                        for (jj = j; jj < j_end; jj++) {
-                            for (kk = k; kk < k_end; kk++) {
-                                matrix_c_pointer[ii * matrix_a_size + jj] += 
-                                    matrix_a_pointer[ii * matrix_a_size + kk] * 
-                                    matrix_b_pointer[kk * matrix_a_size + jj];
-                            }
-                        }
-                    }
-                }
-            }
-        }
+	for (i = 0; i < matrix_a_size; i += bkSize) {
+		i_end = i + bkSize;
+		if (i_end > matrix_a_size) {
+			i_end = matrix_a_size;
+		}
+		for (j = 0; j < matrix_a_size; j += bkSize) {
+			j_end = j + bkSize;
+			if (j_end > matrix_a_size) {
+				j_end = matrix_a_size;
+			}
+			for (k = 0; k < matrix_a_size; k += bkSize) {
+				k_end = k + bkSize;
+				if (k_end > matrix_a_size) {
+					k_end = matrix_a_size;
+				}
+				for (ii = i; ii < i_end; ii++) {
+					ii_x_matrix_a_size = ii * matrix_a_size;
+					for (jj = j; jj < j_end; jj++) {
+						jj_p_ii_x_matrix_a_size = ii_x_matrix_a_size + jj;
+						for (kk = k; kk < k_end; kk++) {
+							matrix_c_pointer[jj_p_ii_x_matrix_a_size] += 
+								matrix_a_pointer[ii_x_matrix_a_size + kk] * 
+								matrix_b_pointer[kk * matrix_a_size + jj];
+						}
+					}
+				}
+			}
+		}
+	}
         
         // end of algorithm
         Time2 = System.currentTimeMillis();
