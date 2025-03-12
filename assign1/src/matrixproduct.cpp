@@ -190,17 +190,17 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
     Time1 = clock();
 	// start of algorithm
 
-	for (i = 0; i < matrix_a_size; i += bkSize) {
+	for (i = 0; i < matrix_a_size; i = i_end) {
 		i_end = i + bkSize;
 		if (i_end > matrix_a_size) {
 			i_end = matrix_a_size;
 		}
-		for (j = 0; j < matrix_a_size; j += bkSize) {
+		for (j = 0; j < matrix_a_size; j = j_end) {
 			j_end = j + bkSize;
 			if (j_end > matrix_a_size) {
 				j_end = matrix_a_size;
 			}
-			for (k = 0; k < matrix_a_size; k += bkSize) {
+			for (k = 0; k < matrix_a_size; k = k_end) {
 				k_end = k + bkSize;
 				if (k_end > matrix_a_size) {
 					k_end = matrix_a_size;
