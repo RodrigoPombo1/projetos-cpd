@@ -1,0 +1,43 @@
+language,algorithm,matrix_size,block_size,execution_time,L1_DCM,L2_DCM
+C++,Multiplication,600,,0.189,244739031,38964375
+C++,Line Multiplication,600,,0.105,27109428,56844459
+C++,Line Multiplication MultiCore Listing 1,600,,0.101,27110462,56992658
+C++,Line Multiplication MultiCore Listing 2,600,,0.106,27112239,58022309
+C++,Multiplication,1000,,1.304,1233997487,284883418
+C++,Line Multiplication,1000,,0.511,125771249,262226972
+C++,Line Multiplication MultiCore Listing 1,1000,,0.488,125772360,260463306
+C++,Line Multiplication MultiCore Listing 2,1000,,0.497,125687748,259847557
+C++,Multiplication,1400,,3.637,3520474282,1564481565
+C++,Line Multiplication,1400,,1.897,346259573,660393522
+C++,Line Multiplication MultiCore Listing 1,1400,,1.844,346257037,679493662
+C++,Line Multiplication MultiCore Listing 2,1400,,1.727,346127227,686328581
+C++,Multiplication,1800,,18.644,9063194596,8317689100
+C++,Line Multiplication,1800,,3.607,746064587,1380753014
+C++,Line Multiplication MultiCore Listing 1,1800,,3.598,746119108,1392253124
+C++,Line Multiplication MultiCore Listing 2,1800,,3.581,745675891,1388650697
+C++,Multiplication,2200,,39.466,17625277779,23290339123
+C++,Line Multiplication,2200,,6.468,2073506354,2483779086
+C++,Line Multiplication MultiCore Listing 1,2200,,6.442,2073618519,2519716486
+C++,Line Multiplication MultiCore Listing 2,2200,,6.424,2073402851,2514334444
+C++,Multiplication,2600,,70.393,30896819478,51657441506
+C++,Line Multiplication,2600,,10.707,4413482294,4128966429
+C++,Line Multiplication MultiCore Listing 1,2600,,10.690,4413460299,4113177699
+C++,Line Multiplication MultiCore Listing 2,2600,,10.703,4413259580,4061994950
+C++,Multiplication,3000,,118.144,50303100955,95350811750
+C++,Line Multiplication,3000,,16.435,6781503741,6280263995
+C++,Line Multiplication MultiCore Listing 1,3000,,16.421,6781594075,6219722719
+C++,Line Multiplication MultiCore Listing 2,3000,,16.406,6781341816,6215355872
+Java,Multiplication,600,,0.203,,
+Java,Line Multiplication,600,,0.118,,
+Java,Multiplication,1000,,1.400,,
+Java,Line Multiplication,1000,,0.574,,
+Java,Multiplication,1400,,4.259,,
+Java,Line Multiplication,1400,,1.731,,
+Java,Multiplication,1800,,18.595,,
+Java,Line Multiplication,1800,,3.809,,
+Java,Multiplication,2200,,39.610,,
+Java,Line Multiplication,2200,,7.111,,
+Java,Multiplication,2600,,72.701,,
+Java,Line Multiplication,2600,,13.120,,
+Java,Multiplication,3000,,118.341,,
+Java,Line Multiplication,3000,,18.863,,
