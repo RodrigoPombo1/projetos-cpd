@@ -122,7 +122,7 @@ public class matrixproduct {
         long Time1, Time2;
         
         String st;
-        int i, j, k, ii, jj, kk, i_end, j_end, k_end;
+        int i, j, k, ii, jj, kk, i_end, j_end, k_end, ii_x_matrix_a_size, jj_p_ii_x_matrix_a_size;
         
         double[] matrix_a_pointer, matrix_b_pointer;
         
