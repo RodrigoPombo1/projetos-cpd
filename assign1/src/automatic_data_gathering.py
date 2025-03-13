@@ -28,7 +28,7 @@ def run_cpp_program(option, matrix_size, block_size=None):
 
     # Run make to ensure matrixproduct is built
     print("DEBUG: Compiling matrixproduct")
-    subprocess.run(["g++", "-o", "bin/matrixproduct", "matrixproduct.cpp", "-lpapi", "-O2"], capture_output=True)
+    subprocess.run(["g++", "-o", "bin/matrixproduct", "matrixproduct.cpp", "-lpapi", "-fopenmp", "-O2"], capture_output=True)
     
     # Run the binary
     print("DEBUG: Running matrixproduct")
