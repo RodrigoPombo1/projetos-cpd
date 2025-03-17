@@ -27,14 +27,16 @@ def run_cpp_program(option, matrix_size, block_size=None):
     print(f"DEBUG: Input to be sent: {repr(input_lines)}")
 
     # Run make to ensure matrixproduct is built
-    print("DEBUG: Compiling matrixproduct")
+    #print("DEBUG: Compiling matrixproduct")
     #subprocess.run(["g++", "-o", "bin/matrixproduct", "matrixproduct.cpp", "-lpapi", "-fopenmp", "-O2"], capture_output=True)
-    subprocess.run(["make", "matrixproduct"], capture_output=True)
-    
+    #subprocess.run(["make", "matrixproduct"], capture_output=True)
+
     # Run the binary
-    print("DEBUG: Running matrixproduct")
+    command = "make matrixproduct" 
+    print("DEBUG: Compiling and Running matrixproduct")
     process = subprocess.Popen(
-        ["./bin/matrixproduct"],
+        #["./bin/matrixproduct"],
+        command,
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
