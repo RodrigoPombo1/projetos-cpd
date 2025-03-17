@@ -32,11 +32,11 @@ def run_cpp_program(option, matrix_size, block_size=None):
     #subprocess.run(["make", "matrixproduct"], capture_output=True)
 
     # Run the binary
-    command = "make matrixproduct" 
-    print("DEBUG: Compiling and Running matrixproduct")
+    #command = "make matrixproduct" 
+    #print("DEBUG: Compiling and Running matrixproduct")
     process = subprocess.Popen(
         #["./bin/matrixproduct"],
-        command,
+        ["make", "matrixproduct"],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -265,6 +265,23 @@ def main():
                 writer.writerow({
                     "language": "Java",
                     "algorithm": "Block Multiplication",
+                    "matrix_size": s,
+                    "block_size": current_block_size,
+                    "execution_time": time_,
+                    "L1_DCM": "",
+                    "L2_DCM": ""
+                })
+
+        # Then we'll run the block multiplication again for sizes_2
+        for s in sizes_2:
+            # we do it for every size in the block sizes list
+            print(f"Running Java Block Multiplication (large sizes) for size {s}")
+            for current_block_size in block_size_list:
+                print(f"Running Java Block Multiplication for size {s} and block size {current_block_size}")
+                time_ = run_java_program(option=3, matrix_size=s, block_size=current_block_size)
+                writer.writerow({
+                    "language": "",
+                    "algorithm": "Block Multiplication (large sizes)",
                     "matrix_size": s,
                     "block_size": current_block_size,
                     "execution_time": time_,
