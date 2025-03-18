@@ -122,7 +122,8 @@ public class matrixproduct {
         long Time1, Time2;
         
         String st;
-        int i, j, k, ii, jj, kk, i_end, j_end, k_end, ii_x_matrix_a_size, jj_p_ii_x_matrix_a_size;
+        int i, j, k, ii, jj, kk, i_end, j_end, k_end, ii_x_matrix_a_size, kk_x_matrix_a_size;
+        double matrix_a_element;
         
         double[] matrix_a_pointer, matrix_b_pointer;
         
@@ -146,36 +147,47 @@ public class matrixproduct {
         Time1 = System.currentTimeMillis();
         // start of algorithm
         
-	for (i = 0; i < matrix_a_size; i = i_end) {
-		i_end = i + bkSize;
-		if (i_end > matrix_a_size) {
-			i_end = matrix_a_size;
-		}
-		for (j = 0; j < matrix_a_size; j = j_end) {
-			j_end = j + bkSize;
-			if (j_end > matrix_a_size) {
-				j_end = matrix_a_size;
-			}
-			for (k = 0; k < matrix_a_size; k = k_end) {
-				k_end = k + bkSize;
-				if (k_end > matrix_a_size) {
-					k_end = matrix_a_size;
-				}
-				for (ii = i; ii < i_end; ii++) {
-					ii_x_matrix_a_size = ii * matrix_a_size;
-					for (jj = j; jj < j_end; jj++) {
-						jj_p_ii_x_matrix_a_size = ii_x_matrix_a_size + jj;
-						for (kk = k; kk < k_end; kk++) {
-							matrix_c_pointer[jj_p_ii_x_matrix_a_size] += 
-								matrix_a_pointer[ii_x_matrix_a_size + kk] * 
-								matrix_b_pointer[kk * matrix_a_size + jj];
-						}
-					}
-				}
-			}
-		}
-	}
-        
+        // Block algorithm - following the line-based computation pattern
+        for (i = 0; i < matrix_a_size; i = i + bkSize) {
+            i_end = i + bkSize;
+            if (i_end > matrix_a_size) {
+                i_end = matrix_a_size;
+            }
+            
+            for (j = 0; j < matrix_a_size; j = j + bkSize) {
+                j_end = j + bkSize;
+                if (j_end > matrix_a_size) {
+                    j_end = matrix_a_size;
+                }
+                
+                for (k = 0; k < matrix_a_size; k = k + bkSize) {
+                    k_end = k + bkSize;
+                    if (k_end > matrix_a_size) {
+                        k_end = matrix_a_size;
+                    }
+                    
+                    // Process this block
+                    // go trough the block in matrix A
+                    for (ii = i; ii < i_end; ii++) {
+                        // this way we can already know the line of matrix a that we will use after
+                        ii_x_matrix_a_size = ii * matrix_a_size;
+                        // go through the block in matrix C
+                        for (kk = k; kk < k_end; kk++) {
+                            // since we already have kk now we can already get the element from the A matrix and store it's value 
+                            matrix_a_element = matrix_a_pointer[ii*matrix_a_size + kk];
+                            // we can also already have the result of kk * matrix_a_size to know the line in b that will be accessed
+                            kk_x_matrix_a_size = kk * matrix_a_size;
+                            // go through the block in matrix B
+                            for (jj = j; jj < j_end; jj++) {
+                                // we iterate over the matrix C pointer instead of the matrix A pointer
+                                matrix_c_pointer[ii_x_matrix_a_size + jj] += matrix_a_element * matrix_b_pointer[kk_x_matrix_a_size + jj];
+                            }
+                        }
+                    }
+                }
+            }
+        }
+            
         // end of algorithm
         Time2 = System.currentTimeMillis();
         st = String.format("Time: %3.3f seconds\n", (double)(Time2 - Time1) / 1000);

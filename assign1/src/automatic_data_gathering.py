@@ -91,7 +91,7 @@ def run_java_program(option, matrix_size, block_size=None):
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
-        shell=True,
+        # shell=True,
     )
     out, err = process.communicate(input=input_lines)
 
