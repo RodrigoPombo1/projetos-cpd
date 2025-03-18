@@ -164,75 +164,85 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize) {
 void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matrix_c_pointer) {
 #endif
     SYSTEMTIME Time1, Time2;
-	
-	char st[100];
-	int i, j, k, ii, jj, kk, i_end, j_end, k_end, ii_x_matrix_a_size, jj_p_ii_x_matrix_a_size;
+    
+    char st[100];
+    int i, j, k, ii, jj, kk, i_end, j_end, k_end;
 
-	double *matrix_a_pointer, *matrix_b_pointer;
-	
+    double *matrix_a_pointer, *matrix_b_pointer;
+    
     matrix_a_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
-	matrix_b_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
+    matrix_b_pointer = (double *)malloc((matrix_a_size * matrix_a_size) * sizeof(double));
 
-	for(i=0; i<matrix_a_size; i++)
-		for(j=0; j<matrix_a_size; j++)
-			matrix_a_pointer[i*matrix_a_size + j] = (double)1.0;
+    // Initialize matrix A with 1.0
+    for(i=0; i<matrix_a_size; i++) {
+        for(j=0; j<matrix_a_size; j++) {
+            matrix_a_pointer[i*matrix_a_size + j] = (double)1.0;
+        }
+    }
 
-	for(i=0; i<matrix_b_size; i++)
-		for(j=0; j<matrix_b_size; j++)
-			matrix_b_pointer[i*matrix_b_size + j] = (double)(i+1);
+    // Initialize matrix B with i+1
+    for(i=0; i<matrix_b_size; i++) {
+        for(j=0; j<matrix_b_size; j++) {
+            matrix_b_pointer[i*matrix_b_size + j] = (double)(i+1);
+        }
+    }
 
-	for (i = 0; i < matrix_a_size; i++) {
-		for (j = 0; j < matrix_a_size; j++) {
-			matrix_c_pointer[i*matrix_a_size + j] = (double) 0;
-		}
-	}
+    // Initialize result matrix with zeros
+    for (i = 0; i < matrix_a_size; i++) {
+        for (j = 0; j < matrix_a_size; j++) {
+            matrix_c_pointer[i*matrix_a_size + j] = (double) 0;
+        }
+    }
 
     Time1 = clock();
-	// start of algorithm
-
-	for (i = 0; i < matrix_a_size; i = i_end) {
-		i_end = i + bkSize;
-		if (i_end > matrix_a_size) {
-			i_end = matrix_a_size;
-		}
-		for (j = 0; j < matrix_a_size; j = j_end) {
-			j_end = j + bkSize;
-			if (j_end > matrix_a_size) {
-				j_end = matrix_a_size;
-			}
-			for (k = 0; k < matrix_a_size; k = k_end) {
-				k_end = k + bkSize;
-				if (k_end > matrix_a_size) {
-					k_end = matrix_a_size;
-				}
-				for (ii = i; ii < i_end; ii++) {
-					ii_x_matrix_a_size = ii * matrix_a_size;
-					for (jj = j; jj < j_end; jj++) {
-						jj_p_ii_x_matrix_a_size = ii_x_matrix_a_size + jj;
-						for (kk = k; kk < k_end; kk++) {
-							matrix_c_pointer[jj_p_ii_x_matrix_a_size] += 
-								matrix_a_pointer[ii_x_matrix_a_size + kk] * 
-								matrix_b_pointer[kk * matrix_a_size + jj];
-						}
-					}
-				}
-			}
-		}
-	}
-
-
-	// end of algorithm
+    // Block algorithm - following the line-based computation pattern
+    for (i = 0; i < matrix_a_size; i = i + bkSize) {
+        i_end = i + bkSize;
+        if (i_end > matrix_a_size) {
+            i_end = matrix_a_size;
+        }
+        
+        for (j = 0; j < matrix_a_size; j = j + bkSize) {
+            j_end = j + bkSize;
+            if (j_end > matrix_a_size) {
+                j_end = matrix_a_size;
+            }
+            
+            for (k = 0; k < matrix_a_size; k = k + bkSize) {
+                k_end = k + bkSize;
+                if (k_end > matrix_a_size) {
+                    k_end = matrix_a_size;
+                }
+                
+                // Process this block
+                for (ii = i; ii < i_end; ii++) {
+                    for (jj = k; jj < k_end; jj++) {
+                        // Get the element from matrix A
+                        double a_elem = matrix_a_pointer[ii*matrix_a_size + jj];
+                        
+                        // Multiply by corresponding row in matrix B
+                        for (kk = j; kk < j_end; kk++) {
+                            matrix_c_pointer[ii*matrix_a_size + kk] += 
+                                a_elem * matrix_b_pointer[jj*matrix_a_size + kk];
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
     Time2 = clock();
-	sprintf(st, "Time: %3.3f seconds\n", (double)(Time2 - Time1) / CLOCKS_PER_SEC);
-	cout << st;
+    sprintf(st, "Time: %3.3f seconds\n", (double)(Time2 - Time1) / CLOCKS_PER_SEC);
+    cout << st;
 
-	// display 10 elements of the result matrix tto verify correctness
-	cout << "Result matrix: " << endl;
-	for(i=0; i<1; i++)
-	{	for(j=0; j<min(10,matrix_b_size); j++)
-			cout << matrix_c_pointer[j] << " ";
-	}
-	cout << endl;
+    // Display 10 elements of the result matrix to verify correctness
+    cout << "Result matrix: " << endl;
+    for(i=0; i<1; i++) {
+        for(j=0; j<min(10,matrix_b_size); j++) {
+            cout << (int)matrix_c_pointer[j] << " ";
+        }
+    }
+    cout << endl;
 
     free(matrix_a_pointer);
     free(matrix_b_pointer);
