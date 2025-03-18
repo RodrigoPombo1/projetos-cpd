@@ -3,9 +3,17 @@
 # corre os programas várias vezes com valores diferentes e vai guardando os resultados num ficheiro data.csv (criado automaticamente dentro da pasta bin)
 # este ficheiro data.csv depois será importado para um programa como excel para poder ser trabalhado e analisado
 
+CSV_FILE_NAME_AND_PATH = "bin/data.csv"
+DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1351688766850601123/4GRX6qtJVc9IS3HmZz3Qcl1R7lA7cna7LNYM8VEX2i9OKxMePn6ddgGsDrc1gDzagh_l"
+NUMBER_TESTS_TO_RUN = 1
+MAX_RETRIES = 5  # Number of retries
+RETRY_DELAY = 5  # Delay in seconds before retrying
+
+
 import os
 import subprocess
 import csv
+import requests
 
 def run_cpp_program(option, matrix_size, block_size=None):
     print(f"DEBUG: Starting run_cpp_program with option={option}, matrix_size={matrix_size}, block_size={block_size}")
@@ -114,8 +122,8 @@ def run_java_program(option, matrix_size, block_size=None):
 
 def main():
     # Remove previous data.csv if present
-    if os.path.exists("bin/data.csv"):
-        os.remove("bin/data.csv")
+    if os.path.exists(f"{CSV_FILE_NAME_AND_PATH}"):
+        os.remove(f"{CSV_FILE_NAME_AND_PATH}")
 
     # Define columns in data.csv
     fieldnames = [
@@ -129,7 +137,7 @@ def main():
     ]
 
     # Create and open data.csv
-    with open("bin/data.csv", mode="w", newline="") as csv_file:
+    with open(f"{CSV_FILE_NAME_AND_PATH}", mode="w", newline="") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
         writer.writeheader()
 
@@ -140,154 +148,177 @@ def main():
         # Block sizes
         block_size_list = [128, 256, 512] # used for the block size (used for option 3)
         
-        ####################
-        ### C++
-        ####################
-        # Options: 1,2,3,4,5
-        # Option 3 is block multiplication (we handle block size separately)
-        # We'll do the standard matrix sizes first
-        for s in sizes_1:
-            # 1) Multiplication
-            print(f"Running C++ Multiplication for size {s}")
-            time_, l1, l2 = run_cpp_program(option=1, matrix_size=s)
-            writer.writerow({
-                "language": "C++",
-                "algorithm": "Multiplication",
-                "matrix_size": s,
-                "block_size": "",
-                "execution_time": time_,
-                "L1_DCM": l1,
-                "L2_DCM": l2
-            })
-            # 2) Line Multiplication
-            print(f"Running C++ Line Multiplication for size {s}")
-            time_, l1, l2 = run_cpp_program(option=2, matrix_size=s)
-            writer.writerow({
-                "language": "C++",
-                "algorithm": "Line Multiplication",
-                "matrix_size": s,
-                "block_size": "",
-                "execution_time": time_,
-                "L1_DCM": l1,
-                "L2_DCM": l2
-            })
-            # 3) Block Multiplication (need block size)
-            # we do it for every size in the block sizes list
-            for current_block_size in block_size_list:
-                print(f"Running C++ Block Multiplication for size {s} and block size {current_block_size}")
-                time_, l1, l2 = run_cpp_program(option=3, matrix_size=s, block_size=current_block_size)
+        for i in range(NUMBER_TESTS_TO_RUN):
+            ####################
+            ### C++
+            ####################
+            # Options: 1,2,3,4,5
+            # Option 3 is block multiplication (we handle block size separately)
+            # We'll do the standard matrix sizes first
+            for s in sizes_1:
+                # 1) Multiplication
+                print(f"Running C++ Multiplication for size {s}")
+                time_, l1, l2 = run_cpp_program(option=1, matrix_size=s)
                 writer.writerow({
                     "language": "C++",
-                    "algorithm": "Block Multiplication",
+                    "algorithm": "Multiplication",
                     "matrix_size": s,
-                    "block_size": current_block_size,
+                    "block_size": "",
                     "execution_time": time_,
                     "L1_DCM": l1,
                     "L2_DCM": l2
                 })
-            # 4) Line Multiplication MultiCore Listing 1
-            print(f"Running C++ Line Multiplication MultiCore Listing 1 for size {s}")
-            time_, l1, l2 = run_cpp_program(option=4, matrix_size=s)
-            writer.writerow({
-                "language": "C++",
-                "algorithm": "Line Multiplication MultiCore Listing 1",
-                "matrix_size": s,
-                "block_size": "",
-                "execution_time": time_,
-                "L1_DCM": l1,
-                "L2_DCM": l2
-            })
-            # 5) Line Multiplication MultiCore Listing 2
-            print(f"Running C++ Line Multiplication MultiCore Listing 2 for size {s}")
-            time_, l1, l2 = run_cpp_program(option=5, matrix_size=s)
-            writer.writerow({
-                "language": "C++",
-                "algorithm": "Line Multiplication MultiCore Listing 2",
-                "matrix_size": s,
-                "block_size": "",
-                "execution_time": time_,
-                "L1_DCM": l1,
-                "L2_DCM": l2
-            })
-
-        # Then we'll run the block multiplication again for sizes_2
-        for s in sizes_2:
-            # we do it for every size in the block sizes list
-            print(f"Running C++ Block Multiplication (large sizes) for size {s}")
-            for current_block_size in block_size_list:
-                print(f"Running C++ Block Multiplication for size {s} and block size {current_block_size}")
-                time_, l1, l2 = run_cpp_program(option=3, matrix_size=s, block_size=current_block_size)
+                # 2) Line Multiplication
+                print(f"Running C++ Line Multiplication for size {s}")
+                time_, l1, l2 = run_cpp_program(option=2, matrix_size=s)
                 writer.writerow({
                     "language": "C++",
-                    "algorithm": "Block Multiplication (large sizes)",
+                    "algorithm": "Line Multiplication",
                     "matrix_size": s,
-                    "block_size": current_block_size,
+                    "block_size": "",
+                    "execution_time": time_,
+                    "L1_DCM": l1,
+                    "L2_DCM": l2
+                })
+                # 3) Block Multiplication (need block size)
+                # we do it for every size in the block sizes list
+                for current_block_size in block_size_list:
+                    print(f"Running C++ Block Multiplication for size {s} and block size {current_block_size}")
+                    time_, l1, l2 = run_cpp_program(option=3, matrix_size=s, block_size=current_block_size)
+                    writer.writerow({
+                        "language": "C++",
+                        "algorithm": "Block Multiplication",
+                        "matrix_size": s,
+                        "block_size": current_block_size,
+                        "execution_time": time_,
+                        "L1_DCM": l1,
+                        "L2_DCM": l2
+                    })
+                # 4) Line Multiplication MultiCore Listing 1
+                print(f"Running C++ Line Multiplication MultiCore Listing 1 for size {s}")
+                time_, l1, l2 = run_cpp_program(option=4, matrix_size=s)
+                writer.writerow({
+                    "language": "C++",
+                    "algorithm": "Line Multiplication MultiCore Listing 1",
+                    "matrix_size": s,
+                    "block_size": "",
+                    "execution_time": time_,
+                    "L1_DCM": l1,
+                    "L2_DCM": l2
+                })
+                # 5) Line Multiplication MultiCore Listing 2
+                print(f"Running C++ Line Multiplication MultiCore Listing 2 for size {s}")
+                time_, l1, l2 = run_cpp_program(option=5, matrix_size=s)
+                writer.writerow({
+                    "language": "C++",
+                    "algorithm": "Line Multiplication MultiCore Listing 2",
+                    "matrix_size": s,
+                    "block_size": "",
                     "execution_time": time_,
                     "L1_DCM": l1,
                     "L2_DCM": l2
                 })
 
-        ####################
-        ### Java
-        ####################
-        # Options: 1,2,3
-        for s in sizes_1:
-            # 1) Multiplication
-            print(f"Running Java Multiplication for size {s}")
-            time_ = run_java_program(option=1, matrix_size=s)
-            writer.writerow({
-                "language": "Java",
-                "algorithm": "Multiplication",
-                "matrix_size": s,
-                "block_size": "",
-                "execution_time": time_,
-                "L1_DCM": "",
-                "L2_DCM": ""
-            })
-            # 2) Line Multiplication
-            print(f"Running Java Line Multiplication for size {s}")
-            time_ = run_java_program(option=2, matrix_size=s)
-            writer.writerow({
-                "language": "Java",
-                "algorithm": "Line Multiplication",
-                "matrix_size": s,
-                "block_size": "",
-                "execution_time": time_,
-                "L1_DCM": "",
-                "L2_DCM": ""
-            })
-            # 3) Block Multiplication
-            # we do it for every size in the block sizes list
-            print(f"Running Java Block Multiplication for size {s}")
-            for current_block_size in block_size_list:
-                print(f"Running Java Block Multiplication for size {s} and block size {current_block_size}")
-                time_ = run_java_program(option=3, matrix_size=s, block_size=current_block_size)
-                writer.writerow({
-                    "language": "Java",
-                    "algorithm": "Block Multiplication",
-                    "matrix_size": s,
-                    "block_size": current_block_size,
-                    "execution_time": time_,
-                    "L1_DCM": "",
-                    "L2_DCM": ""
-                })
+            # Then we'll run the block multiplication again for sizes_2
+            for s in sizes_2:
+                # we do it for every size in the block sizes list
+                print(f"Running C++ Block Multiplication (large sizes) for size {s}")
+                for current_block_size in block_size_list:
+                    print(f"Running C++ Block Multiplication for size {s} and block size {current_block_size}")
+                    time_, l1, l2 = run_cpp_program(option=3, matrix_size=s, block_size=current_block_size)
+                    writer.writerow({
+                        "language": "C++",
+                        "algorithm": "Block Multiplication (large sizes)",
+                        "matrix_size": s,
+                        "block_size": current_block_size,
+                        "execution_time": time_,
+                        "L1_DCM": l1,
+                        "L2_DCM": l2
+                    })
 
-        # Then we'll run the block multiplication again for sizes_2
-        for s in sizes_2:
-            # we do it for every size in the block sizes list
-            print(f"Running Java Block Multiplication (large sizes) for size {s}")
-            for current_block_size in block_size_list:
-                print(f"Running Java Block Multiplication for size {s} and block size {current_block_size}")
-                time_ = run_java_program(option=3, matrix_size=s, block_size=current_block_size)
+            ####################
+            ### Java
+            ####################
+            # Options: 1,2,3
+            for s in sizes_1:
+                # 1) Multiplication
+                print(f"Running Java Multiplication for size {s}")
+                time_ = run_java_program(option=1, matrix_size=s)
                 writer.writerow({
                     "language": "Java",
-                    "algorithm": "Block Multiplication (large sizes)",
+                    "algorithm": "Multiplication",
                     "matrix_size": s,
-                    "block_size": current_block_size,
+                    "block_size": "",
                     "execution_time": time_,
                     "L1_DCM": "",
                     "L2_DCM": ""
                 })
+                # 2) Line Multiplication
+                print(f"Running Java Line Multiplication for size {s}")
+                time_ = run_java_program(option=2, matrix_size=s)
+                writer.writerow({
+                    "language": "Java",
+                    "algorithm": "Line Multiplication",
+                    "matrix_size": s,
+                    "block_size": "",
+                    "execution_time": time_,
+                    "L1_DCM": "",
+                    "L2_DCM": ""
+                })
+                # 3) Block Multiplication
+                # we do it for every size in the block sizes list
+                print(f"Running Java Block Multiplication for size {s}")
+                for current_block_size in block_size_list:
+                    print(f"Running Java Block Multiplication for size {s} and block size {current_block_size}")
+                    time_ = run_java_program(option=3, matrix_size=s, block_size=current_block_size)
+                    writer.writerow({
+                        "language": "Java",
+                        "algorithm": "Block Multiplication",
+                        "matrix_size": s,
+                        "block_size": current_block_size,
+                        "execution_time": time_,
+                        "L1_DCM": "",
+                        "L2_DCM": ""
+                    })
+
+            # Then we'll run the block multiplication again for sizes_2
+            for s in sizes_2:
+                # we do it for every size in the block sizes list
+                print(f"Running Java Block Multiplication (large sizes) for size {s}")
+                for current_block_size in block_size_list:
+                    print(f"Running Java Block Multiplication for size {s} and block size {current_block_size}")
+                    time_ = run_java_program(option=3, matrix_size=s, block_size=current_block_size)
+                    writer.writerow({
+                        "language": "Java",
+                        "algorithm": "Block Multiplication (large sizes)",
+                        "matrix_size": s,
+                        "block_size": current_block_size,
+                        "execution_time": time_,
+                        "L1_DCM": "",
+                        "L2_DCM": ""
+                    })
+    
+    for attempt in range(MAX_RETRIES):
+        try:
+            with open(CSV_FILE_NAME_AND_PATH, "rb") as file:
+                data = {"content": f"{CSV_FILE_NAME_AND_PATH}file"}
+                files = {"file": file}
+                response = requests.post(DISCORD_WEBHOOK_URL, data=data, files=files)
+
+            if response.status_code == 200 or response.status_code == 204:
+                print("File sent successfully!")
+                break  # Exit loop if successful
+            else:
+                print(f"Failed to send file, status code: {response.status_code}, response: {response.text}")
+
+        except Exception as e:
+            print(f"Error: {e}")
+
+        if attempt < MAX_RETRIES - 1:
+            print(f"Retrying in {RETRY_DELAY} seconds...")
+            time.sleep(RETRY_DELAY)
+        else:
+            print("Max retries reached. Failed to send file.")
 
 if __name__ == "__main__":
     main()
