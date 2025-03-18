@@ -280,7 +280,7 @@ def main():
                 print(f"Running Java Block Multiplication for size {s} and block size {current_block_size}")
                 time_ = run_java_program(option=3, matrix_size=s, block_size=current_block_size)
                 writer.writerow({
-                    "language": "",
+                    "language": "Java",
                     "algorithm": "Block Multiplication (large sizes)",
                     "matrix_size": s,
                     "block_size": current_block_size,
