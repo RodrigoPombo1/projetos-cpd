@@ -166,7 +166,9 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
     SYSTEMTIME Time1, Time2;
     
     char st[100];
-    int i, j, k, ii, jj, kk, i_end, j_end, k_end;
+    int i, j, k, ii, jj, kk, i_end, j_end, k_end, ii_x_matrix_a_size, kk_x_matrix_a_size;
+
+	double matrix_a_element;
 
     double *matrix_a_pointer, *matrix_b_pointer;
     
@@ -215,15 +217,20 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
                 }
                 
                 // Process this block
+				// go trough the block in matrix A
                 for (ii = i; ii < i_end; ii++) {
-                    for (jj = k; jj < k_end; jj++) {
-                        // Get the element from matrix A
-                        double a_elem = matrix_a_pointer[ii*matrix_a_size + jj];
-                        
-                        // Multiply by corresponding row in matrix B
-                        for (kk = j; kk < j_end; kk++) {
-                            matrix_c_pointer[ii*matrix_a_size + kk] += 
-                                a_elem * matrix_b_pointer[jj*matrix_a_size + kk];
+					// this way we can already know the line of matrix a that we will use after
+					ii_x_matrix_a_size = ii * matrix_a_size;
+					// go through the block in matrix C
+                    for (kk = k; kk < k_end; kk++) {
+                        // since we already have kk now we can already get the element from the A matrix and store it's value 
+                        matrix_a_element = matrix_a_pointer[ii*matrix_a_size + kk];
+						// we can also already have the result of kk * matrix_a_size to know the line in b that will be accessed
+						kk_x_matrix_a_size = kk * matrix_a_size;
+                        // go through the block in matrix B
+                        for (jj = j; jj < j_end; jj++) {
+							// we iterate over the matrix C pointer instead of the matrix A pointer
+                            matrix_c_pointer[ii_x_matrix_a_size + jj] += matrix_a_element * matrix_b_pointer[kk_x_matrix_a_size + jj];
                         }
                     }
                 }

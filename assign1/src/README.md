@@ -22,9 +22,9 @@ All of the C++ make commands will do ```make clean``` automatically before compi
 
 To run java version:
 
-Compile with: ```javac matrixproduct.java```
+Compile with: ```javac -d bin matrixproduct.java```
 
-and then run : ```java matrixproduct``` 
+and then run : ```java -cp bin matrixproduct``` 
 
 ## Data collection
 

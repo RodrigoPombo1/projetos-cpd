@@ -78,7 +78,7 @@ def run_java_program(option, matrix_size, block_size=None):
     Runs the Java version with a given option, matrix size, and optional block size. Returns (execution_time) only.
     """
     # Compile Java
-    subprocess.run(["javac", "matrixproduct.java"], capture_output=True)
+    subprocess.run(["javac", "-d", "bin", "matrixproduct.java"], capture_output=True)
     
     input_lines = f"{option}\n{matrix_size}\n"
     if block_size is not None:
@@ -86,7 +86,7 @@ def run_java_program(option, matrix_size, block_size=None):
     input_lines += "0\n"
 
     process = subprocess.Popen(
-        ["java", "matrixproduct"],
+        ["java", "-cp", "bin", "matrixproduct"],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
