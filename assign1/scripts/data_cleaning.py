@@ -2,10 +2,22 @@ import pandas as pd
 
 df = pd.read_csv("../data/final/data.csv")
 
-grouped = df.groupby(["language", "algorithm", "matrix_size", "block_size"])[["execution_time", "L1_DCM", "L2_DCM"]].mean().reset_index()
-top3_per_group = df.sort_values(["language", "algorithm", "matrix_size", "block_size", "execution_time"]) \
-                        .groupby(["language", "algorithm", "matrix_size", "block_size"]) \
-                        .head(3)
+# replacing empty block sizes with "None" to ensure proper grouping
+df["block_size"] = df["block_size"].fillna("None")
 
+# calculate mean execution time and cache misses
+grouped = df.groupby(["language", "algorithm", "matrix_size", "block_size"], as_index=False)[["execution_time", "L1_DCM", "L2_DCM"]].mean()
+
+# sort before grouping to ensure correct top 3 selection
+df_sorted = df.sort_values(["language", "algorithm", "matrix_size", "block_size", "execution_time"])
+
+# get top 3 for each unique group (needs to be a copy avoid a warning)
+top3_per_group = df_sorted.groupby(["language", "algorithm", "matrix_size", "block_size"], as_index=False).head(3).copy()
+
+# replacing "None" back to empty before saving
+grouped["block_size"] = grouped["block_size"].replace("None", pd.NA)
+top3_per_group["block_size"] = top3_per_group["block_size"].replace("None", pd.NA)
+
+# Save results
 grouped.to_csv("../data/final/average_time_and_cache_misses_aggregated_per_language_algorithm_matrix_size_and_block_size.csv", index=False)
 top3_per_group.to_csv("../data/final/top_3_time_with_cache_misses_aggregated_per_language_algorithm_matrix_size_and_block_size.csv", index=False)

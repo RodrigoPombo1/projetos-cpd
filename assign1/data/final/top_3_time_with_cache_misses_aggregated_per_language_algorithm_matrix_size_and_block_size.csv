@@ -98,6 +98,90 @@ C++,Block Multiplication (large sizes),10240,256.0,768.57,142958768505.0,3565522
 C++,Block Multiplication (large sizes),10240,512.0,727.843,136742028569.0,314198185090.0
 C++,Block Multiplication (large sizes),10240,512.0,728.3,136963642986.0,313093219036.0
 C++,Block Multiplication (large sizes),10240,512.0,730.192,136861150727.0,313318439599.0
+C++,Line Multiplication,600,,0.098,27111017.0,58358196.0
+C++,Line Multiplication,600,,0.099,27110820.0,58412331.0
+C++,Line Multiplication,600,,0.099,27109876.0,57594422.0
+C++,Line Multiplication,1000,,0.476,125761731.0,261670833.0
+C++,Line Multiplication,1000,,0.477,125763765.0,261192699.0
+C++,Line Multiplication,1000,,0.477,125766432.0,267154384.0
+C++,Line Multiplication,1400,,1.533,346222016.0,714002524.0
+C++,Line Multiplication,1400,,1.536,346225568.0,703014278.0
+C++,Line Multiplication,1400,,1.538,346230231.0,704059269.0
+C++,Line Multiplication,1800,,3.363,746131507.0,1428425481.0
+C++,Line Multiplication,1800,,3.366,746143481.0,1436073487.0
+C++,Line Multiplication,1800,,3.369,746051254.0,1457684887.0
+C++,Line Multiplication,2200,,6.206,2075452355.0,2550385617.0
+C++,Line Multiplication,2200,,6.219,2074976202.0,2545017261.0
+C++,Line Multiplication,2200,,6.22,2074938233.0,2548536780.0
+C++,Line Multiplication,2600,,10.351,4413552039.0,4151757057.0
+C++,Line Multiplication,2600,,10.353,4413574826.0,4160782957.0
+C++,Line Multiplication,2600,,10.372,4413512549.0,4124540427.0
+C++,Line Multiplication,3000,,15.939,6781591366.0,6322473138.0
+C++,Line Multiplication,3000,,15.948,6781569847.0,6407444057.0
+C++,Line Multiplication,3000,,15.95,6781617306.0,6325555360.0
+C++,Line Multiplication MultiCore Listing 1,600,,0.08,3390276.0,7274095.0
+C++,Line Multiplication MultiCore Listing 1,600,,0.081,3390738.0,7197389.0
+C++,Line Multiplication MultiCore Listing 1,600,,0.083,3391663.0,7221182.0
+C++,Line Multiplication MultiCore Listing 1,1000,,0.503,15716320.0,33419945.0
+C++,Line Multiplication MultiCore Listing 1,1000,,0.504,15718894.0,33045054.0
+C++,Line Multiplication MultiCore Listing 1,1000,,0.504,15716312.0,32879237.0
+C++,Line Multiplication MultiCore Listing 1,1400,,1.858,43459996.0,87615204.0
+C++,Line Multiplication MultiCore Listing 1,1400,,1.861,43463443.0,87088482.0
+C++,Line Multiplication MultiCore Listing 1,1400,,1.863,43467609.0,87338998.0
+C++,Line Multiplication MultiCore Listing 1,1800,,4.339,93563076.0,181753239.0
+C++,Line Multiplication MultiCore Listing 1,1800,,4.361,93564142.0,181243316.0
+C++,Line Multiplication MultiCore Listing 1,1800,,4.386,93560672.0,184704161.0
+C++,Line Multiplication MultiCore Listing 1,2200,,8.348,258536639.0,331533793.0
+C++,Line Multiplication MultiCore Listing 1,2200,,8.388,258544153.0,329163517.0
+C++,Line Multiplication MultiCore Listing 1,2200,,8.388,258542841.0,332521702.0
+C++,Line Multiplication MultiCore Listing 1,2600,,13.823,549671261.0,548850592.0
+C++,Line Multiplication MultiCore Listing 1,2600,,13.899,549659409.0,545582881.0
+C++,Line Multiplication MultiCore Listing 1,2600,,13.923,549650446.0,538682540.0
+C++,Line Multiplication MultiCore Listing 1,3000,,21.173,845160820.0,831099451.0
+C++,Line Multiplication MultiCore Listing 1,3000,,21.371,845140298.0,835952361.0
+C++,Line Multiplication MultiCore Listing 1,3000,,21.399,845150931.0,845556320.0
+C++,Line Multiplication MultiCore Listing 2,600,,1.351,8815531.0,36508853.0
+C++,Line Multiplication MultiCore Listing 2,600,,1.358,8933647.0,37037085.0
+C++,Line Multiplication MultiCore Listing 2,600,,1.365,8816611.0,36450434.0
+C++,Line Multiplication MultiCore Listing 2,1000,,4.293,30217568.0,116458807.0
+C++,Line Multiplication MultiCore Listing 2,1000,,4.344,31448421.0,122516174.0
+C++,Line Multiplication MultiCore Listing 2,1000,,4.349,31507942.0,121408282.0
+C++,Line Multiplication MultiCore Listing 2,1400,,10.975,71042169.0,241405961.0
+C++,Line Multiplication MultiCore Listing 2,1400,,11.115,70694143.0,236447827.0
+C++,Line Multiplication MultiCore Listing 2,1400,,11.187,71717108.0,243396062.0
+C++,Line Multiplication MultiCore Listing 2,1800,,24.056,139195549.0,389185502.0
+C++,Line Multiplication MultiCore Listing 2,1800,,24.186,139985974.0,392460438.0
+C++,Line Multiplication MultiCore Listing 2,1800,,24.337,140330006.0,394272878.0
+C++,Line Multiplication MultiCore Listing 2,2200,,45.2,239897546.0,620496524.0
+C++,Line Multiplication MultiCore Listing 2,2200,,45.356,240234482.0,624669698.0
+C++,Line Multiplication MultiCore Listing 2,2200,,45.358,239770541.0,620449225.0
+C++,Line Multiplication MultiCore Listing 2,2600,,72.885,376780219.0,923026404.0
+C++,Line Multiplication MultiCore Listing 2,2600,,73.25,377552728.0,930571938.0
+C++,Line Multiplication MultiCore Listing 2,2600,,73.554,376356999.0,923595981.0
+C++,Line Multiplication MultiCore Listing 2,3000,,109.596,556975814.0,1287571298.0
+C++,Line Multiplication MultiCore Listing 2,3000,,109.812,556878655.0,1287278765.0
+C++,Line Multiplication MultiCore Listing 2,3000,,110.007,555723403.0,1290874864.0
+C++,Multiplication,600,,0.186,244763547.0,39367945.0
+C++,Multiplication,600,,0.187,244769649.0,39024348.0
+C++,Multiplication,600,,0.187,244766300.0,39371761.0
+C++,Multiplication,1000,,1.081,1224094464.0,305805157.0
+C++,Multiplication,1000,,1.091,1224003881.0,265519403.0
+C++,Multiplication,1000,,1.097,1228502865.0,277592178.0
+C++,Multiplication,1400,,3.234,3411479374.0,1214394131.0
+C++,Multiplication,1400,,3.26,3420938680.0,1260649850.0
+C++,Multiplication,1400,,3.303,3420693750.0,1282587709.0
+C++,Multiplication,1800,,17.845,9078697613.0,7383348115.0
+C++,Multiplication,1800,,17.864,9080500253.0,7933285126.0
+C++,Multiplication,1800,,17.884,9047400995.0,7836738413.0
+C++,Multiplication,2200,,37.956,17634463125.0,22631620691.0
+C++,Multiplication,2200,,38.034,17632182168.0,22513532549.0
+C++,Multiplication,2200,,38.04,17655565491.0,22269672978.0
+C++,Multiplication,2600,,67.686,30877996345.0,50342662316.0
+C++,Multiplication,2600,,67.922,30882418080.0,50424142855.0
+C++,Multiplication,2600,,67.942,30877560097.0,51170665275.0
+C++,Multiplication,3000,,113.708,50291239615.0,96329822077.0
+C++,Multiplication,3000,,113.911,50284693082.0,96435766198.0
+C++,Multiplication,3000,,113.964,50294952568.0,95616615154.0
 Java,Block Multiplication,600,128.0,0.133,,
 Java,Block Multiplication,600,128.0,0.134,,
 Java,Block Multiplication,600,128.0,0.134,,
@@ -197,3 +281,45 @@ Java,Block Multiplication (large sizes),10240,256.0,579.226,,
 Java,Block Multiplication (large sizes),10240,512.0,526.881,,
 Java,Block Multiplication (large sizes),10240,512.0,527.198,,
 Java,Block Multiplication (large sizes),10240,512.0,529.761,,
+Java,Line Multiplication,600,,0.115,,
+Java,Line Multiplication,600,,0.116,,
+Java,Line Multiplication,600,,0.116,,
+Java,Line Multiplication,1000,,0.518,,
+Java,Line Multiplication,1000,,0.518,,
+Java,Line Multiplication,1000,,0.52,,
+Java,Line Multiplication,1400,,1.671,,
+Java,Line Multiplication,1400,,1.674,,
+Java,Line Multiplication,1400,,1.675,,
+Java,Line Multiplication,1800,,3.66,,
+Java,Line Multiplication,1800,,3.663,,
+Java,Line Multiplication,1800,,3.668,,
+Java,Line Multiplication,2200,,6.734,,
+Java,Line Multiplication,2200,,6.734,,
+Java,Line Multiplication,2200,,6.861,,
+Java,Line Multiplication,2600,,11.377,,
+Java,Line Multiplication,2600,,11.389,,
+Java,Line Multiplication,2600,,11.392,,
+Java,Line Multiplication,3000,,17.459,,
+Java,Line Multiplication,3000,,17.512,,
+Java,Line Multiplication,3000,,17.528,,
+Java,Multiplication,600,,0.201,,
+Java,Multiplication,600,,0.201,,
+Java,Multiplication,600,,0.202,,
+Java,Multiplication,1000,,1.27,,
+Java,Multiplication,1000,,1.286,,
+Java,Multiplication,1000,,1.295,,
+Java,Multiplication,1400,,3.886,,
+Java,Multiplication,1400,,3.941,,
+Java,Multiplication,1400,,3.95,,
+Java,Multiplication,1800,,18.257,,
+Java,Multiplication,1800,,18.288,,
+Java,Multiplication,1800,,18.291,,
+Java,Multiplication,2200,,38.624,,
+Java,Multiplication,2200,,38.783,,
+Java,Multiplication,2200,,38.804,,
+Java,Multiplication,2600,,68.267,,
+Java,Multiplication,2600,,68.571,,
+Java,Multiplication,2600,,68.993,,
+Java,Multiplication,3000,,113.899,,
+Java,Multiplication,3000,,114.02,,
+Java,Multiplication,3000,,114.137,,
