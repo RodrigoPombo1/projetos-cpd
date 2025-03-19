@@ -18,6 +18,25 @@ top3_per_group = df_sorted.groupby(["language", "algorithm", "matrix_size", "blo
 grouped["block_size"] = grouped["block_size"].replace("None", pd.NA)
 top3_per_group["block_size"] = top3_per_group["block_size"].replace("None", pd.NA)
 
+# order for the algorithms
+algorithm_order = [
+    "Multiplication",
+    "Line Multiplication",
+    "Line Multiplication MultiCore Listing 1",
+    "Line Multiplication MultiCore Listing 2",
+    "Block Multiplication",
+    "Block Multiplication (large sizes)"
+]
+
+# sorted mean grouped
+grouped["algorithm"] = pd.Categorical(grouped["algorithm"], categories=algorithm_order, ordered=True)
+grouped = grouped.sort_values(["language", "algorithm", "matrix_size", "block_size"])
+
+# sort top 3 grouped
+top3_per_group["algorithm"] = pd.Categorical(top3_per_group["algorithm"], categories=algorithm_order, ordered=True)
+top3_per_group = top3_per_group.sort_values(["language", "algorithm", "matrix_size", "block_size"])
+
+
 # Save results
 grouped.to_csv("../data/final/average_time_and_cache_misses_aggregated_per_language_algorithm_matrix_size_and_block_size.csv", index=False)
 top3_per_group.to_csv("../data/final/top_3_time_with_cache_misses_aggregated_per_language_algorithm_matrix_size_and_block_size.csv", index=False)
