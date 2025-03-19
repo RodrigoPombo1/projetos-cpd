@@ -1,0 +1,199 @@
+language,algorithm,matrix_size,block_size,execution_time,L1_DCM,L2_DCM
+C++,Block Multiplication,600,128.0,0.151,32389799.0,28431974.0
+C++,Block Multiplication,600,128.0,0.151,32397000.0,27544277.0
+C++,Block Multiplication,600,128.0,0.151,32394951.0,28322882.0
+C++,Block Multiplication,600,256.0,0.147,30305540.0,72378835.0
+C++,Block Multiplication,600,256.0,0.147,30302820.0,74186896.0
+C++,Block Multiplication,600,256.0,0.147,30304382.0,71686053.0
+C++,Block Multiplication,600,512.0,0.145,29210430.0,67269483.0
+C++,Block Multiplication,600,512.0,0.145,29209788.0,67379915.0
+C++,Block Multiplication,600,512.0,0.145,29210883.0,68629885.0
+C++,Block Multiplication,1000,128.0,0.694,147706619.0,150450098.0
+C++,Block Multiplication,1000,128.0,0.695,147714802.0,148211804.0
+C++,Block Multiplication,1000,128.0,0.696,147704350.0,152003684.0
+C++,Block Multiplication,1000,256.0,0.672,136962333.0,369795507.0
+C++,Block Multiplication,1000,256.0,0.673,136952310.0,377427608.0
+C++,Block Multiplication,1000,256.0,0.673,136951056.0,374974459.0
+C++,Block Multiplication,1000,512.0,0.662,131206820.0,316712102.0
+C++,Block Multiplication,1000,512.0,0.662,131213238.0,310825125.0
+C++,Block Multiplication,1000,512.0,0.662,131211591.0,310010037.0
+C++,Block Multiplication,1400,128.0,1.895,403566350.0,434034402.0
+C++,Block Multiplication,1400,128.0,1.896,403537511.0,453029878.0
+C++,Block Multiplication,1400,128.0,1.896,403552682.0,413567131.0
+C++,Block Multiplication,1400,256.0,1.845,377722340.0,1013099330.0
+C++,Block Multiplication,1400,256.0,1.845,377751199.0,995598351.0
+C++,Block Multiplication,1400,256.0,1.846,377722938.0,1017387489.0
+C++,Block Multiplication,1400,512.0,1.81,361363973.0,866368611.0
+C++,Block Multiplication,1400,512.0,1.814,361363072.0,867037948.0
+C++,Block Multiplication,1400,512.0,1.815,361359187.0,859708008.0
+C++,Block Multiplication,1800,128.0,4.031,850518324.0,980844523.0
+C++,Block Multiplication,1800,128.0,4.031,850490882.0,938630367.0
+C++,Block Multiplication,1800,128.0,4.031,850557327.0,826138117.0
+C++,Block Multiplication,1800,256.0,3.909,799310166.0,2149890524.0
+C++,Block Multiplication,1800,256.0,3.91,799373066.0,2148636161.0
+C++,Block Multiplication,1800,256.0,3.911,799336692.0,2169626285.0
+C++,Block Multiplication,1800,512.0,3.844,769510830.0,1850804082.0
+C++,Block Multiplication,1800,512.0,3.847,769561119.0,1856782398.0
+C++,Block Multiplication,1800,512.0,3.85,769508795.0,1856086077.0
+C++,Block Multiplication,2200,128.0,7.366,1560530990.0,1612876569.0
+C++,Block Multiplication,2200,128.0,7.369,1560528869.0,1625481003.0
+C++,Block Multiplication,2200,128.0,7.372,1560420787.0,1625663600.0
+C++,Block Multiplication,2200,256.0,7.146,1465719620.0,3998247865.0
+C++,Block Multiplication,2200,256.0,7.147,1465726388.0,3922574916.0
+C++,Block Multiplication,2200,256.0,7.147,1465693332.0,3923708473.0
+C++,Block Multiplication,2200,512.0,7.039,1410793969.0,3415864395.0
+C++,Block Multiplication,2200,512.0,7.04,1410779680.0,3445215319.0
+C++,Block Multiplication,2200,512.0,7.041,1409421232.0,3483851952.0
+C++,Block Multiplication,2600,128.0,12.188,2622662051.0,2641974360.0
+C++,Block Multiplication,2600,128.0,12.191,2622643707.0,2678989379.0
+C++,Block Multiplication,2600,128.0,12.191,2622567808.0,2728234526.0
+C++,Block Multiplication,2600,256.0,11.803,2424669599.0,6434030372.0
+C++,Block Multiplication,2600,256.0,11.803,2424663770.0,6439551259.0
+C++,Block Multiplication,2600,256.0,11.803,2424635142.0,6439431687.0
+C++,Block Multiplication,2600,512.0,11.63,2329508641.0,5594283056.0
+C++,Block Multiplication,2600,512.0,11.631,2329397824.0,5474814628.0
+C++,Block Multiplication,2600,512.0,11.631,2329444529.0,5479833993.0
+C++,Block Multiplication,3000,128.0,18.669,3987074983.0,3930716368.0
+C++,Block Multiplication,3000,128.0,18.675,3987110581.0,3757354573.0
+C++,Block Multiplication,3000,128.0,18.677,3987130643.0,3846715586.0
+C++,Block Multiplication,3000,256.0,18.084,3698003893.0,9995685462.0
+C++,Block Multiplication,3000,256.0,18.085,3697998281.0,10192259741.0
+C++,Block Multiplication,3000,256.0,18.09,3698078201.0,10053294756.0
+C++,Block Multiplication,3000,512.0,17.797,3552076669.0,8587525701.0
+C++,Block Multiplication,3000,512.0,17.798,3551796056.0,8591119714.0
+C++,Block Multiplication,3000,512.0,17.807,3551824485.0,8587680589.0
+C++,Block Multiplication (large sizes),4096,128.0,49.654,9966289346.0,34135410649.0
+C++,Block Multiplication (large sizes),4096,128.0,49.693,9964334379.0,34137434000.0
+C++,Block Multiplication (large sizes),4096,128.0,49.728,9944535670.0,34042903776.0
+C++,Block Multiplication (large sizes),4096,256.0,46.919,9164816965.0,23286750181.0
+C++,Block Multiplication (large sizes),4096,256.0,47.531,9159363613.0,23617781447.0
+C++,Block Multiplication (large sizes),4096,256.0,47.654,9169917286.0,23336263415.0
+C++,Block Multiplication (large sizes),4096,512.0,46.45,8755057342.0,20081323445.0
+C++,Block Multiplication (large sizes),4096,512.0,49.834,8768148904.0,19949089361.0
+C++,Block Multiplication (large sizes),4096,512.0,49.896,8767835822.0,19953381997.0
+C++,Block Multiplication (large sizes),6144,128.0,169.228,33538621576.0,112469437378.0
+C++,Block Multiplication (large sizes),6144,128.0,169.595,33536119448.0,111251095295.0
+C++,Block Multiplication (large sizes),6144,128.0,169.67,33529514497.0,112081005443.0
+C++,Block Multiplication (large sizes),6144,256.0,160.144,30879172274.0,77841181410.0
+C++,Block Multiplication (large sizes),6144,256.0,161.234,30893771958.0,78044579661.0
+C++,Block Multiplication (large sizes),6144,256.0,161.652,30921956393.0,78034397210.0
+C++,Block Multiplication (large sizes),6144,512.0,155.664,29568394261.0,68908232221.0
+C++,Block Multiplication (large sizes),6144,512.0,155.944,29581290981.0,68901222550.0
+C++,Block Multiplication (large sizes),6144,512.0,156.064,29559686349.0,68056235479.0
+C++,Block Multiplication (large sizes),8192,128.0,387.117,79642195739.0,265477781508.0
+C++,Block Multiplication (large sizes),8192,128.0,387.159,79656089021.0,268970860699.0
+C++,Block Multiplication (large sizes),8192,128.0,387.19,79646095392.0,271840870039.0
+C++,Block Multiplication (large sizes),8192,256.0,462.562,73479008283.0,174918535373.0
+C++,Block Multiplication (large sizes),8192,256.0,463.392,73589168244.0,175926990735.0
+C++,Block Multiplication (large sizes),8192,256.0,467.433,73595692360.0,172540635748.0
+C++,Block Multiplication (large sizes),8192,512.0,433.687,70205124230.0,154524617997.0
+C++,Block Multiplication (large sizes),8192,512.0,436.995,70202568635.0,156511950785.0
+C++,Block Multiplication (large sizes),8192,512.0,437.077,70229512378.0,151131351264.0
+C++,Block Multiplication (large sizes),10240,128.0,814.979,155231143929.0,516254377567.0
+C++,Block Multiplication (large sizes),10240,128.0,816.82,155208339929.0,520494096159.0
+C++,Block Multiplication (large sizes),10240,128.0,817.039,155183304603.0,518101820183.0
+C++,Block Multiplication (large sizes),10240,256.0,766.539,143113197707.0,355293588533.0
+C++,Block Multiplication (large sizes),10240,256.0,768.227,142940540038.0,355879626759.0
+C++,Block Multiplication (large sizes),10240,256.0,768.57,142958768505.0,356552238378.0
+C++,Block Multiplication (large sizes),10240,512.0,727.843,136742028569.0,314198185090.0
+C++,Block Multiplication (large sizes),10240,512.0,728.3,136963642986.0,313093219036.0
+C++,Block Multiplication (large sizes),10240,512.0,730.192,136861150727.0,313318439599.0
+Java,Block Multiplication,600,128.0,0.133,,
+Java,Block Multiplication,600,128.0,0.134,,
+Java,Block Multiplication,600,128.0,0.134,,
+Java,Block Multiplication,600,256.0,0.132,,
+Java,Block Multiplication,600,256.0,0.133,,
+Java,Block Multiplication,600,256.0,0.133,,
+Java,Block Multiplication,600,512.0,0.13,,
+Java,Block Multiplication,600,512.0,0.13,,
+Java,Block Multiplication,600,512.0,0.13,,
+Java,Block Multiplication,1000,128.0,0.576,,
+Java,Block Multiplication,1000,128.0,0.581,,
+Java,Block Multiplication,1000,128.0,0.582,,
+Java,Block Multiplication,1000,256.0,0.572,,
+Java,Block Multiplication,1000,256.0,0.573,,
+Java,Block Multiplication,1000,256.0,0.573,,
+Java,Block Multiplication,1000,512.0,0.557,,
+Java,Block Multiplication,1000,512.0,0.557,,
+Java,Block Multiplication,1000,512.0,0.557,,
+Java,Block Multiplication,1400,128.0,1.585,,
+Java,Block Multiplication,1400,128.0,1.586,,
+Java,Block Multiplication,1400,128.0,1.587,,
+Java,Block Multiplication,1400,256.0,1.557,,
+Java,Block Multiplication,1400,256.0,1.559,,
+Java,Block Multiplication,1400,256.0,1.56,,
+Java,Block Multiplication,1400,512.0,1.524,,
+Java,Block Multiplication,1400,512.0,1.525,,
+Java,Block Multiplication,1400,512.0,1.526,,
+Java,Block Multiplication,1800,128.0,3.376,,
+Java,Block Multiplication,1800,128.0,3.379,,
+Java,Block Multiplication,1800,128.0,3.379,,
+Java,Block Multiplication,1800,256.0,3.312,,
+Java,Block Multiplication,1800,256.0,3.313,,
+Java,Block Multiplication,1800,256.0,3.314,,
+Java,Block Multiplication,1800,512.0,3.217,,
+Java,Block Multiplication,1800,512.0,3.219,,
+Java,Block Multiplication,1800,512.0,3.22,,
+Java,Block Multiplication,2200,128.0,5.16,,
+Java,Block Multiplication,2200,128.0,5.205,,
+Java,Block Multiplication,2200,128.0,6.108,,
+Java,Block Multiplication,2200,256.0,5.334,,
+Java,Block Multiplication,2200,256.0,6.038,,
+Java,Block Multiplication,2200,256.0,6.042,,
+Java,Block Multiplication,2200,512.0,5.918,,
+Java,Block Multiplication,2200,512.0,5.919,,
+Java,Block Multiplication,2200,512.0,5.921,,
+Java,Block Multiplication,2600,128.0,8.422,,
+Java,Block Multiplication,2600,128.0,8.429,,
+Java,Block Multiplication,2600,128.0,8.446,,
+Java,Block Multiplication,2600,256.0,8.479,,
+Java,Block Multiplication,2600,256.0,8.491,,
+Java,Block Multiplication,2600,256.0,8.528,,
+Java,Block Multiplication,2600,512.0,8.349,,
+Java,Block Multiplication,2600,512.0,8.353,,
+Java,Block Multiplication,2600,512.0,8.361,,
+Java,Block Multiplication,3000,128.0,12.835,,
+Java,Block Multiplication,3000,128.0,12.852,,
+Java,Block Multiplication,3000,128.0,12.899,,
+Java,Block Multiplication,3000,256.0,12.99,,
+Java,Block Multiplication,3000,256.0,13.015,,
+Java,Block Multiplication,3000,256.0,13.02,,
+Java,Block Multiplication,3000,512.0,12.752,,
+Java,Block Multiplication,3000,512.0,12.757,,
+Java,Block Multiplication,3000,512.0,12.773,,
+Java,Block Multiplication (large sizes),4096,128.0,39.547,,
+Java,Block Multiplication (large sizes),4096,128.0,39.595,,
+Java,Block Multiplication (large sizes),4096,128.0,40.079,,
+Java,Block Multiplication (large sizes),4096,256.0,34.537,,
+Java,Block Multiplication (large sizes),4096,256.0,34.608,,
+Java,Block Multiplication (large sizes),4096,256.0,35.646,,
+Java,Block Multiplication (large sizes),4096,512.0,36.027,,
+Java,Block Multiplication (large sizes),4096,512.0,38.843,,
+Java,Block Multiplication (large sizes),4096,512.0,40.019,,
+Java,Block Multiplication (large sizes),6144,128.0,132.452,,
+Java,Block Multiplication (large sizes),6144,128.0,134.004,,
+Java,Block Multiplication (large sizes),6144,128.0,134.094,,
+Java,Block Multiplication (large sizes),6144,256.0,120.125,,
+Java,Block Multiplication (large sizes),6144,256.0,120.236,,
+Java,Block Multiplication (large sizes),6144,256.0,121.586,,
+Java,Block Multiplication (large sizes),6144,512.0,112.702,,
+Java,Block Multiplication (large sizes),6144,512.0,117.216,,
+Java,Block Multiplication (large sizes),6144,512.0,117.914,,
+Java,Block Multiplication (large sizes),8192,128.0,299.522,,
+Java,Block Multiplication (large sizes),8192,128.0,308.956,,
+Java,Block Multiplication (large sizes),8192,128.0,309.298,,
+Java,Block Multiplication (large sizes),8192,256.0,403.698,,
+Java,Block Multiplication (large sizes),8192,256.0,406.91,,
+Java,Block Multiplication (large sizes),8192,256.0,410.069,,
+Java,Block Multiplication (large sizes),8192,512.0,345.457,,
+Java,Block Multiplication (large sizes),8192,512.0,346.005,,
+Java,Block Multiplication (large sizes),8192,512.0,351.814,,
+Java,Block Multiplication (large sizes),10240,128.0,651.172,,
+Java,Block Multiplication (large sizes),10240,128.0,653.581,,
+Java,Block Multiplication (large sizes),10240,128.0,657.83,,
+Java,Block Multiplication (large sizes),10240,256.0,575.005,,
+Java,Block Multiplication (large sizes),10240,256.0,577.71,,
+Java,Block Multiplication (large sizes),10240,256.0,579.226,,
+Java,Block Multiplication (large sizes),10240,512.0,526.881,,
+Java,Block Multiplication (large sizes),10240,512.0,527.198,,
+Java,Block Multiplication (large sizes),10240,512.0,529.761,,
