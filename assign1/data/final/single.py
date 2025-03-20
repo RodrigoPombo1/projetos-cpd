@@ -223,11 +223,130 @@ def plot_improvement_ratio():
     plt.savefig(os.path.join(EXEC_TIME_DIR, 'single_core_improvement_ratio.png'))
     plt.close()
 
-plot_single_core_comparison()
-plot_cross_language_comparison()
-plot_cache_comparison()
-plot_growth_analysis()
-plot_time_vs_cache()
-plot_improvement_ratio()
+
+# 7. Cross-cache comparison (L1 vs L2)
+def plot_cross_cache_comparison():
+    # Cache data only available for C++
+    cpp_data = avg_data[(avg_data['language'] == 'C++') &
+                       (avg_data['algorithm'].isin(single_core_algos)) &
+                       (avg_data['matrix_size'].isin(standard_sizes))]
+    
+    # Plot L1 and L2 cache misses for both algorithms
+    plt.figure(figsize=(14, 10))
+    
+    for algo in single_core_algos:
+        algo_data = cpp_data[cpp_data['algorithm'] == algo]
+        plt.plot(algo_data['matrix_size'], algo_data['L1_DCM'], 
+                marker='o', linestyle='-', label=f'{algo} - L1 Cache')
+        plt.plot(algo_data['matrix_size'], algo_data['L2_DCM'], 
+                marker='s', linestyle='--', label=f'{algo} - L2 Cache')
+    
+    plt.title('L1 vs L2 Cache Misses: Single-Core Algorithms (C++)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'cross_cache_comparison.png'))
+    plt.close()
+
+def plot_large_block_multiplication_cache_comparison():
+    """Plot L1 and L2 cache misses for Block Multiplication with large matrix sizes"""
+    # Define large matrix sizes
+    large_sizes = [4096, 6144, 8192, 10240]
+    
+    block_data = avg_data[(avg_data['language'] == 'C++') &
+                         (avg_data['algorithm'] == 'Block Multiplication (large sizes)') &
+                         (avg_data['matrix_size'].isin(large_sizes))]
+    
+    block_sizes = sorted(block_data['block_size'].unique())
+    
+    plt.figure(figsize=(14, 10))
+    
+    l1_style = '-'
+    l2_style = '--'
+    markers = ['o', 's', '^', 'D']
+    
+    for i, block_size in enumerate(block_sizes):
+        if pd.isna(block_size):
+            continue
+            
+        size_data = block_data[block_data['block_size'] == block_size]
+        
+        # Plot L1 cache misses
+        plt.plot(size_data['matrix_size'], size_data['L1_DCM'], 
+                marker=markers[i % len(markers)], linestyle=l1_style, 
+                label=f'Block Size {int(block_size)} - L1 Cache')
+        
+        # Plot L2 cache misses
+        plt.plot(size_data['matrix_size'], size_data['L2_DCM'], 
+                marker=markers[i % len(markers)], linestyle=l2_style, 
+                label=f'Block Size {int(block_size)} - L2 Cache')
+    
+    plt.xticks(large_sizes, [str(size) for size in large_sizes])
+    
+    plt.title('L1 vs L2 Cache Misses: Block Multiplication (Large Sizes)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'large_block_multiplication_cache_comparison.png'))
+    plt.close()
+
+def plot_cpp_vs_java_large_block_multiplication():
+    """Compare C++ vs Java execution times for Block Multiplication with large matrix sizes"""
+    large_sizes = [4096, 6144, 8192, 10240]
+    
+    large_data = avg_data[
+        (avg_data['algorithm'] == 'Block Multiplication (large sizes)') &
+        (avg_data['matrix_size'].isin(large_sizes))
+    ]
+    
+    plt.figure(figsize=(14, 10))
+    
+    line_styles = ['-', '--', '-.', ':']
+    markers = ['o', 's', '^', 'D']
+    
+    # For each language and block size
+    for i, language in enumerate(['C++', 'Java']):
+        lang_data = large_data[large_data['language'] == language]
+        
+        for j, block_size in enumerate(sorted(lang_data['block_size'].unique())):
+            if pd.isna(block_size):
+                continue
+                
+            block_data = lang_data[lang_data['block_size'] == block_size]
+            
+            block_data = block_data.sort_values('matrix_size')
+            
+            plt.plot(block_data['matrix_size'], block_data['execution_time'], 
+                    marker=markers[j % len(markers)], 
+                    linestyle=line_styles[j % len(line_styles)], 
+                    label=f'{language} - Block Size {int(block_size)}')
+    
+    plt.xticks(large_sizes, [str(size) for size in large_sizes])
+    
+    plt.title('C++ vs Java: Block Multiplication Execution Time (Large Sizes)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Execution Time (seconds)')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_time))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(EXEC_TIME_DIR, 'cpp_vs_java_large_block_multiplication.png'))
+    plt.close()
+
+#plot_single_core_comparison()
+#plot_cross_language_comparison()
+#plot_cache_comparison()
+#plot_growth_analysis()
+#plot_time_vs_cache()
+#plot_improvement_ratio()
+#plot_cross_cache_comparison()
+#plot_large_block_multiplication_cache_comparison()
+plot_cpp_vs_java_large_block_multiplication()
 
 print("All single-core comparison graphs have been generated successfully!")
