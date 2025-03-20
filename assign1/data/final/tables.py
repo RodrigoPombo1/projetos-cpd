@@ -46,7 +46,7 @@ def create_table_image(data, headers, title, filename):
     col_width = 2.5
     
     fig_width = col_width * len(headers)
-    fig_height = row_height * (len(data) + 1) + 1  
+    fig_height = row_height * (len(data) + 1) + 1 
     
     fig, ax = plt.subplots(figsize=(fig_width, fig_height))
     ax.axis('off')
@@ -90,7 +90,7 @@ def create_execution_time_table(language, algorithm, block_size=None):
     filtered_avg = filtered_avg.sort_values('matrix_size')
     
     table_data = []
-    headers = ["Matrix Size", "First Run", "Second Run", "Third Run", "Average"]
+    headers = ["Matrix Size", "Fastest Run", "2nd Fastest Run", "3rd Fastest Run", "Average"]
     
     for _, row in filtered_avg.iterrows():
         matrix_size = int(row['matrix_size'])
@@ -134,7 +134,7 @@ def create_cache_miss_table(algorithm, matrix_type, block_size=None):
     filtered_avg = filtered_avg.sort_values('matrix_size')
     
     table_data = []
-    headers = ["Matrix Size", "First Run", "Second Run", "Third Run", "Average"]
+    headers = ["Matrix Size", "Best Run", "2nd Best Run", "3rd Best Run", "Average"]
     
     cache_column = f"{matrix_type}_DCM"
     
