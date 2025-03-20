@@ -41,48 +41,84 @@ C++,Line Multiplication,2600,,10.372,4413512549.0,4124540427.0
 C++,Line Multiplication,3000,,15.939,6781591366.0,6322473138.0
 C++,Line Multiplication,3000,,15.948,6781569847.0,6407444057.0
 C++,Line Multiplication,3000,,15.95,6781617306.0,6325555360.0
-C++,Line Multiplication MultiCore Listing 1,600,,0.08,3390276.0,7274095.0
-C++,Line Multiplication MultiCore Listing 1,600,,0.081,3390738.0,7197389.0
-C++,Line Multiplication MultiCore Listing 1,600,,0.083,3391663.0,7221182.0
-C++,Line Multiplication MultiCore Listing 1,1000,,0.503,15716320.0,33419945.0
-C++,Line Multiplication MultiCore Listing 1,1000,,0.504,15718894.0,33045054.0
-C++,Line Multiplication MultiCore Listing 1,1000,,0.504,15716312.0,32879237.0
-C++,Line Multiplication MultiCore Listing 1,1400,,1.858,43459996.0,87615204.0
-C++,Line Multiplication MultiCore Listing 1,1400,,1.861,43463443.0,87088482.0
-C++,Line Multiplication MultiCore Listing 1,1400,,1.863,43467609.0,87338998.0
-C++,Line Multiplication MultiCore Listing 1,1800,,4.339,93563076.0,181753239.0
-C++,Line Multiplication MultiCore Listing 1,1800,,4.361,93564142.0,181243316.0
-C++,Line Multiplication MultiCore Listing 1,1800,,4.386,93560672.0,184704161.0
-C++,Line Multiplication MultiCore Listing 1,2200,,8.348,258536639.0,331533793.0
-C++,Line Multiplication MultiCore Listing 1,2200,,8.388,258544153.0,329163517.0
-C++,Line Multiplication MultiCore Listing 1,2200,,8.388,258542841.0,332521702.0
-C++,Line Multiplication MultiCore Listing 1,2600,,13.823,549671261.0,548850592.0
-C++,Line Multiplication MultiCore Listing 1,2600,,13.899,549659409.0,545582881.0
-C++,Line Multiplication MultiCore Listing 1,2600,,13.923,549650446.0,538682540.0
-C++,Line Multiplication MultiCore Listing 1,3000,,21.173,845160820.0,831099451.0
-C++,Line Multiplication MultiCore Listing 1,3000,,21.371,845140298.0,835952361.0
-C++,Line Multiplication MultiCore Listing 1,3000,,21.399,845150931.0,845556320.0
-C++,Line Multiplication MultiCore Listing 2,600,,1.351,8815531.0,36508853.0
-C++,Line Multiplication MultiCore Listing 2,600,,1.358,8933647.0,37037085.0
-C++,Line Multiplication MultiCore Listing 2,600,,1.365,8816611.0,36450434.0
-C++,Line Multiplication MultiCore Listing 2,1000,,4.293,30217568.0,116458807.0
-C++,Line Multiplication MultiCore Listing 2,1000,,4.344,31448421.0,122516174.0
-C++,Line Multiplication MultiCore Listing 2,1000,,4.349,31507942.0,121408282.0
-C++,Line Multiplication MultiCore Listing 2,1400,,10.975,71042169.0,241405961.0
-C++,Line Multiplication MultiCore Listing 2,1400,,11.115,70694143.0,236447827.0
-C++,Line Multiplication MultiCore Listing 2,1400,,11.187,71717108.0,243396062.0
-C++,Line Multiplication MultiCore Listing 2,1800,,24.056,139195549.0,389185502.0
-C++,Line Multiplication MultiCore Listing 2,1800,,24.186,139985974.0,392460438.0
-C++,Line Multiplication MultiCore Listing 2,1800,,24.337,140330006.0,394272878.0
-C++,Line Multiplication MultiCore Listing 2,2200,,45.2,239897546.0,620496524.0
-C++,Line Multiplication MultiCore Listing 2,2200,,45.356,240234482.0,624669698.0
-C++,Line Multiplication MultiCore Listing 2,2200,,45.358,239770541.0,620449225.0
-C++,Line Multiplication MultiCore Listing 2,2600,,72.885,376780219.0,923026404.0
-C++,Line Multiplication MultiCore Listing 2,2600,,73.25,377552728.0,930571938.0
-C++,Line Multiplication MultiCore Listing 2,2600,,73.554,376356999.0,923595981.0
-C++,Line Multiplication MultiCore Listing 2,3000,,109.596,556975814.0,1287571298.0
-C++,Line Multiplication MultiCore Listing 2,3000,,109.812,556878655.0,1287278765.0
-C++,Line Multiplication MultiCore Listing 2,3000,,110.007,555723403.0,1290874864.0
+C++,Line Multiplication (large sizes),4096,,41.224,17545493580.0,16229303265.0
+C++,Line Multiplication (large sizes),4096,,41.244,17540278697.0,16265185030.0
+C++,Line Multiplication (large sizes),4096,,41.254,17536334596.0,16248712254.0
+C++,Line Multiplication (large sizes),6144,,139.43,59110156164.0,53211921566.0
+C++,Line Multiplication (large sizes),6144,,139.468,59138913087.0,53624545385.0
+C++,Line Multiplication (large sizes),6144,,139.529,59191366700.0,54419966095.0
+C++,Line Multiplication (large sizes),8192,,328.282,139963998061.0,125150242114.0
+C++,Line Multiplication (large sizes),8192,,330.31,139960777760.0,124877621476.0
+C++,Line Multiplication (large sizes),8192,,331.263,139981530112.0,125070103010.0
+C++,Line Multiplication (large sizes),10240,,639.289,273648278552.0,250302395594.0
+C++,Line Multiplication (large sizes),10240,,642.014,273478135768.0,248871195914.0
+C++,Line Multiplication (large sizes),10240,,643.96,273367329679.0,246957748701.0
+C++,Line Multiplication MultiCore Listing 1,600,,0.013,3390677.0,7270445.0
+C++,Line Multiplication MultiCore Listing 1,600,,0.013,3392990.0,7160478.0
+C++,Line Multiplication MultiCore Listing 1,600,,0.013,3390440.0,7136818.0
+C++,Line Multiplication MultiCore Listing 1,1000,,0.065,15718452.0,33032021.0
+C++,Line Multiplication MultiCore Listing 1,1000,,0.065,15716685.0,32815242.0
+C++,Line Multiplication MultiCore Listing 1,1000,,0.065,15716869.0,32991571.0
+C++,Line Multiplication MultiCore Listing 1,1400,,0.224,43456698.0,87408294.0
+C++,Line Multiplication MultiCore Listing 1,1400,,0.224,43457183.0,87457758.0
+C++,Line Multiplication MultiCore Listing 1,1400,,0.224,43455100.0,87895747.0
+C++,Line Multiplication MultiCore Listing 1,1800,,0.526,93554745.0,184414632.0
+C++,Line Multiplication MultiCore Listing 1,1800,,0.528,93550860.0,185515000.0
+C++,Line Multiplication MultiCore Listing 1,1800,,0.529,93550118.0,184398569.0
+C++,Line Multiplication MultiCore Listing 1,2200,,0.985,258590096.0,335353785.0
+C++,Line Multiplication MultiCore Listing 1,2200,,0.985,258530793.0,331916197.0
+C++,Line Multiplication MultiCore Listing 1,2200,,0.986,258635712.0,337450648.0
+C++,Line Multiplication MultiCore Listing 1,2600,,1.676,549704328.0,555403693.0
+C++,Line Multiplication MultiCore Listing 1,2600,,1.678,549703485.0,553924119.0
+C++,Line Multiplication MultiCore Listing 1,2600,,1.679,549700664.0,550379475.0
+C++,Line Multiplication MultiCore Listing 1,3000,,2.575,845165231.0,855545271.0
+C++,Line Multiplication MultiCore Listing 1,3000,,2.63,845162664.0,847907511.0
+C++,Line Multiplication MultiCore Listing 1,3000,,2.634,845162955.0,846144033.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),4096,,7.143,2201027458.0,2158707299.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),4096,,7.497,2201572450.0,2144341923.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),4096,,7.501,2203296558.0,2192890768.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),6144,,28.502,7428751999.0,7254766215.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),6144,,28.657,7427229206.0,7290710667.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),6144,,28.864,7426002855.0,7259283564.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),8192,,67.617,17505088648.0,17328044010.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),8192,,68.304,17580854470.0,17587215160.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),8192,,68.491,17508363106.0,17309455615.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),10240,,146.216,34351179027.0,33320805542.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),10240,,146.65,34350663781.0,32951332567.0
+C++,Line Multiplication MultiCore Listing 1 (large sizes),10240,,148.205,34347916000.0,33103046797.0
+C++,Line Multiplication MultiCore Listing 2,600,,0.173,8884760.0,36967628.0
+C++,Line Multiplication MultiCore Listing 2,600,,0.173,9028736.0,37319504.0
+C++,Line Multiplication MultiCore Listing 2,600,,0.174,8858457.0,36437288.0
+C++,Line Multiplication MultiCore Listing 2,1000,,0.539,30607516.0,116548770.0
+C++,Line Multiplication MultiCore Listing 2,1000,,0.54,31358928.0,122125255.0
+C++,Line Multiplication MultiCore Listing 2,1000,,0.541,31247296.0,121813660.0
+C++,Line Multiplication MultiCore Listing 2,1400,,1.437,73024449.0,249227078.0
+C++,Line Multiplication MultiCore Listing 2,1400,,1.439,72163500.0,243761218.0
+C++,Line Multiplication MultiCore Listing 2,1400,,1.44,72633669.0,246618878.0
+C++,Line Multiplication MultiCore Listing 2,1800,,3.119,140769815.0,392045923.0
+C++,Line Multiplication MultiCore Listing 2,1800,,3.177,140296768.0,389250838.0
+C++,Line Multiplication MultiCore Listing 2,1800,,3.177,139349591.0,388084913.0
+C++,Line Multiplication MultiCore Listing 2,2200,,5.935,241488559.0,617836713.0
+C++,Line Multiplication MultiCore Listing 2,2200,,5.936,240381805.0,611134885.0
+C++,Line Multiplication MultiCore Listing 2,2200,,5.938,240161816.0,610423048.0
+C++,Line Multiplication MultiCore Listing 2,2600,,9.522,375869679.0,906297062.0
+C++,Line Multiplication MultiCore Listing 2,2600,,9.664,377340111.0,915737550.0
+C++,Line Multiplication MultiCore Listing 2,2600,,9.692,377143561.0,912154655.0
+C++,Line Multiplication MultiCore Listing 2,3000,,14.417,559028206.0,1279518930.0
+C++,Line Multiplication MultiCore Listing 2,3000,,14.446,556986369.0,1281238693.0
+C++,Line Multiplication MultiCore Listing 2,3000,,14.512,557323139.0,1283681104.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),4096,,35.223,1276926580.0,2705894666.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),4096,,35.232,1276451575.0,2695721553.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),4096,,35.298,1279231775.0,2712265040.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),6144,,109.484,4154956026.0,8129960024.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),6144,,109.924,4161435722.0,8169813354.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),6144,,110.189,4159267437.0,8166526794.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),8192,,253.118,9387262084.0,16491293405.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),8192,,254.76,9353081684.0,16363190884.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),8192,,255.089,9371255534.0,16788025256.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),10240,,489.927,18455029059.0,31241792668.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),10240,,490.523,18498804086.0,31130196757.0
+C++,Line Multiplication MultiCore Listing 2 (large sizes),10240,,490.542,18609239836.0,31309113116.0
 C++,Block Multiplication,600,128.0,0.151,32389799.0,28431974.0
 C++,Block Multiplication,600,128.0,0.151,32397000.0,27544277.0
 C++,Block Multiplication,600,128.0,0.151,32394951.0,28322882.0

@@ -3,6 +3,7 @@
 // #include <iomanip>
 #include <time.h>
 #include <cstdlib>
+#include <chrono>
 
 #ifndef EXCLUDE_ORIGINAL_MAIN_FUNCTION
 #include <papi.h>
@@ -266,8 +267,9 @@ void OnMultLineMultiCoreListing1(int matrix_a_size, int matrix_b_size) {
 #else
 void OnMultLineMultiCoreListing1(int matrix_a_size, int matrix_b_size, double *matrix_c_pointer) {
 #endif
-	SYSTEMTIME Time1, Time2;
-	
+	auto Time1 = std::chrono::high_resolution_clock::now();
+	auto Time2 = std::chrono::high_resolution_clock::now();
+		
 	char st[100];
 	int i, j;
 
@@ -295,7 +297,7 @@ void OnMultLineMultiCoreListing1(int matrix_a_size, int matrix_b_size, double *m
 	int matrix_b_column;
 	int current_matrix_a_line_start_index;
 
-    Time1 = clock();
+    Time1 = std::chrono::high_resolution_clock::now();
 	// start of algorithm
 
 	#pragma omp parallel for
@@ -310,8 +312,9 @@ void OnMultLineMultiCoreListing1(int matrix_a_size, int matrix_b_size, double *m
 
 
 	// end of algorithm
-    Time2 = clock();
-	sprintf(st, "Time: %3.3f seconds\n", (double)(Time2 - Time1) / CLOCKS_PER_SEC);
+    Time2 = std::chrono::high_resolution_clock::now();
+    auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(Time2 - Time1).count() / 1000.0;
+	sprintf(st, "Time: %3.3f seconds\n", duration);
 	cout << st;
 
 	// display 10 elements of the result matrix tto verify correctness
@@ -337,7 +340,8 @@ void OnMultLineMultiCoreListing2(int matrix_a_size, int matrix_b_size) {
 #else
 void OnMultLineMultiCoreListing2(int matrix_a_size, int matrix_b_size, double *matrix_c_pointer) {
 #endif
-	SYSTEMTIME Time1, Time2;
+	auto Time1 = std::chrono::high_resolution_clock::now();
+	auto Time2 = std::chrono::high_resolution_clock::now();
 	
 	char st[100];
 	int i, j;
@@ -365,7 +369,7 @@ void OnMultLineMultiCoreListing2(int matrix_a_size, int matrix_b_size, double *m
 	int matrix_a_column;
 	int matrix_b_column;
 
-    Time1 = clock();
+    Time1 = std::chrono::high_resolution_clock::now();
 	// start of algorithm
 	
 	#pragma omp parallel private(matrix_a_line, matrix_a_column, matrix_b_column) shared(matrix_a_pointer, matrix_b_pointer, matrix_c_pointer)
@@ -379,8 +383,9 @@ void OnMultLineMultiCoreListing2(int matrix_a_size, int matrix_b_size, double *m
 	}
 
 	// end of algorithm
-    Time2 = clock();
-	sprintf(st, "Time: %3.3f seconds\n", (double)(Time2 - Time1) / CLOCKS_PER_SEC);
+    Time2 = std::chrono::high_resolution_clock::now();
+    auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(Time2 - Time1).count() / 1000.0;
+    sprintf(st, "Time: %3.3f seconds\n", duration);
 	cout << st;
 
 	// display 10 elements of the result matrix tto verify correctness

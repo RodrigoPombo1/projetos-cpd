@@ -22,8 +22,11 @@ top3_per_group["block_size"] = top3_per_group["block_size"].replace("None", pd.N
 algorithm_order = [
     "Multiplication",
     "Line Multiplication",
+    "Line Multiplication (large sizes)",
     "Line Multiplication MultiCore Listing 1",
+    "Line Multiplication MultiCore Listing 1 (large sizes)",
     "Line Multiplication MultiCore Listing 2",
+    "Line Multiplication MultiCore Listing 2 (large sizes)",
     "Block Multiplication",
     "Block Multiplication (large sizes)"
 ]
