@@ -5,7 +5,7 @@
 
 CSV_FILE_NAME_AND_PATH = "bin/data.csv"
 DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1351688766850601123/4GRX6qtJVc9IS3HmZz3Qcl1R7lA7cna7LNYM8VEX2i9OKxMePn6ddgGsDrc1gDzagh_l"
-NUMBER_TESTS_TO_RUN = 1
+NUMBER_TESTS_TO_RUN = 3
 MAX_RETRIES = 5  # Number of retries
 RETRY_DELAY = 5  # Delay in seconds before retrying
 
@@ -14,6 +14,7 @@ import os
 import subprocess
 import csv
 import requests
+import time
 
 def run_cpp_program(option, matrix_size, block_size=None):
     print(f"DEBUG: Starting run_cpp_program with option={option}, matrix_size={matrix_size}, block_size={block_size}")
