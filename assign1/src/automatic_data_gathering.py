@@ -9,6 +9,7 @@ NUMBER_TESTS_TO_RUN = 3
 MAX_RETRIES = 5  # Number of retries
 RETRY_DELAY = 5  # Delay in seconds before retrying
 
+number_of_runs = 0
 
 import os
 import subprocess
@@ -17,6 +18,7 @@ import requests
 import time
 
 def run_cpp_program(option, matrix_size, block_size=None):
+    print(f"//////////////RUN COUNT: {number_of_runs}//////////////////")
     print(f"DEBUG: Starting run_cpp_program with option={option}, matrix_size={matrix_size}, block_size={block_size}")
 
     """
@@ -86,6 +88,8 @@ def run_java_program(option, matrix_size, block_size=None):
     """
     Runs the Java version with a given option, matrix size, and optional block size. Returns (execution_time) only.
     """
+    print(f"//////////////RUN COUNT: {number_of_runs}//////////////////")
+    print(f"DEBUG: Starting run_java_program with option={option}, matrix_size={matrix_size}, block_size={block_size}")
     # Compile Java
     subprocess.run(["javac", "-d", "bin", "matrixproduct.java"], capture_output=True)
     
@@ -150,6 +154,7 @@ def main():
         block_size_list = [128, 256, 512] # used for the block size (used for option 3)
         
         for i in range(NUMBER_TESTS_TO_RUN):
+            number_of_runs += 1
             ####################
             ### C++
             ####################
