@@ -222,6 +222,19 @@ def main():
 
             # Then we'll run the block multiplication again for sizes_2
             for s in sizes_2:
+                # Line Multiplication (large sizes)
+                print(f"Running C++ Line Multiplication (large sizes) for size {s}")
+                time_, l1, l2 = run_cpp_program(option=2, matrix_size=s)
+                writer.writerow({
+                    "language": "C++",
+                    "algorithm": "Line Multiplication (large sizes)",
+                    "matrix_size": s,
+                    "block_size": "",
+                    "execution_time": time_,
+                    "L1_DCM": l1,
+                    "L2_DCM": l2
+                })
+
                 # we do it for every size in the block sizes list
                 print(f"Running C++ Block Multiplication (large sizes) for size {s}")
                 for current_block_size in block_size_list:
