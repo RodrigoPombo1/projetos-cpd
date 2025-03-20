@@ -412,12 +412,546 @@ def plot_growth_analysis():
     plt.savefig(os.path.join(EXEC_TIME_DIR, 'execution_time_growth_log_scale.png'))
     plt.close()
 
-plot_cpp_vs_java_time()
-plot_algo_comparison()
-plot_cache_efficiency()
-plot_block_size_impact()
-plot_time_vs_cache()
-plot_large_matrix_performance()
-plot_growth_analysis()
+
+# Function to plot Line Multiplication performance across all matrix sizes
+def plot_line_multiplication_full_range():
+    # Define all matrix sizes from standard and large
+    all_sizes = standard_sizes + large_sizes
+    
+    plt.figure(figsize=(14, 10))
+    
+    for language in ['C++', 'Java']:
+        # Get standard Line Multiplication data
+        standard_data = avg_data[(avg_data['language'] == language) & 
+                               (avg_data['algorithm'] == 'Line Multiplication') &
+                               (avg_data['matrix_size'].isin(standard_sizes))]
+        
+        # Get large sizes Line Multiplication data
+        large_data = avg_data[(avg_data['language'] == language) & 
+                             (avg_data['algorithm'] == 'Line Multiplication (large sizes)') &
+                             (avg_data['matrix_size'].isin(large_sizes))]
+        
+        # Combine the data
+        combined_data = pd.concat([standard_data, large_data])
+        combined_data = combined_data.sort_values('matrix_size')
+        
+        # Plot the combined data
+        plt.plot(combined_data['matrix_size'], combined_data['execution_time'], 
+                marker='o', label=f'{language} Line Multiplication')
+    
+    plt.xticks(all_sizes, [str(size) for size in all_sizes], rotation=45)
+    
+    plt.title('Line Multiplication: Full Matrix Size Range (600-10240)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Execution Time (seconds)')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_time))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(EXEC_TIME_DIR, 'line_multiplication_full_range.png'))
+    plt.close()
+    
+    plt.figure(figsize=(14, 10))
+    
+    for language in ['C++', 'Java']:
+        # Reuse the combined data from above
+        standard_data = avg_data[(avg_data['language'] == language) & 
+                               (avg_data['algorithm'] == 'Line Multiplication') &
+                               (avg_data['matrix_size'].isin(standard_sizes))]
+        
+        large_data = avg_data[(avg_data['language'] == language) & 
+                             (avg_data['algorithm'] == 'Line Multiplication (large sizes)') &
+                             (avg_data['matrix_size'].isin(large_sizes))]
+        
+        combined_data = pd.concat([standard_data, large_data])
+        combined_data = combined_data.sort_values('matrix_size')
+        
+        plt.plot(combined_data['matrix_size'], combined_data['execution_time'], 
+                marker='o', label=f'{language} Line Multiplication')
+    
+    # Set exact x-ticks for all matrix sizes
+    plt.xticks(all_sizes, [str(size) for size in all_sizes], rotation=45)
+    
+    plt.title('Line Multiplication: Full Range (Log Scale)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Execution Time (seconds) - Log Scale')
+    plt.yscale('log')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_time))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(EXEC_TIME_DIR, 'line_multiplication_full_range_log.png'))
+    plt.close()
+
+# Function to plot cache behavior for Line Multiplication across all sizes
+def plot_line_multiplication_cache_full_range():
+    all_sizes = standard_sizes + large_sizes
+    
+    # L1 Cache misses
+    plt.figure(figsize=(14, 10))
+    
+    # Get standard Line Multiplication data for C++
+    standard_data = avg_data[(avg_data['language'] == 'C++') & 
+                           (avg_data['algorithm'] == 'Line Multiplication') &
+                           (avg_data['matrix_size'].isin(standard_sizes))]
+    
+    # Get large sizes Line Multiplication data for C++
+    large_data = avg_data[(avg_data['language'] == 'C++') & 
+                         (avg_data['algorithm'] == 'Line Multiplication (large sizes)') &
+                         (avg_data['matrix_size'].isin(large_sizes))]
+    
+    # Combine the data
+    combined_data = pd.concat([standard_data, large_data])
+    combined_data = combined_data.sort_values('matrix_size')
+    
+    # Plot L1 cache misses
+    plt.plot(combined_data['matrix_size'], combined_data['L1_DCM'], 
+            marker='o', label='L1 Cache Misses')
+    
+    plt.xticks(all_sizes, [str(size) for size in all_sizes], rotation=45)
+    
+    plt.title('Line Multiplication: L1 Cache Misses (600-10240)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('L1 Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'line_multiplication_L1_cache_full_range.png'))
+    plt.close()
+    
+    # L2 Cache misses
+    plt.figure(figsize=(14, 10))
+    
+    # Plot L2 cache misses
+    plt.plot(combined_data['matrix_size'], combined_data['L2_DCM'], 
+            marker='o', label='L2 Cache Misses')
+    
+    # Set exact x-ticks for all matrix sizes
+    plt.xticks(all_sizes, [str(size) for size in all_sizes], rotation=45)
+    
+    plt.title('Line Multiplication: L2 Cache Misses (600-10240)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('L2 Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'line_multiplication_L2_cache_full_range.png'))
+    plt.close()
+    
+    # Combined L1 and L2 cache misses
+    plt.figure(figsize=(14, 10))
+    
+    plt.plot(combined_data['matrix_size'], combined_data['L1_DCM'], 
+            marker='o', label='L1 Cache Misses')
+    plt.plot(combined_data['matrix_size'], combined_data['L2_DCM'], 
+            marker='s', label='L2 Cache Misses')
+    
+    plt.xticks(all_sizes, [str(size) for size in all_sizes], rotation=45)
+    
+    plt.title('Line Multiplication: L1 vs L2 Cache Misses (600-10240)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'line_multiplication_cache_comparison_full_range.png'))
+    plt.close()
+
+# Function to compare Line Multiplication with Block Multiplication for large sizes
+def plot_line_vs_block_large_sizes():
+    plt.figure(figsize=(14, 10))
+    
+    for language in ['C++', 'Java']:
+        # Get Line Multiplication (large sizes) data
+        line_data = avg_data[(avg_data['language'] == language) & 
+                            (avg_data['algorithm'] == 'Line Multiplication (large sizes)') &
+                            (avg_data['matrix_size'].isin(large_sizes))]
+        
+        block_data = avg_data[(avg_data['language'] == language) & 
+                             (avg_data['algorithm'] == 'Block Multiplication (large sizes)') &
+                             (avg_data['block_size'] == 256.0) &
+                             (avg_data['matrix_size'].isin(large_sizes))]
+        
+        plt.plot(line_data['matrix_size'], line_data['execution_time'], 
+                marker='o', label=f'{language} Line Multiplication')
+        plt.plot(block_data['matrix_size'], block_data['execution_time'], 
+                marker='s', label=f'{language} Block Multiplication (256)')
+    
+    # Set exact x-ticks for large matrix sizes
+    plt.xticks(large_sizes, [str(size) for size in large_sizes])
+    
+    plt.title('Line vs Block Multiplication: Large Matrix Sizes (4096-10240)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Execution Time (seconds)')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_time))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(COMPARISON_DIR, 'line_vs_block_large_sizes.png'))
+    plt.close()
+
+standard_sizes = [600, 1000, 1400, 1800, 2200, 2600, 3000]
+large_sizes = [4096, 6144, 8192, 10240]
+block_size = 256.0  
+
+# Function to compare Line vs Block for standard matrix sizes
+def plot_line_vs_block_standard_sizes():
+    plt.figure(figsize=(14, 10))
+    
+    for language in ['C++', 'Java']:
+        # Get Line Multiplication data for standard sizes
+        line_data = avg_data[(avg_data['language'] == language) & 
+                            (avg_data['algorithm'] == 'Line Multiplication') &
+                            (avg_data['matrix_size'].isin(standard_sizes))]
+        
+        # Get Block Multiplication data for standard sizes with block size 256
+        block_data = avg_data[(avg_data['language'] == language) & 
+                             (avg_data['algorithm'] == 'Block Multiplication') &
+                             (avg_data['block_size'] == block_size) &
+                             (avg_data['matrix_size'].isin(standard_sizes))]
+        
+        # Sort data by matrix size
+        line_data = line_data.sort_values('matrix_size')
+        block_data = block_data.sort_values('matrix_size')
+        
+        # Plot the data
+        plt.plot(line_data['matrix_size'], line_data['execution_time'], 
+                marker='o', linestyle='-', label=f'{language} Line Multiplication')
+        plt.plot(block_data['matrix_size'], block_data['execution_time'], 
+                marker='s', linestyle='--', label=f'{language} Block Multiplication (256)')
+    
+    plt.xticks(standard_sizes, [str(size) for size in standard_sizes])
+    
+    plt.title('Line vs Block Multiplication: Standard Matrix Sizes (600-3000)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Execution Time (seconds)')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_time))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(COMPARISON_DIR, 'line_vs_block_standard_sizes.png'))
+    plt.close()
+
+# Function to compare Line vs Block for large matrix sizes
+def plot_line_vs_block_large_sizes():
+    plt.figure(figsize=(14, 10))
+    
+    for language in ['C++', 'Java']:
+        # Get Line Multiplication data for large sizes
+        line_data = avg_data[(avg_data['language'] == language) & 
+                            (avg_data['algorithm'] == 'Line Multiplication (large sizes)') &
+                            (avg_data['matrix_size'].isin(large_sizes))]
+        
+        # Get Block Multiplication data for large sizes
+        block_data = avg_data[(avg_data['language'] == language) & 
+                             (avg_data['algorithm'] == 'Block Multiplication (large sizes)') &
+                             (avg_data['block_size'] == block_size) &
+                             (avg_data['matrix_size'].isin(large_sizes))]
+        
+        # Sort data by matrix size
+        line_data = line_data.sort_values('matrix_size')
+        block_data = block_data.sort_values('matrix_size')
+        
+        # Plot the data
+        plt.plot(line_data['matrix_size'], line_data['execution_time'], 
+                marker='o', linestyle='-', label=f'{language} Line Multiplication')
+        plt.plot(block_data['matrix_size'], block_data['execution_time'], 
+                marker='s', linestyle='--', label=f'{language} Block Multiplication (256)')
+    
+    # Set exact x-ticks for large matrix sizes
+    plt.xticks(large_sizes, [str(size) for size in large_sizes])
+    
+    plt.title('Line vs Block Multiplication: Large Matrix Sizes (4096-10240)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Execution Time (seconds)')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_time))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(COMPARISON_DIR, 'line_vs_block_large_sizes.png'))
+    plt.close()
+
+# Function to compare cache behavior between Line and Block for standard sizes
+def plot_cache_line_vs_block_standard_sizes():
+    # L1 Cache misses
+    plt.figure(figsize=(14, 10))
+    
+    # Get Line Multiplication data for standard sizes
+    line_data = avg_data[(avg_data['language'] == 'C++') & 
+                        (avg_data['algorithm'] == 'Line Multiplication') &
+                        (avg_data['matrix_size'].isin(standard_sizes))]
+    
+    # Get Block Multiplication data for standard sizes
+    block_data = avg_data[(avg_data['language'] == 'C++') & 
+                         (avg_data['algorithm'] == 'Block Multiplication') &
+                         (avg_data['block_size'] == block_size) &
+                         (avg_data['matrix_size'].isin(standard_sizes))]
+    
+    # Sort data by matrix size
+    line_data = line_data.sort_values('matrix_size')
+    block_data = block_data.sort_values('matrix_size')
+    
+    # Plot L1 cache misses
+    plt.plot(line_data['matrix_size'], line_data['L1_DCM'], 
+            marker='o', linestyle='-', label='Line Multiplication L1')
+    plt.plot(block_data['matrix_size'], block_data['L1_DCM'], 
+            marker='s', linestyle='--', label='Block Multiplication L1 (256)')
+    
+    # Set exact x-ticks
+    plt.xticks(standard_sizes, [str(size) for size in standard_sizes])
+    
+    plt.title('L1 Cache Misses: Line vs Block (Standard Sizes)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('L1 Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'line_vs_block_L1_standard.png'))
+    plt.close()
+    
+    # L2 Cache misses
+    plt.figure(figsize=(14, 10))
+    
+    # Plot L2 cache misses
+    plt.plot(line_data['matrix_size'], line_data['L2_DCM'], 
+            marker='o', linestyle='-', label='Line Multiplication L2')
+    plt.plot(block_data['matrix_size'], block_data['L2_DCM'], 
+            marker='s', linestyle='--', label='Block Multiplication L2 (256)')
+    
+    # Set exact x-ticks
+    plt.xticks(standard_sizes, [str(size) for size in standard_sizes])
+    
+    plt.title('L2 Cache Misses: Line vs Block (Standard Sizes)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('L2 Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'line_vs_block_L2_standard.png'))
+    plt.close()
+    
+    # Combined L1 and L2 plot
+    plt.figure(figsize=(14, 10))
+    
+    plt.plot(line_data['matrix_size'], line_data['L1_DCM'], 
+            marker='o', linestyle='-', label='Line Multiplication L1')
+    plt.plot(line_data['matrix_size'], line_data['L2_DCM'], 
+            marker='o', linestyle='-.', label='Line Multiplication L2')
+    plt.plot(block_data['matrix_size'], block_data['L1_DCM'], 
+            marker='s', linestyle='--', label='Block Multiplication L1 (256)')
+    plt.plot(block_data['matrix_size'], block_data['L2_DCM'], 
+            marker='s', linestyle=':', label='Block Multiplication L2 (256)')
+    
+    # Set exact x-ticks
+    plt.xticks(standard_sizes, [str(size) for size in standard_sizes])
+    
+    plt.title('Cache Misses: Line vs Block (Standard Sizes)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'line_vs_block_cache_standard.png'))
+    plt.close()
+
+# Function to compare cache behavior between Line and Block for large sizes
+def plot_cache_line_vs_block_large_sizes():
+    # L1 Cache misses
+    plt.figure(figsize=(14, 10))
+    
+    # Get Line Multiplication data for large sizes
+    line_data = avg_data[(avg_data['language'] == 'C++') & 
+                        (avg_data['algorithm'] == 'Line Multiplication (large sizes)') &
+                        (avg_data['matrix_size'].isin(large_sizes))]
+    
+    # Get Block Multiplication data for large sizes
+    block_data = avg_data[(avg_data['language'] == 'C++') & 
+                         (avg_data['algorithm'] == 'Block Multiplication (large sizes)') &
+                         (avg_data['block_size'] == block_size) &
+                         (avg_data['matrix_size'].isin(large_sizes))]
+    
+    # Sort data by matrix size
+    line_data = line_data.sort_values('matrix_size')
+    block_data = block_data.sort_values('matrix_size')
+    
+    # Plot L1 cache misses
+    plt.plot(line_data['matrix_size'], line_data['L1_DCM'], 
+            marker='o', linestyle='-', label='Line Multiplication L1')
+    plt.plot(block_data['matrix_size'], block_data['L1_DCM'], 
+            marker='s', linestyle='--', label='Block Multiplication L1 (256)')
+    
+    plt.xticks(large_sizes, [str(size) for size in large_sizes])
+    
+    plt.title('L1 Cache Misses: Line vs Block (Large Sizes)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('L1 Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'line_vs_block_L1_large.png'))
+    plt.close()
+    
+    # L2 Cache misses
+    plt.figure(figsize=(14, 10))
+    
+    # Plot L2 cache misses
+    plt.plot(line_data['matrix_size'], line_data['L2_DCM'], 
+            marker='o', linestyle='-', label='Line Multiplication L2')
+    plt.plot(block_data['matrix_size'], block_data['L2_DCM'], 
+            marker='s', linestyle='--', label='Block Multiplication L2 (256)')
+    
+    # Set exact x-ticks
+    plt.xticks(large_sizes, [str(size) for size in large_sizes])
+    
+    plt.title('L2 Cache Misses: Line vs Block (Large Sizes)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('L2 Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'line_vs_block_L2_large.png'))
+    plt.close()
+    
+    # Combined L1 and L2 plot
+    plt.figure(figsize=(14, 10))
+    
+    plt.plot(line_data['matrix_size'], line_data['L1_DCM'], 
+            marker='o', linestyle='-', label='Line Multiplication L1')
+    plt.plot(line_data['matrix_size'], line_data['L2_DCM'], 
+            marker='o', linestyle='-.', label='Line Multiplication L2')
+    plt.plot(block_data['matrix_size'], block_data['L1_DCM'], 
+            marker='s', linestyle='--', label='Block Multiplication L1 (256)')
+    plt.plot(block_data['matrix_size'], block_data['L2_DCM'], 
+            marker='s', linestyle=':', label='Block Multiplication L2 (256)')
+    
+    # Set exact x-ticks
+    plt.xticks(large_sizes, [str(size) for size in large_sizes])
+    
+    plt.title('Cache Misses: Line vs Block (Large Sizes)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Cache Misses')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_cache_misses))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(CACHE_DIR, 'line_vs_block_cache_large.png'))
+    plt.close()
+
+
+standard_sizes = [600, 1000, 1400, 1800, 2200, 2600, 3000]
+large_sizes = [4096, 6144, 8192, 10240]
+block_size = 256.0  
+
+# Function to compare Line vs Block for standard matrix sizes (execution time)
+def plot_line_vs_block_time_standard_sizes():
+    plt.figure(figsize=(14, 10))
+    
+    for language in ['C++', 'Java']:
+        # Get Line Multiplication data for standard sizes
+        line_data = avg_data[(avg_data['language'] == language) & 
+                            (avg_data['algorithm'] == 'Line Multiplication') &
+                            (avg_data['matrix_size'].isin(standard_sizes))]
+        
+        # Get Block Multiplication data for standard sizes with block size 256
+        block_data = avg_data[(avg_data['language'] == language) & 
+                             (avg_data['algorithm'] == 'Block Multiplication') &
+                             (avg_data['block_size'] == block_size) &
+                             (avg_data['matrix_size'].isin(standard_sizes))]
+        
+        # Sort data by matrix size
+        line_data = line_data.sort_values('matrix_size')
+        block_data = block_data.sort_values('matrix_size')
+        
+        # Plot the data
+        plt.plot(line_data['matrix_size'], line_data['execution_time'], 
+                marker='o', linestyle='-', label=f'{language} Line Multiplication')
+        plt.plot(block_data['matrix_size'], block_data['execution_time'], 
+                marker='s', linestyle='--', label=f'{language} Block Multiplication (256)')
+    
+    plt.xticks(standard_sizes, [str(size) for size in standard_sizes])
+    
+    plt.title('Line vs Block Multiplication: Standard Matrix Sizes (600-3000)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Execution Time (seconds)')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_time))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(COMPARISON_DIR, 'line_vs_block_time_standard_sizes.png'))
+    plt.close()
+
+# Function to compare Line vs Block for large matrix sizes (execution time)
+def plot_line_vs_block_time_large_sizes():
+    plt.figure(figsize=(14, 10))
+    
+    for language in ['C++', 'Java']:
+        line_data = avg_data[(avg_data['language'] == language) & 
+                            (avg_data['algorithm'] == 'Line Multiplication (large sizes)') &
+                            (avg_data['matrix_size'].isin(large_sizes))]
+        
+        block_data = avg_data[(avg_data['language'] == language) & 
+                             (avg_data['algorithm'] == 'Block Multiplication (large sizes)') &
+                             (avg_data['block_size'] == block_size) &
+                             (avg_data['matrix_size'].isin(large_sizes))]
+        
+        line_data = line_data.sort_values('matrix_size')
+        block_data = block_data.sort_values('matrix_size')
+        
+        plt.plot(line_data['matrix_size'], line_data['execution_time'], 
+                marker='o', linestyle='-', label=f'{language} Line Multiplication')
+        plt.plot(block_data['matrix_size'], block_data['execution_time'], 
+                marker='s', linestyle='--', label=f'{language} Block Multiplication (256)')
+    
+    plt.xticks(large_sizes, [str(size) for size in large_sizes])
+    
+    plt.title('Line vs Block Multiplication: Large Matrix Sizes (4096-10240)')
+    plt.xlabel('Matrix Size')
+    plt.ylabel('Execution Time (seconds)')
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(format_time))
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(os.path.join(COMPARISON_DIR, 'line_vs_block_time_large_sizes.png'))
+    plt.close()
+
+
+# plot_cpp_vs_java_time()
+# plot_algo_comparison()
+# plot_cache_efficiency()
+# plot_block_size_impact()
+# plot_time_vs_cache()
+# plot_large_matrix_performance()
+# plot_growth_analysis()
+
+# Only generate the new Line Multiplication graphs
+# print("Generating Line Multiplication full range graphs...")
+# plot_line_multiplication_full_range()
+# plot_line_multiplication_cache_full_range()
+# plot_line_vs_block_large_sizes()
+# print("Line Multiplication graphs have been generated successfully!")
+
+
+# # Only generate Line vs Block Multiplication comparison graphs
+# print("Generating Line vs Block Multiplication comparison graphs...")
+# plot_line_vs_block_standard_sizes()
+# plot_line_vs_block_large_sizes()
+# plot_cache_line_vs_block_standard_sizes()
+# plot_cache_line_vs_block_large_sizes()
+# print("Line vs Block comparison graphs have been generated successfully!")
+
+
+# Only generate Line vs Block Multiplication execution time comparison graphs
+print("Generating Line vs Block Multiplication execution time comparisons...")
+plot_line_vs_block_time_standard_sizes()
+plot_line_vs_block_time_large_sizes()
+print("Line vs Block execution time comparison graphs have been generated successfully!")
 
 print("All graphs have been generated successfully!")
