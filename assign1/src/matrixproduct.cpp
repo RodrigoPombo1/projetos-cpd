@@ -48,10 +48,10 @@ void OnMult(int m_ar, int m_br, double* phc) {
 
     Time1 = clock();
 
-	for(i=0; i<m_ar; i++)
-	{	for( j=0; j<m_br; j++)
+	for(i=0; i<m_ar; i++) // * matrix_size // everything inside this loop will be executed matrix_size times
+	{	for( j=0; j<m_br; j++) // * matrix_size (total: matrix_size ^ 2) // everything inside this loop will be executed matrix_size * matrix_size times
 		{	temp = 0;
-			for( k=0; k<m_ar; k++)
+			for( k=0; k<m_ar; k++) // * matrix_size (total: matrix_size ^ 3)
 			{	
 				temp += pha[i*m_ar+k] * phb[k*m_br+j];
 			}
@@ -122,12 +122,12 @@ void OnMultLine(int matrix_a_size, int matrix_b_size, double* matrix_c_pointer) 
 	// start of algorithm
 
 	// for each line in matrix a
-	for(matrix_a_line = 0; matrix_a_line < matrix_a_size; matrix_a_line++) {
+	for(matrix_a_line = 0; matrix_a_line < matrix_a_size; matrix_a_line++) { // * matrix_size
 		// for each column in matrix a (we effectively have selected a specific element of the a matrix by having a line and column index of the matrix a)
-		for (matrix_a_column = 0; matrix_a_column < matrix_a_size; matrix_a_column++) {
+		for (matrix_a_column = 0; matrix_a_column < matrix_a_size; matrix_a_column++) { // * matrix_size (total: matrix_size ^ 2)
 			current_matrix_a_line_start_index = matrix_a_line * matrix_a_size; // so we don't have to calculate it multiple times
 			// for each column in matrix b (we are going to use the same line as matrix a so we only need to iterate over each column of b, to get each element)
-			for (matrix_b_column = 0; matrix_b_column < matrix_a_size; matrix_b_column++) {
+			for (matrix_b_column = 0; matrix_b_column < matrix_a_size; matrix_b_column++) { // * matrix_size (total: matrix_size ^ 3)
 				// instead of relying on a temp variable to accumulate the values, we accumulate them directly in the result matrix (matrix c)
 				// matrix_c[i, j] += matrix_a[i, k] * matrix_b[k, j]             (for all possible values of k)
 				matrix_c_pointer[current_matrix_a_line_start_index + matrix_b_column] += matrix_a_pointer[current_matrix_a_line_start_index + matrix_a_column] * matrix_b_pointer[(matrix_a_column * matrix_a_size)+ matrix_b_column];
@@ -199,19 +199,19 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
 
     Time1 = clock();
     // Block algorithm - following the line-based computation pattern
-    for (i = 0; i < matrix_a_size; i = i + bkSize) {
+    for (i = 0; i < matrix_a_size; i = i + bkSize) { // * number of blocks in the matrix
         i_end = i + bkSize;
         if (i_end > matrix_a_size) {
             i_end = matrix_a_size;
         }
         
-        for (j = 0; j < matrix_a_size; j = j + bkSize) {
+        for (j = 0; j < matrix_a_size; j = j + bkSize) { // * number of blocks in the matrix (total: number of blocks in the matrix ^ 2)
             j_end = j + bkSize;
             if (j_end > matrix_a_size) {
                 j_end = matrix_a_size;
             }
             
-            for (k = 0; k < matrix_a_size; k = k + bkSize) {
+            for (k = 0; k < matrix_a_size; k = k + bkSize) { // * number of blocks in the matrix (total: number of blocks in the matrix ^ 3)
                 k_end = k + bkSize;
                 if (k_end > matrix_a_size) {
                     k_end = matrix_a_size;
@@ -219,17 +219,17 @@ void OnMultBlock(int matrix_a_size, int matrix_b_size, int bkSize, double* matri
                 
                 // Process this block
 				// go trough the block in matrix A
-                for (ii = i; ii < i_end; ii++) {
+                for (ii = i; ii < i_end; ii++) { // * block size (total: block size * number of blocks in the matrix ^ 3)
 					// this way we can already know the line of matrix a that we will use after
 					ii_x_matrix_a_size = ii * matrix_a_size;
 					// go through the block in matrix C
-                    for (kk = k; kk < k_end; kk++) {
+                    for (kk = k; kk < k_end; kk++) { // * block size (total: block size ^ 2 * number of blocks in the matrix ^ 3)
                         // since we already have kk now we can already get the element from the A matrix and store it's value 
                         matrix_a_element = matrix_a_pointer[ii*matrix_a_size + kk];
 						// we can also already have the result of kk * matrix_a_size to know the line in b that will be accessed
 						kk_x_matrix_a_size = kk * matrix_a_size;
                         // go through the block in matrix B
-                        for (jj = j; jj < j_end; jj++) {
+                        for (jj = j; jj < j_end; jj++) { // * block size (total: block size ^ 3 * number of blocks in the matrix ^ 3) // since number of blocks in the matrix = matrix size / block size, block size ^ 3 * number of blocks in the matrix ^ 3 <==> matrix size ^ 3
 							// we iterate over the matrix C pointer instead of the matrix A pointer
                             matrix_c_pointer[ii_x_matrix_a_size + jj] += matrix_a_element * matrix_b_pointer[kk_x_matrix_a_size + jj];
                         }
