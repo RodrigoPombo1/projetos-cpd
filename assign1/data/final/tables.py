@@ -160,15 +160,11 @@ def create_cache_miss_table(algorithm, matrix_type, block_size=None):
 
 def create_all_tables():
     """Create all tables for all algorithms and languages"""
-    standard_algos = [
-        'Multiplication', 
-        'Line Multiplication', 
-        'Line Multiplication MultiCore Listing 1',
-        'Line Multiplication MultiCore Listing 2'
-    ]
+    # Only include Line Multiplication from standard algorithms
+    line_algos = ['Line Multiplication']
     
     for language in ['C++', 'Java']:
-        for algo in standard_algos:
+        for algo in line_algos:
             if algo in avg_data[(avg_data['language'] == language)]['algorithm'].values:
                 print(f"Creating execution time table for {language} - {algo}")
                 create_execution_time_table(language, algo)
@@ -178,27 +174,18 @@ def create_all_tables():
                     create_cache_miss_table(algo, 'L1')
                     create_cache_miss_table(algo, 'L2')
     
-    block_algos = ['Block Multiplication']
-    
-    if 'Block Multiplication (large sizes)' in avg_data['algorithm'].values:
-        block_algos.append('Block Multiplication (large sizes)')
-    
-    for language in ['C++', 'Java']:
-        for algo in block_algos:
-            if algo in avg_data[(avg_data['language'] == language)]['algorithm'].values:
-                block_sizes = avg_data[(avg_data['language'] == language) & 
-                                      (avg_data['algorithm'] == algo)]['block_size'].unique()
+    # Check if 'Line Multiplication (large sizes)' exists in the data
+    if 'Line Multiplication (large sizes)' in avg_data['algorithm'].values:
+        for language in ['C++', 'Java']:
+            if 'Line Multiplication (large sizes)' in avg_data[(avg_data['language'] == language)]['algorithm'].values:
+                print(f"Creating execution time table for {language} - Line Multiplication (large sizes)")
+                create_execution_time_table(language, 'Line Multiplication (large sizes)')
                 
-                for block_size in block_sizes:
-                    if not pd.isna(block_size):
-                        print(f"Creating execution time table for {language} - {algo} - Block Size: {int(block_size)}")
-                        create_execution_time_table(language, algo, block_size)
-                        
-                        if language == 'C++':
-                            print(f"Creating cache miss tables for {language} - {algo} - Block Size: {int(block_size)}")
-                            create_cache_miss_table(algo, 'L1', block_size)
-                            create_cache_miss_table(algo, 'L2', block_size)
+                if language == 'C++':
+                    print(f"Creating cache miss tables for {language} - Line Multiplication (large sizes)")
+                    create_cache_miss_table('Line Multiplication (large sizes)', 'L1')
+                    create_cache_miss_table('Line Multiplication (large sizes)', 'L2')
 
-    print("All tables have been generated in the 'tables' directory.")
+    print("Line Multiplication tables have been generated in the 'tables' directory.")
 
 create_all_tables()
