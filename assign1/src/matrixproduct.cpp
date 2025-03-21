@@ -300,6 +300,7 @@ void OnMultLineMultiCoreListing1(int matrix_a_size, int matrix_b_size, double *m
     Time1 = std::chrono::high_resolution_clock::now();
 	// start of algorithm
 
+	// #pragma omp parallel for: will distribute the iterations of the outermost loop among multiple threads
 	#pragma omp parallel for
 	for (matrix_a_line = 0; matrix_a_line < matrix_a_size ; matrix_a_line++) {
 		for (matrix_a_column = 0; matrix_a_column < matrix_a_size ; matrix_a_column++) {
@@ -372,10 +373,16 @@ void OnMultLineMultiCoreListing2(int matrix_a_size, int matrix_b_size, double *m
     Time1 = std::chrono::high_resolution_clock::now();
 	// start of algorithm
 	
+	// private means each thread will have its own copy of the variable
+	// shared means all threads will share these pointers
+	// #pragma omp parallel creates multiple threads that will execute the following block of code in parallel
 	#pragma omp parallel private(matrix_a_line, matrix_a_column, matrix_b_column) shared(matrix_a_pointer, matrix_b_pointer, matrix_c_pointer)
 	for (matrix_a_line = 0; matrix_a_line < matrix_a_size ; matrix_a_line++) {
 		for (matrix_a_column = 0; matrix_a_column < matrix_a_size ; matrix_a_column++) {
-			# pragma omp for
+			// this loop will be the one that will be parallelized
+			// since we are already iterating over the matrix_b_column and the matrix_c_pointer (as well as the matrix_b_pointer) are different for each iteration of the for loop we don't need to worry about multiple threads trying to write to the same memory location
+			// #pragma omp for will distribute the iterations of the innermost loop among the threads created by the parallel region
+			#pragma omp for
 			for (matrix_b_column = 0; matrix_b_column < matrix_a_size ; matrix_b_column++) {
 				matrix_c_pointer[(matrix_a_line * matrix_a_size) + matrix_b_column] += matrix_a_pointer[(matrix_a_line * matrix_a_size) + matrix_a_column] * matrix_b_pointer[(matrix_a_column * matrix_a_size)+ matrix_b_column];
 			}
