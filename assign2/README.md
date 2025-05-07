@@ -5,13 +5,14 @@ This project implements a client-server application for collecting sensor readin
 ## Features
 - UDP implementation (Week 7)
 - TCP implementation with exponential backoff (Week 8)
+- Multithreaded TCP implementation (Week 9)
 - Sensor data collection and statistics
 
 ## Compilation
 
 Compile all Java files:
 ```
-javac Sensor.java Server.java Client.java TCPServer.java TCPClient.java
+javac *.java
 ```
 
 ## UDP Version (Week 7)
@@ -60,6 +61,45 @@ java TCPClient localhost 8888 get 0
 
 The TCP client implements exponential backoff to handle server unavailability. It will attempt to connect multiple times with increasing intervals between attempts.
 
+## Multithreaded Version (Week 9)
+
+### Running the Multithreaded Server
+```
+java MultithreadedServer 8888 5 500
+```
+Where:
+- `8888` is the port number
+- `5` is the number of sensors to manage
+- `500` is the simulated I/O delay in milliseconds (optional, default is 500ms)
+
+### Client Operations with Multithreaded Server
+
+The multithreaded server uses the same TCP client:
+```
+java TCPClient localhost 8888 put 0 25.5
+```
+
+```
+java TCPClient localhost 8888 get 0
+```
+
+### Testing Multithreaded Performance
+
+To demonstrate the advantage of multithreading, open multiple terminal windows and run client commands simultaneously. The multithreaded server will handle each request concurrently, while a single-threaded server would process them sequentially.
+
+Example test:
+1. Start the multithreaded server with a 2000ms delay:
+   ```
+   java MultithreadedServer 8888 5 2000
+   ```
+
+2. Open multiple terminals and run commands simultaneously:
+   ```
+   java TCPClient localhost 8888 get 0
+   ```
+
+3. Observe how the server handles multiple requests concurrently.
+
 ## Protocol
 The application protocol uses simple text-based messages:
 
@@ -73,3 +113,4 @@ The application protocol uses simple text-based messages:
 - `Client.java`: UDP client implementation
 - `TCPServer.java`: TCP server implementation
 - `TCPClient.java`: TCP client implementation with exponential backoff
+- `MultithreadedServer.java`: Multithreaded TCP server implementation
