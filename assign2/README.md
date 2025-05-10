@@ -100,6 +100,18 @@ Example test:
 
 3. Observe how the server handles multiple requests concurrently.
 
+
+LATEST UPDATE: initial chat system with user authentication
+
+1. Compile the Java Files
+```javac *.java```
+
+2. Run the Chat Server
+```java ChatServer 12345```
+
+3. Run the Chat Client
+```java ChatClient 12345```
+
 ## Protocol
 The application protocol uses simple text-based messages:
 
