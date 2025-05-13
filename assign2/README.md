@@ -112,6 +112,84 @@ LATEST UPDATE: initial chat system with user authentication
 3. Run the Chat Client
 ```java ChatClient 12345```
 
+## LATEST UPDATE: Initial Chat System with User Authentication
+
+1. **Compile the Java Files**
+
+```javac *.java```
+
+
+2. **Run the Chat Server**
+
+```java ChatServer 12345````
+
+
+3. **Run the Chat Client**
+
+```java ChatClient````
+
+
+4. **Testing the Chat System**
+
+Run in separate terminals.  The client is currently hardcoded to authenticate as user "pombo" with password "password123". To test with different users (e.g., "gueno"), modify `ChatClient.java` to change the authentication command (e.g., `AUTH gueno securepass`), recompile, and run.
+
+**Example Test Scenario**:
+1. Start the chat server:
+
+```java ChatServer 12345````
+
+- Expected: Server starts and listens on port 12345.
+
+2. Open a terminal and run the first client (user: pombo):
+
+```java ChatClient````
+
+- Expected: Authenticates as "pombo" and shows `AUTH_SUCCESS <token>`.
+- Send: `LIST_ROOMS`
+  - Expected: `ROOMS ` (empty initially).
+- Send: `CREATE_ROOM testroom`
+  - Expected: `CREATED testroom`.
+- Send: `JOIN_ROOM testroom`
+  - Expected: `JOINED testroom` and `[pombo enters the room]`.
+- Send: `SEND_MESSAGE Hello`
+  - Expected: `pombo: Hello`.
+
+3. Open another terminal, modify `ChatClient.java` to authenticate as "gueno" (e.g., change to `AUTH gueno securepass`), recompile (`javac ChatClient.java`), and run:
+
+```java ChatClient````
+
+- Expected: Authenticates as "gueno" and shows `AUTH_SUCCESS <token>`.
+- Send: `LIST_ROOMS`
+  - Expected: `ROOMS testroom`.
+- Send: `JOIN_ROOM testroom`
+  - Expected: `JOINED testroom` and `[gueno enters the room]` (both clients see this).
+- Send: `SEND_MESSAGE Hi pombo`
+  - Expected: Both clients see `gueno: Hi pombo`.
+
+4. Test multi-user interaction:
+- From the first client, send: `SEND_MESSAGE Hi gueno`
+  - Expected: Both clients see `pombo: Hi gueno`.
+- From the first client, send: `JOIN_ROOM anotherroom`
+  - Expected: `JOINED anotherroom`, `[pombo enters the room]` in "anotherroom", and `[pombo leaves the room]` in "testroom" (second client sees the leave message).
+
+5. Test error cases:
+- From the second client, send: `JOIN_ROOM nonexistent`
+  - Expected: `ERROR Room does not exist`.
+- Send: `SEND_MESSAGE Test` without joining a room (edit `ChatClient.java` to skip joining, recompile, and run):
+  - Expected: `ERROR Not in a room`.
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Protocol
 The application protocol uses simple text-based messages:
 
