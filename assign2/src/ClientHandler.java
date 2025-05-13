@@ -43,14 +43,72 @@ public class ClientHandler implements Runnable {
     }
 
     private void processCommand(String command) {
-        String[] parts = command.split(" ");
+        String[] parts = command.split(" ", 2);
         if (parts.length >= 1) {
             switch (parts[0].toUpperCase()) {
                 case "AUTH":
-                    if (parts.length == 3) {
-                        handleAuthentication(parts[1], parts[2]);
+                    if (parts.length == 2) {
+                        String[] authParts = parts[1].split(" ");
+                        if (authParts.length == 2) {
+                            handleAuthentication(authParts[0], authParts[1]);
+                        } else {
+                            out.println("ERROR Invalid AUTH format");
+                        }
+                    }
+                    break;
+                case "LIST_ROOMS":
+                    if (session != null) {
+                        List<String> roomNames = server.listRooms();
+                        out.println("ROOMS " + String.join(",", roomNames));
                     } else {
-                        out.println("ERROR Invalid AUTH format");
+                        out.println("ERROR Not authenticated");
+                    }
+                    break;
+                case "JOIN_ROOM":
+                    if (session != null && parts.length == 2) {
+                        String roomName = parts[1];
+                        Room room = server.getRoom(roomName);
+                        if (room != null) {
+                            room.addListener(this);
+                            session.setCurrentRoom(roomName);
+                            out.println("JOINED " + roomName);
+                        } else {
+                            out.println("ERROR Room does not exist");
+                        }
+                    } else {
+                        out.println("ERROR Invalid JOIN_ROOM command");
+                    }
+                    break;
+                case "CREATE_ROOM":
+                    if (session != null && parts.length == 2) {
+                        String roomName = parts[1];
+                        if (server.getRoom(roomName) == null) {
+                            Room newRoom = new Room(roomName);
+                            server.addRoom(roomName, newRoom);
+                            newRoom.addListener(this);
+                            session.setCurrentRoom(roomName);
+                            out.println("CREATED " + roomName);
+                        } else {
+                            out.println("ERROR Room already exists");
+                        }
+                    } else {
+                        out.println("ERROR Invalid CREATE_ROOM command");
+                    }
+                    break;
+                case "SEND_MESSAGE":
+                    if (session != null && parts.length == 2) {
+                        String currentRoomName = session.getCurrentRoom();
+                        if (currentRoomName != null) {
+                            Room room = server.getRoom(currentRoomName);
+                            if (room != null) {
+                                String message = session.getUsername() + ": " + parts[1];
+                                room.broadcast(message);
+                            }
+                        } else {
+                            out.println("ERROR Not in a room");
+                        }
+                    } else {
+                        out.println("ERROR Invalid SEND_MESSAGE command");
                     }
                     break;
                 default:
@@ -72,5 +130,9 @@ public class ClientHandler implements Runnable {
 
     public String getUsername() {
         return session != null ? session.getUsername() : null;
+    }
+
+    public void sendMessage(String message) {
+        out.println(message);
     }
 }

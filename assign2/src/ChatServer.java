@@ -2,7 +2,9 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 import java.util.concurrent.*;
-import java.net.Socket;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReadWriteLock;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 public class ChatServer {
     private final int port;
@@ -11,6 +13,10 @@ public class ChatServer {
     private final java.util.concurrent.locks.Lock sessionsLock;
     private final ExecutorService executor;
     private volatile boolean running; 
+    private final Map<String, Room> rooms = new HashMap<>();
+    private final ReadWriteLock rwLock = new ReentrantReadWriteLock();
+    private final Lock readLock = rwLock.readLock();
+    private final Lock writeLock = rwLock.writeLock();
 
     public ChatServer(int port, String userFile) throws IOException {
         this.port = port;
@@ -76,6 +82,33 @@ public class ChatServer {
             server.start();
         } catch (IOException e) {
             System.err.println("Failed to start server: " + e.getMessage());
+        }
+    }
+
+    public void addRoom(String name, Room room) {
+        writeLock.lock();
+        try {
+            rooms.put(name, room);
+        } finally {
+            writeLock.unlock();
+        }
+    }
+
+    public Room getRoom(String name) {
+        readLock.lock();
+        try {
+            return rooms.get(name);
+        } finally {
+            readLock.unlock();
+        }
+    }
+
+    public List<String> listRooms() {
+        readLock.lock();
+        try {
+            return new ArrayList<>(rooms.keySet());
+        } finally {
+            readLock.unlock();
         }
     }
 }
