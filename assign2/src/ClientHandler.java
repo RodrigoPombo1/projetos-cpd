@@ -72,6 +72,7 @@ public class ClientHandler implements Runnable {
                             room.addListener(this);
                             session.setCurrentRoom(roomName);
                             out.println("JOINED " + roomName);
+                            room.broadcast("[" + session.getUsername() + " entrou na sala]");
                         } else {
                             out.println("ERROR Room does not exist");
                         }
@@ -85,7 +86,7 @@ public class ClientHandler implements Runnable {
                         if (server.getRoom(roomName) == null) {
                             Room newRoom = new Room(roomName);
                             server.addRoom(roomName, newRoom);
-                            newRoom.addListener(this);
+//                            newRoom.addListener(this);
                             session.setCurrentRoom(roomName);
                             out.println("CREATED " + roomName);
                         } else {
