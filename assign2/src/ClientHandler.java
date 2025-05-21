@@ -84,9 +84,15 @@ public class ClientHandler implements Runnable {
                     if (session != null && parts.length == 2) {
                         String roomName = parts[1];
                         if (server.getRoom(roomName) == null) {
-                            Room newRoom = new Room(roomName);
-                            server.addRoom(roomName, newRoom);
-//                            newRoom.addListener(this);
+                            // Deteta prefixo "AI" (case-insensitive nas 2 primeiras letras)
+                            boolean isAi = roomName.length() >= 2 && roomName.regionMatches(true, 0, "AI", 0, 2);
+                            if (isAi) {
+                                AiRoom aiRoom = new AiRoom(roomName, server.getOllamaClient());
+                                server.addRoom(roomName, aiRoom);
+                            } else {
+                                server.addRoom(roomName, new Room(roomName));
+                            }
+                            // newRoom.addListener(this);
                             session.setCurrentRoom(roomName);
                             out.println("CREATED " + roomName);
                         } else {
@@ -102,8 +108,12 @@ public class ClientHandler implements Runnable {
                         if (currentRoomName != null) {
                             Room room = server.getRoom(currentRoomName);
                             if (room != null) {
-                                String message = session.getUsername() + ": " + parts[1];
-                                room.broadcast(message);
+                                if (room instanceof AiRoom aiRoom) {
+                                    aiRoom.onUserMessage(session.getUsername(), parts[1]);
+                                } else {
+                                    String message = session.getUsername() + ": " + parts[1];
+                                    room.broadcast(message);
+                                }
                             }
                         } else {
                             out.println("ERROR Not in a room");
