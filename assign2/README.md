@@ -10,9 +10,9 @@ This project implements a client-server application for collecting sensor readin
 
 ## Compilation
 
-Compile all Java files:
+Compile all Java files on the root:
 ```
-javac *.java
+javac -cp "lib/json.jar" -d bin src/*.java
 ```
 
 ## UDP Version (Week 7)
@@ -104,7 +104,7 @@ Example test:
 LATEST UPDATE: initial chat system with user authentication
 
 1. Compile the Java Files
-```javac *.java```
+```javac -cp "lib/json.jar" -d bin src/*.java```
 
 2. Run the Chat Server
 ```java ChatServer 12345```
@@ -116,7 +116,7 @@ LATEST UPDATE: initial chat system with user authentication
 
 1. **Compile the Java Files**
 
-```javac *.java```
+```javac -cp "lib/json.jar" -d bin src/*.java```
 
 
 2. **Run the Chat Server**
