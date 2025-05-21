@@ -1,6 +1,5 @@
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -10,7 +9,6 @@ import java.util.List;
 
 public class OllamaClient {
     private final HttpClient http;
-    private final ObjectMapper mapper = new ObjectMapper();
     private final String baseUrl;
 
     public OllamaClient(String baseUrl) {
@@ -19,39 +17,27 @@ public class OllamaClient {
     }
 
     public String chat(List<Message> history) throws Exception {
-        ObjectNode root = mapper.createObjectNode();
+        JSONObject root = new JSONObject();
         root.put("model", "llama3");
         root.put("stream", false);
 
-        ArrayNode messages = root.putArray("messages");
+        JSONArray messages = new JSONArray();
         for (Message m : history) {
-            ObjectNode node = mapper.createObjectNode();
+            JSONObject node = new JSONObject();
             node.put("role", m.role == Message.Role.USER ? "user" : "assistant");
             node.put("content", m.content);
-            messages.add(node);
+            messages.put(node);
         }
+        root.put("messages", messages);
 
         HttpRequest req = HttpRequest.newBuilder()
                 .uri(URI.create(baseUrl + "/api/chat"))
                 .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(root)))
+                .POST(HttpRequest.BodyPublishers.ofString(root.toString()))
                 .build();
 
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
-        return ((ObjectNode) mapper.readTree(resp.body()))
-                .get("message")
-                .get("content")
-                .asText();
-    }
-}
-
-class Message {
-    enum Role { USER, ASSISTANT }
-    final Role role;
-    final String content;
-
-    public Message(Role role, String content) {
-        this.role = role;
-        this.content = content;
+        JSONObject responseJson = new JSONObject(resp.body());
+        return responseJson.getJSONObject("message").getString("content");
     }
 }
