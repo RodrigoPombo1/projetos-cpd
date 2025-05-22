@@ -84,7 +84,7 @@ public class ChatServer {
         }
         try {
             int port = Integer.parseInt(args[0]);
-            ChatServer server = new ChatServer(port, "users.txt");
+            ChatServer server = new ChatServer(port, "../src/users.txt");
             server.start();
         } catch (IOException e) {
             System.err.println("Failed to start server: " + e.getMessage());

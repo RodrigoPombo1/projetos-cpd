@@ -104,30 +104,52 @@ Example test:
 LATEST UPDATE: initial chat system with user authentication
 
 1. Compile the Java Files
-```javac -cp "lib/json.jar" -d bin src/*.java```
+```
+javac -cp "lib/json.jar" -d bin src/*.java
+```
 
-2. Run the Chat Server
-```java ChatServer 12345```
+2. Run the Chat Server 
+```
+java ChatServer 12345
+```
 
 3. Run the Chat Client
-```java ChatClient 12345```
+```
+java ChatClient 12345
+```
 
 ## LATEST UPDATE: Initial Chat System with User Authentication
 
 1. **Compile the Java Files**
 
-```javac -cp "lib/json.jar" -d bin src/*.java```
+```
+javac -cp "lib/json.jar" -d bin src/*.java
+```
 
 
-2. **Run the Chat Server**
+2. **Run the Chat Server** 
+(Inside de bin folder)
 
-```java ChatServer 12345````
-
+Windows version
+```
+java -cp ".;../lib/json.jar" ChatServer 12345
+```
+Linux/Mac version
+```
+java -cp ".:../lib/json.jar" ChatServer 12345
+```
 
 3. **Run the Chat Client**
+(Inside de bin folder)
 
-```java ChatClient````
-
+Windows version
+```
+java -cp ".;../lib/json.jar" ChatClient
+```
+Linux/Mac version
+```
+java -cp ".:../lib/json.jar" ChatClient
+```
 
 4. **Testing the Chat System**
 
@@ -136,13 +158,28 @@ Run in separate terminals.  The client is currently hardcoded to authenticate as
 **Example Test Scenario**:
 1. Start the chat server:
 
-```java ChatServer 12345````
+Windows version
+```
+java -cp ".;../lib/json.jar" ChatServer 12345
+```
+Linux/Mac version
+```
+java -cp ".:../lib/json.jar" ChatServer 12345
+```
 
 - Expected: Server starts and listens on port 12345.
 
 2. Open a terminal and run the first client (user: pombo):
 
-```java ChatClient````
+Windows version
+```
+java -cp ".;../lib/json.jar" ChatClient
+```
+Linux/Mac version
+```
+java -cp ".:../lib/json.jar" ChatClient
+```
+
 
 - Expected: Authenticates as "pombo" and shows `AUTH_SUCCESS <token>`.
 - Send: `LIST_ROOMS`
@@ -156,7 +193,14 @@ Run in separate terminals.  The client is currently hardcoded to authenticate as
 
 3. Open another terminal, modify `ChatClient.java` to authenticate as "gueno" (e.g., change to `AUTH gueno securepass`), recompile (`javac ChatClient.java`), and run:
 
-```java ChatClient````
+Windows version
+```
+java -cp ".;../lib/json.jar" ChatClient
+```
+Linux/Mac version
+```
+java -cp ".:../lib/json.jar" ChatClient
+```
 
 - Expected: Authenticates as "gueno" and shows `AUTH_SUCCESS <token>`.
 - Send: `LIST_ROOMS`

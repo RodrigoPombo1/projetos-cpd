@@ -71,7 +71,16 @@ public class ClientHandler implements Runnable {
                         if (room != null) {
                             room.addListener(this);
                             session.setCurrentRoom(roomName);
-                            out.println("JOINED " + roomName);
+                            if (room instanceof AiRoom) {
+                                out.println("JOINED_AI " + roomName);
+                                if (server.getOllamaClient().isAvailable()) {
+                                    out.println("AI has started");
+                                } else {
+                                    out.println("AI is not reachable");
+                                }
+                            } else {
+                                out.println("JOINED " + roomName);
+                            }
                             room.broadcast("[" + session.getUsername() + " entrou na sala]");
                         } else {
                             out.println("ERROR Room does not exist");

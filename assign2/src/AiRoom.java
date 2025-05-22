@@ -15,6 +15,7 @@ public class AiRoom extends Room {
 
     public void onUserMessage(String username, String content) {
         String userLine = username + ": " + content;
+
         historyLock.lock();
         try {
             history.add(new Message(Message.Role.USER, content));
@@ -23,9 +24,17 @@ public class AiRoom extends Room {
         }
         super.broadcast(userLine);
 
+        List<Message> snapshot;
+        historyLock.lock();
+        try {
+            snapshot = new ArrayList<>(history);
+        } finally {
+            historyLock.unlock();
+        }
+
         String botReply;
         try {
-            botReply = ollama.chat(getHistorySnapshot());
+            botReply = ollama.chat(snapshot);
         } catch (Exception e) {
             botReply = "[Bot error: " + e.getMessage() + "]";
         }
@@ -37,14 +46,5 @@ public class AiRoom extends Room {
             historyLock.unlock();
         }
         super.broadcast("Bot: " + botReply);
-    }
-
-    private List<Message> getHistorySnapshot() {
-        historyLock.lock();
-        try {
-            return new ArrayList<>(history);
-        } finally {
-            historyLock.unlock();
-        }
     }
 }

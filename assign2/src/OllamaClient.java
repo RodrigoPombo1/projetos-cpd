@@ -40,4 +40,17 @@ public class OllamaClient {
         JSONObject responseJson = new JSONObject(resp.body());
         return responseJson.getJSONObject("message").getString("content");
     }
+
+    public boolean isAvailable() {
+        try {
+            HttpRequest req = HttpRequest.newBuilder()
+                    .uri(URI.create(baseUrl + "/api/tags"))
+                    .GET()
+                    .build();
+            HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
+            return resp.statusCode() == 200;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }
