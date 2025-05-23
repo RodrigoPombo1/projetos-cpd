@@ -71,6 +71,8 @@ public class ChatServer {
         sessionsLock.lock();
         try {
             sessions.put(token, session);
+        } catch (Exception e) {
+            System.out.println("Error adding session: " + e.getMessage());
         } finally {
             sessionsLock.unlock();
         }
@@ -98,6 +100,8 @@ public class ChatServer {
         roomsLock.lock();
         try {
             rooms.put(name, room);
+        } catch (Exception e) {
+            System.out.println("Error adding room: " + e.getMessage());
         } finally {
             roomsLock.unlock();
         }
