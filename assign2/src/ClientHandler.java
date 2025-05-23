@@ -177,14 +177,13 @@ public class ClientHandler implements Runnable {
     }
 
     private void handleAuthentication(String username, String password) {
-        if (server.getUserDatabase().authenticate(username, password)) {
-            String token = UUID.randomUUID().toString();
-            session = new Session(username);
-            server.addSession(token, session);
-            out.println("AUTH_SUCCESS " + token);
-        } else {
+        if (!server.getUserDatabase().authenticate(username, password)) {
             out.println("AUTH_FAILURE");
         }
+        String token = UUID.randomUUID().toString();
+        session = new Session(username);
+        server.addSession(token, session);
+        out.println("AUTH_SUCCESS " + token);
     }
 
     public String getUsername() {

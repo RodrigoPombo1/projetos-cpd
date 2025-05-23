@@ -50,6 +50,7 @@ public class OllamaClient {
             HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
             return resp.statusCode() == 200;
         } catch (Exception e) {
+            System.out.println("Error checking availability: " + e.getMessage());
             return false;
         }
     }

@@ -20,6 +20,8 @@ public class UserDatabase {
                     users.put(parts[0].trim(), parts[1].trim());
                 }
             }
+        } catch (IOException e) {
+            System.err.println("Error loading user database: " + e.getMessage());
         }
     }
 
