@@ -57,122 +57,133 @@ public class ClientHandler implements Runnable {
 
     private void processCommand(String command) {
         String[] parts = command.split(" ", 2);
-        if (parts.length >= 1) {
-            switch (parts[0].toUpperCase()) {
-                case "RECONNECT":
-                    if (parts.length == 2) {
-                        String token = parts[1];
-                        Session existingSession = server.getSession(token);
-                        if (existingSession != null) {
-                            this.session = existingSession;
-                            out.println("RECONNECT_SUCCESS");
-                            System.out.println("Reconnect successful for " + session.getUsername() + ", token: " + token); // Log
-                            if (session.getCurrentRoom() != null) {
-                                Room room = server.getRoom(session.getCurrentRoom());
-                                if (room != null) {
-                                    System.out.println("Re-adding " + session.getUsername() + " to room: " + session.getCurrentRoom()); // Log
-                                    room.addListener(this);
-                                    room.broadcast("[" + session.getUsername() + " voltou à sala]");
-                                }
-                            }
-                        } else {
-                            out.println("ERROR Invalid token");
-                            System.out.println("Invalid token: " + token); // Log
-                            System.out.println("Waiting for next command...");
-                        }
-                    }
+        if (parts.length < 1) {
+            out.println("ERROR Invalid command format");
+            return;
+        }
+        Room room;
+        String roomName;
+        switch (parts[0].toUpperCase()) {
+            case "RECONNECT":
+                if (parts.length != 2) {
                     break;
-                case "AUTH":
-                    if (parts.length == 2) {
-                        String[] authParts = parts[1].split(" ");
-                        if (authParts.length == 2) {
-                            handleAuthentication(authParts[0], authParts[1]);
-                        } else {
-                            out.println("ERROR Invalid AUTH format");
-                        }
-                    }
+                }
+                String token = parts[1];
+                Session existingSession = server.getSession(token);
+                if (existingSession == null) {
+                    out.println("ERROR Invalid token");
+                    System.out.println("Invalid token: " + token); // Log
+                    System.out.println("Waiting for next command...");
                     break;
-                case "LIST_ROOMS":
-                    if (session != null) {
-                        List<String> roomNames = server.listRooms();
-                        out.println("ROOMS " + String.join(",", roomNames));
-                    } else {
-                        out.println("ERROR Not authenticated");
-                    }
+                }
+                this.session = existingSession;
+                out.println("RECONNECT_SUCCESS");
+                System.out.println("Reconnect successful for " + session.getUsername() + ", token: " + token); // Log
+                if (session.getCurrentRoom() == null) {
+                    out.println("NOT_IN_ROOM");
                     break;
-                case "JOIN_ROOM":
-                    if (session != null && parts.length == 2) {
-                        String roomName = parts[1];
-                        Room room = server.getRoom(roomName);
-                        if (room != null) {
-                            room.addListener(this);
-                            session.setCurrentRoom(roomName);
-                            if (room instanceof AiRoom) {
-                                out.println("JOINED_AI " + roomName);
-                                if (server.getOllamaClient().isAvailable()) {
-                                    out.println("AI has started");
-                                } else {
-                                    out.println("AI is not reachable");
-                                }
-                            } else {
-                                out.println("JOINED " + roomName);
-                            }
-                            room.broadcast("[" + session.getUsername() + " entrou na sala]");
-                        } else {
-                            out.println("ERROR Room does not exist");
-                        }
-                    } else {
-                        out.println("ERROR Invalid JOIN_ROOM command");
-                    }
+                }
+                room = server.getRoom(session.getCurrentRoom());
+                if (room == null) {
+                    out.println("ERROR Room does not exist");
                     break;
-                case "CREATE_ROOM":
-                    if (session != null && parts.length == 2) {
-                        String roomName = parts[1];
-                        if (server.getRoom(roomName) == null) {
-                            boolean isAi = (roomName.length() >= 2) && roomName.regionMatches(true, 0, "AI", 0, 2);
-                            if (isAi) {
-                                AiRoom aiRoom = new AiRoom(roomName, server.getOllamaClient());
-                                server.addRoom(roomName, aiRoom);
-                                out.println("CREATING AI ROOM: " + roomName);
-                            } else {
-                                server.addRoom(roomName, new Room(roomName));
-                            }
-                            session.setCurrentRoom(roomName);
-                            out.println("CREATED " + roomName);
-                        } else {
-                            out.println("ERROR Room already exists");
-                        }
-                    } else {
-                        out.println("ERROR Invalid CREATE_ROOM command");
-                    }
+                }
+                System.out.println("Re-adding " + session.getUsername() + " to room: " + session.getCurrentRoom()); // Log
+                room.addListener(this);
+                room.broadcast("[" + session.getUsername() + " voltou à sala]");
+                break;
+            case "AUTH":
+                if (parts.length != 2) {
+                    out.println("ERROR Invalid AUTH format");
                     break;
-                case "SEND_MESSAGE":
-                    if (session != null && parts.length == 2) {
-                        String currentRoomName = session.getCurrentRoom();
-                        if (currentRoomName != null) {
-                            Room room = server.getRoom(currentRoomName);
-                            if (room != null) {
-                                if (room instanceof AiRoom aiRoom) {
-                                    aiRoom.onUserMessage(session.getUsername(), parts[1]);
-                                    out.println("Message sent to AI room: " + parts[1]); // TODO remove DEBUG print
-                                } else {
-                                    String message = session.getUsername() + ": " + parts[1];
-                                    room.broadcast(message);
-                                }
-                            }
-                            else {
-                                out.println("ERROR Message was sent from  a room that does not exist");
-                            }
-                        } else {
-                            out.println("ERROR Not in a room");
-                        }
-                    } else {
-                        out.println("ERROR Invalid SEND_MESSAGE command");
-                    }
+                }
+                String[] authParts = parts[1].split(" ");
+                if (authParts.length != 2) {
+                    out.println("ERROR Invalid AUTH format");
                     break;
-                default:
-                    out.println("ERROR Unknown command");
-            }
+                }
+                handleAuthentication(authParts[0], authParts[1]);
+                break;
+            case "LIST_ROOMS":
+                if (session == null) {
+                    out.println("ERROR Not authenticated: session == null");
+                    break;
+                }
+                List<String> roomNames = server.listRooms();
+                out.println("ROOMS " + String.join(",", roomNames));
+                break;
+            case "JOIN_ROOM":
+                if (session == null || parts.length != 2) {
+                    out.println("ERROR Invalid JOIN_ROOM command");
+                    break;
+                }
+                roomName = parts[1];
+                room = server.getRoom(roomName);
+                if (room == null) {
+                    out.println("ERROR Room does not exist");
+                    break;
+                }
+                room.addListener(this);
+                session.setCurrentRoom(roomName);
+                if (!(room instanceof AiRoom)) {
+                    out.println("JOINED " + roomName);
+                    room.broadcast("[" + session.getUsername() + " entrou na sala]");
+                    break;
+                }
+                out.println("JOINED_AI " + roomName);
+                if (!server.getOllamaClient().isAvailable()) {
+                    out.println("AI is not reachable");
+                    break;
+                }
+                out.println("AI has started");
+                break;
+            case "CREATE_ROOM":
+                if (session == null || parts.length != 2) {
+                    out.println("ERROR Invalid CREATE_ROOM command");
+                    break;
+                }
+                roomName = parts[1];
+                if (server.getRoom(roomName) != null) {
+                    out.println("ERROR Room already exists");
+                    break;
+                }
+                boolean isAi = (roomName.length() >= 2) && roomName.regionMatches(true, 0, "AI", 0, 2);
+                if (isAi) {
+                    AiRoom aiRoom = new AiRoom(roomName, server.getOllamaClient());
+                    server.addRoom(roomName, aiRoom);
+                    out.println("CREATING AI ROOM: " + roomName);
+                } else {
+                    server.addRoom(roomName, new Room(roomName));
+                }
+                session.setCurrentRoom(roomName);
+                out.println("CREATED " + roomName);
+                break;
+            case "SEND_MESSAGE":
+                if (session == null || parts.length != 2) {
+                    out.println("ERROR Invalid SEND_MESSAGE command");
+                    break;
+                }
+                String currentRoomName = session.getCurrentRoom();
+                if (currentRoomName == null) {
+                    out.println("ERROR Not in a room");
+                    break;
+                }
+                room = server.getRoom(currentRoomName);
+                if (room == null) {
+                    out.println("ERROR Message was sent from  a room that does not exist");
+                    break;
+                }
+                if (room instanceof AiRoom aiRoom) {
+                    aiRoom.onUserMessage(session.getUsername(), parts[1]);
+                    out.println("Message sent to AI room: " + parts[1]); // TODO remove DEBUG print
+                } else {
+                    String message = session.getUsername() + ": " + parts[1];
+                    room.broadcast(message);
+                }
+                break;
+            default:
+                out.println("ERROR Unknown command");
+                break;
         }
     }
 
