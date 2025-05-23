@@ -4,6 +4,7 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReadWriteLock;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 public class ChatServer {
@@ -14,6 +15,7 @@ public class ChatServer {
     private final ExecutorService executor;
     private volatile boolean running; 
     private final Map<String, Room> rooms = new HashMap<>();
+    private final Lock roomsLock = new ReentrantLock();
     private final ReadWriteLock rwLock = new ReentrantReadWriteLock();
     private final Lock readLock = rwLock.readLock();
     private final Lock writeLock = rwLock.writeLock();
@@ -95,29 +97,29 @@ public class ChatServer {
     }
 
     public void addRoom(String name, Room room) {
-        writeLock.lock();
+        roomsLock.lock();
         try {
             rooms.put(name, room);
         } finally {
-            writeLock.unlock();
+            roomsLock.unlock();
         }
     }
 
     public Room getRoom(String name) {
-        readLock.lock();
+        roomsLock.lock();
         try {
             return rooms.get(name);
         } finally {
-            readLock.unlock();
+            roomsLock.unlock();
         }
     }
 
     public List<String> listRooms() {
-        readLock.lock();
+        roomsLock.lock();
         try {
             return new ArrayList<>(rooms.keySet());
         } finally {
-            readLock.unlock();
+            roomsLock.unlock();
         }
     }
 }

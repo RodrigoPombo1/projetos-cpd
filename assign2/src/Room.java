@@ -6,6 +6,7 @@ import java.util.concurrent.locks.ReentrantLock;
 public class Room {
     private final String name;
     private final List<ClientHandler> listeners = new ArrayList<>();
+    private final Lock listenersLock = new ReentrantLock();
     private final Lock lock = new ReentrantLock();
 
     public Room(String name) {
@@ -13,31 +14,31 @@ public class Room {
     }
 
     public void addListener(ClientHandler handler) {
-        lock.lock();
+        listenersLock.lock();
         try {
             listeners.add(handler);
         } finally {
-            lock.unlock();
+            listenersLock.unlock();
         }
     }
 
     public void removeListener(ClientHandler handler) {
-        lock.lock();
+        listenersLock.lock();
         try {
             listeners.remove(handler);
         } finally {
-            lock.unlock();
+            listenersLock.unlock();
         }
     }
 
     public void broadcast(String message) {
-        lock.lock();
+        listenersLock.lock();
         try {
             for (ClientHandler handler : listeners) {
                 handler.sendMessage(message);
             }
         } finally {
-            lock.unlock();
+            listenersLock.unlock();
         }
     }
 
