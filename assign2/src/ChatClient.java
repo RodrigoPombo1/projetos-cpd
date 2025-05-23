@@ -3,6 +3,8 @@ import java.net.*;
 
 public class ChatClient {
     private static String token = null;
+    private static final int MAX_RECONNECT_ATTEMPTS = 3;
+    private static final int RECONNECT_DELAY_MS = 2000;
 
     public static void main(String[] args) {
         String hostname = "localhost";
@@ -10,23 +12,41 @@ public class ChatClient {
 
         try (BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in))) {
             while (true) {
-                // Tenta conectar/reconectar
                 try (Socket socket = new Socket(hostname, port);
                      PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
                      BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
 
                     if (token != null) {
                         // Tenta reconectar com o token
-                        out.println("RECONNECT " + token);
-                        String response = in.readLine();
-                        System.out.println("Server response: " + (response != null ? response : "null"));
-                        if (response == null || !response.equals("RECONNECT_SUCCESS")) {
-                            System.out.println("Reconexão falhou, token inválido.");
-                            token = null; 
-                        } else {
+                        int attempts = 0;
+                        boolean reconnected = false;
+                        while (attempts < MAX_RECONNECT_ATTEMPTS && !reconnected) {
+                            attempts++;
+                            System.out.println("Tentativa de reconexão " + attempts + " de " + MAX_RECONNECT_ATTEMPTS + "...");
+                            out.println("RECONNECT " + token);
+                            String response = in.readLine();
+                            if (response != null && response.equals("RECONNECT_SUCCESS")) {
+                                reconnected = true;
+                            } else {
+                                System.out.println("Reconexão falhou na tentativa " + attempts + ".");
+                                if (attempts < MAX_RECONNECT_ATTEMPTS) {
+                                    try {
+                                        Thread.sleep(RECONNECT_DELAY_MS);
+                                    } catch (InterruptedException e) {
+                                        Thread.currentThread().interrupt();
+                                        System.err.println("Thread interrompida durante sleep: " + e.getMessage());
+                                    }
+                                }
+                            }
+                        }
+
+                        if (reconnected) {
                             // Reconexão bem-sucedida
                             handleMessages(stdIn, in, out);
                             continue;
+                        } else {
+                            System.out.println("Todas as tentativas de reconexão falharam. Por favor, autentique-se novamente.");
+                            token = null; // Só reseta o token após todas as tentativas falharem antes, senao dps o pombo tem q meter as credencias again
                         }
                     }
 
@@ -45,7 +65,7 @@ public class ChatClient {
                             continue;
                         }
                         if (response.startsWith("AUTH_SUCCESS")) {
-                            token = response.split(" ")[1]; 
+                            token = response.split(" ")[1];
                             handleMessages(stdIn, in, out);
                         } else {
                             System.out.println("Autenticação falhou. Tente novamente.");
