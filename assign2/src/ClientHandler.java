@@ -1,7 +1,6 @@
 import java.io.*;
 import java.net.*;
 import java.util.*;
-import java.net.Socket;
 
 public class ClientHandler implements Runnable {
     private final Socket socket;
@@ -23,17 +22,31 @@ public class ClientHandler implements Runnable {
 
             String command = in.readLine();
             if (command != null) {
+                System.out.println("Received command: " + command); // Log
                 processCommand(command);
             }
 
             while (session != null) {
                 String nextCommand = in.readLine();
-                if (nextCommand == null) break;
+                if (nextCommand == null) {
+                    System.out.println("Client disconnected abruptly"); // Log
+                    break; // Cliente desconectou
+                }
+                System.out.println("Received command: " + nextCommand); // Log
                 processCommand(nextCommand);
             }
         } catch (IOException e) {
             System.err.println("Client error: " + e.getMessage());
         } finally {
+            System.out.println("Cleaning up client, session: " + (session != null ? session.getUsername() : "null")); // Log
+            if (session != null && session.getCurrentRoom() != null) {
+                Room room = server.getRoom(session.getCurrentRoom());
+                if (room != null) {
+                    System.out.println("Removing " + session.getUsername() + " from room: " + session.getCurrentRoom()); // Log
+                    room.removeListener(this);
+                    room.broadcast("[" + session.getUsername() + " saiu da sala]");
+                }
+            }
             try {
                 socket.close();
             } catch (IOException e) {
@@ -46,6 +59,29 @@ public class ClientHandler implements Runnable {
         String[] parts = command.split(" ", 2);
         if (parts.length >= 1) {
             switch (parts[0].toUpperCase()) {
+                case "RECONNECT":
+                    if (parts.length == 2) {
+                        String token = parts[1];
+                        Session existingSession = server.getSession(token);
+                        if (existingSession != null) {
+                            this.session = existingSession;
+                            out.println("RECONNECT_SUCCESS");
+                            System.out.println("Reconnect successful for " + session.getUsername() + ", token: " + token); // Log
+                            if (session.getCurrentRoom() != null) {
+                                Room room = server.getRoom(session.getCurrentRoom());
+                                if (room != null) {
+                                    System.out.println("Re-adding " + session.getUsername() + " to room: " + session.getCurrentRoom()); // Log
+                                    room.addListener(this);
+                                    room.broadcast("[" + session.getUsername() + " voltou à sala]");
+                                }
+                            }
+                        } else {
+                            out.println("ERROR Invalid token");
+                            System.out.println("Invalid token: " + token); // Log
+                            System.out.println("Waiting for next command...");
+                        }
+                    }
+                    break;
                 case "AUTH":
                     if (parts.length == 2) {
                         String[] authParts = parts[1].split(" ");
@@ -71,6 +107,7 @@ public class ClientHandler implements Runnable {
                         if (room != null) {
                             room.addListener(this);
                             session.setCurrentRoom(roomName);
+                            /* C
                             if (room instanceof AiRoom) {
                                 out.println("JOINED_AI " + roomName);
                                 if (server.getOllamaClient().isAvailable()) {
@@ -79,8 +116,9 @@ public class ClientHandler implements Runnable {
                                     out.println("AI is not reachable");
                                 }
                             } else {
+                            */
                                 out.println("JOINED " + roomName);
-                            }
+                            // }
                             room.broadcast("[" + session.getUsername() + " entrou na sala]");
                         } else {
                             out.println("ERROR Room does not exist");
@@ -93,15 +131,15 @@ public class ClientHandler implements Runnable {
                     if (session != null && parts.length == 2) {
                         String roomName = parts[1];
                         if (server.getRoom(roomName) == null) {
-                            // Deteta prefixo "AI" (case-insensitive nas 2 primeiras letras)
+                            /* C
                             boolean isAi = roomName.length() >= 2 && roomName.regionMatches(true, 0, "AI", 0, 2);
                             if (isAi) {
                                 AiRoom aiRoom = new AiRoom(roomName, server.getOllamaClient());
                                 server.addRoom(roomName, aiRoom);
                             } else {
+                            */
                                 server.addRoom(roomName, new Room(roomName));
-                            }
-                            // newRoom.addListener(this);
+                            // }
                             session.setCurrentRoom(roomName);
                             out.println("CREATED " + roomName);
                         } else {
@@ -117,12 +155,14 @@ public class ClientHandler implements Runnable {
                         if (currentRoomName != null) {
                             Room room = server.getRoom(currentRoomName);
                             if (room != null) {
+                                /* C
                                 if (room instanceof AiRoom aiRoom) {
                                     aiRoom.onUserMessage(session.getUsername(), parts[1]);
                                 } else {
+                                */
                                     String message = session.getUsername() + ": " + parts[1];
                                     room.broadcast(message);
-                                }
+                                // }
                             }
                         } else {
                             out.println("ERROR Not in a room");

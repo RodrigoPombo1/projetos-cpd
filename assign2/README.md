@@ -232,6 +232,111 @@ java -cp ".:../lib/json.jar" ChatClient
 
 
 
+## Testing Fault Tolerance
+
+This section demonstrates the fault tolerance feature, including authentication, room creation, disconnection, reconnection with a valid token, and handling of invalid tokens.
+
+1. **Compile the Project**
+   - In Terminal 1:
+
+   cd ~/Gitlab/g12/assign2/src
+  javac -cp "../lib/json.jar" -d ../bin ChatClient.java ClientHandler.java ChatServer.java PasswordHasher.java Room.java Session.java UserDatabase.java
+
+
+2. **Start the Server**
+- In Terminal 1:
+
+cd ~/Gitlab/g12/assign2/bin
+java -cp ".:../lib/json.jar" ChatServer 12345
+
+
+3. **Run Client 1 ("pombo")**
+- In Terminal 2:
+
+cd ~/Gitlab/g12/assign2/bin
+java -cp ".:../lib/json.jar" ChatClient
+
+- Enter:
+pombo
+password123
+CREATE_ROOM testroom
+JOIN_ROOM testroom
+SEND_MESSAGE Olá, estou aqui!
+
+
+4. **Run Client 2 ("gueno")**
+- In Terminal 3:
+
+cd ~/Gitlab/g12/assign2/bin
+java -cp ".:../lib/json.jar" ChatClient
+
+- Enter:
+gueno
+securepass
+JOIN_ROOM testroom
+SEND_MESSAGE Olá, pombo!
+
+
+5. **Test Disconnection**
+- In Terminal 2, press `Ctrl+C` to disconnect "pombo".
+
+6. **Test Reconnection with Valid Token**
+- Edit `src/ChatClient.java` to set the token from step 3 (e.g., `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`):
+
+private static String token = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
+
+- In Terminal 2:
+
+cd ~/Gitlab/g12/assign2/src
+javac -cp "../lib/json.jar" -d ../bin ChatClient.java
+cd ~/Gitlab/g12/assign2/bin
+java -cp ".:../lib/json.jar" ChatClient
+
+- Enter:
+
+SEND_MESSAGE Olá de novo!
+
+
+7. **Test Invalid Token**
+- Edit `src/ChatClient.java` to set an invalid token:
+
+
+private static String token = "invalido";
+
+- In Terminal 2:
+
+cd ~/Gitlab/g12/assign2/src
+javac -cp "../lib/json.jar" -d ../bin ChatClient.java
+cd ~/Gitlab/g12/assign2/bin
+java -cp ".:../lib/json.jar" ChatClient
+
+- Enter:
+
+pombo
+password123
+JOIN_ROOM testroom
+SEND_MESSAGE Olá, voltei!
+
+
+8. **Stop the Server**
+- In Terminal 1, press `Ctrl+C` to stop the server.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ## Protocol
