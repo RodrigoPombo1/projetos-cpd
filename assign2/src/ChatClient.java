@@ -48,15 +48,15 @@ public class ChatClient {
                                 String response = in.readLine();
                                 if (response != null && response.equals("RECONNECT_SUCCESS")) {
                                     reconnected = true;
-                                } else {
-                                    System.out.println("Reconexão falhou na tentativa " + attempts + ".");
-                                    if (attempts < MAX_RECONNECT_ATTEMPTS) {
-                                        try {
-                                            Thread.sleep(RECONNECT_DELAY_MS);
-                                        } catch (InterruptedException e) {
-                                            Thread.currentThread().interrupt();
-                                            System.err.println("Thread interrompida durante sleep: " + e.getMessage());
-                                        }
+                                    continue;
+                                }
+                                System.out.println("Reconexão falhou na tentativa " + attempts + ".");
+                                if (attempts < MAX_RECONNECT_ATTEMPTS) {
+                                    try {
+                                        Thread.sleep(RECONNECT_DELAY_MS);
+                                    } catch (InterruptedException e) {
+                                        Thread.currentThread().interrupt();
+                                        System.err.println("Thread interrompida durante sleep: " + e.getMessage());
                                     }
                                 }
                             }
