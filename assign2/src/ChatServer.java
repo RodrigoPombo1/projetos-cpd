@@ -6,6 +6,7 @@ import java.util.concurrent.locks.*;
 import javax.net.ssl.*;
 
 public class ChatServer {
+    public static final long TOKEN_EXPIRATION_MS = 60_000;
     private final int port;
     private final UserDatabase userDatabase;
     private final Map<String, Session> sessions;

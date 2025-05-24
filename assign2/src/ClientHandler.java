@@ -72,13 +72,18 @@ public class ClientHandler implements Runnable {
                 Session existingSession = server.getSession(token);
                 if (existingSession == null) {
                     out.println("ERROR Invalid token");
-                    System.out.println("Invalid token: " + token); // Log
-                    System.out.println("Waiting for next command...");
+                    System.out.println("Invalid token: " + token);
+                    break;
+                }
+                // Verificar se o token expirou
+                long currentTime = System.currentTimeMillis();
+                if (currentTime - existingSession.getCreatedAt() > ChatServer.TOKEN_EXPIRATION_MS) {
+                    out.println("ERROR Token expired");
                     break;
                 }
                 this.session = existingSession;
                 out.println("RECONNECT_SUCCESS");
-                System.out.println("Reconnect successful for " + session.getUsername() + ", token: " + token); // Log
+                System.out.println("Reconnect successful for " + session.getUsername() + ", token: " + token);
                 if (session.getCurrentRoom() == null) {
                     out.println("NOT_IN_ROOM");
                     break;
@@ -88,7 +93,7 @@ public class ClientHandler implements Runnable {
                     out.println("ERROR Room does not exist");
                     break;
                 }
-                System.out.println("Re-adding " + session.getUsername() + " to room: " + session.getCurrentRoom()); // Log
+                System.out.println("Re-adding " + session.getUsername() + " to room: " + session.getCurrentRoom());
                 room.addListener(this);
                 room.broadcast("[" + session.getUsername() + " voltou à sala]");
                 break;
