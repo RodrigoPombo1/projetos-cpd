@@ -88,6 +88,23 @@ public class ChatClient {
 
                         // Autenticação inicial se token for null
                         if (token == null) {
+                            System.out.println("Digite 'login' para autenticar ou 'registar' para criar conta:");
+                            String choice = stdIn.readLine();
+                            if ("registar".equalsIgnoreCase(choice)) {
+                                System.out.println("Digite o username:");
+                                String username = stdIn.readLine();
+                                System.out.println("Digite a password:");
+                                String password = stdIn.readLine();
+                                out.println("REGISTER " + username + " " + password);
+                                String response = in.readLine();
+                                if (response != null && "REGISTER_SUCCESS".equals(response)) {
+                                    System.out.println("Registo bem-sucedido! Faça login agora.");
+                                    continue;
+                                } else {
+                                    System.out.println("Erro no registo: " + (response != null ? response : "Servidor não respondeu"));
+                                    continue;
+                                }
+                            }
                             System.out.println("Digite o username:");
                             String username = stdIn.readLine();
                             System.out.println("Digite a password:");

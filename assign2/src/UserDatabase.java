@@ -1,5 +1,6 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -46,9 +47,20 @@ public class UserDatabase {
         }
     }
 
+    public void registerUser(String username, String password) throws IOException {
+        if (users.containsKey(username)) {
+            throw new IllegalArgumentException("Username already exists");
+        }
+        String hashedPassword = hashPassword(password);
+        users.put(username, hashedPassword);
+        try (FileWriter fw = new FileWriter("src/users.txt", true)) {
+            fw.write("\n" + username + "," + hashedPassword + "\n");
+        }
+    }
+
     public static void main(String[] args) throws IOException {
-    UserDatabase db = new UserDatabase("users.txt");
-    System.out.println("Pombo com password123: " + db.authenticate("pombo", "password123")); 
-    System.out.println("Gueno com securepass: " + db.authenticate("gueno", "securepass"));    
-}
+        UserDatabase db = new UserDatabase("users.txt");
+        System.out.println("Pombo com password123: " + db.authenticate("pombo", "password123")); 
+        System.out.println("Gueno com securepass: " + db.authenticate("gueno", "securepass"));    
+    }
 }

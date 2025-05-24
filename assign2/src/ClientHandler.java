@@ -97,6 +97,28 @@ public class ClientHandler implements Runnable {
                 room.addListener(this);
                 room.broadcast("[" + session.getUsername() + " voltou à sala]");
                 break;
+            case "REGISTER":
+                if (parts.length != 2) {
+                    out.println("ERROR Invalid REGISTER format");
+                    break;
+                }
+                String[] regParts = parts[1].split(" ");
+                if (regParts.length != 2) {
+                    out.println("ERROR Invalid REGISTER format");
+                    break;
+                }
+                try {
+                    server.getUserDatabase().registerUser(regParts[0], regParts[1]);
+                    out.println("REGISTER_SUCCESS");
+                    System.out.println("User registered: " + regParts[0]); // Log
+                } catch (IllegalArgumentException e) {
+                    out.println("REGISTER_FAILURE " + e.getMessage());
+                    System.out.println("Registration failed: " + e.getMessage()); // Log
+                } catch (Exception e) {
+                    out.println("REGISTER_FAILURE Unknown error");
+                    System.out.println("Registration error: " + e.getMessage()); // Log
+                }
+                break;
             case "AUTH":
                 if (parts.length != 2) {
                     out.println("ERROR Invalid AUTH format");
