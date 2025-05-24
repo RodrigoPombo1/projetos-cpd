@@ -122,33 +122,52 @@ java ChatClient 12345
 
 1. **Compile the Java Files**
 
+In the root of the project (inside the assign2 directory):
+
+**Windows version**
+
+**Linux/Mac version**
+```bash
+./compile.sh
 ```
+or
+```bash
 javac -cp "lib/json.jar" -d bin src/*.java
 ```
 
 
-2. **Run the Chat Server** 
-(Inside de bin folder)
 
-Windows version
-```
+2. **Run the Chat Server** 
+
+In the root of the project (inside the assign2 directory):
+
+**Windows version**
+```cmd
 java -cp ".;../lib/json.jar" ChatServer 12345
 ```
-Linux/Mac version
+**Linux/Mac version**
+```bash
+./run_server.sh
 ```
-java -cp ".:../lib/json.jar" ChatServer 12345
+or
+```bash
+java -cp "bin:lib/json.jar" ChatServer 12345
 ```
 
 3. **Run the Chat Client**
 (Inside de bin folder)
 
-Windows version
-```
+**Windows version**
+```cmd
 java -cp ".;../lib/json.jar" ChatClient
 ```
-Linux/Mac version
+**Linux/Mac version**
+```bash
+./run_client.sh
 ```
-java -cp ".:../lib/json.jar" ChatClient
+or
+```bash
+java -Djavax.net.ssl.trustStore=src/client.truststore -Djavax.net.ssl.trustStorePassword=changeit -cp "bin:lib/json.jar" ChatClient
 ```
 
 4. **Testing the Chat System**
@@ -158,13 +177,13 @@ Run in separate terminals.  The client is currently hardcoded to authenticate as
 **Example Test Scenario**:
 1. Start the chat server:
 
-Windows version
-```
+**Windows version**
+```cmd
 java -cp ".;../lib/json.jar" ChatServer 12345
 ```
-Linux/Mac version
-```
-java -cp ".:../lib/json.jar" ChatServer 12345
+**Linux/Mac version**
+```bash
+./run_server.sh
 ```
 
 - Expected: Server starts and listens on port 12345.
@@ -172,12 +191,12 @@ java -cp ".:../lib/json.jar" ChatServer 12345
 2. Open a terminal and run the first client (user: pombo):
 
 Windows version
-```
+```cmd
 java -cp ".;../lib/json.jar" ChatClient
 ```
-Linux/Mac version
-```
-java -cp ".:../lib/json.jar" ChatClient
+**Linux/Mac version**
+```bash
+./run_client.sh
 ```
 
 
@@ -193,13 +212,13 @@ java -cp ".:../lib/json.jar" ChatClient
 
 3. Open another terminal, modify `ChatClient.java` to authenticate as "gueno" (e.g., change to `AUTH gueno securepass`), recompile (`javac ChatClient.java`), and run:
 
-Windows version
-```
+**Windows version**
+```cmd
 java -cp ".;../lib/json.jar" ChatClient
 ```
-Linux/Mac version
-```
-java -cp ".:../lib/json.jar" ChatClient
+**Linux/Mac version**
+```bash
+./run_client.sh
 ```
 
 - Expected: Authenticates as "gueno" and shows `AUTH_SUCCESS <token>`.
