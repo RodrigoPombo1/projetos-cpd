@@ -102,7 +102,16 @@ public class ChatClient {
                             }
                             if (response.startsWith("AUTH_SUCCESS")) {
                                 token = response.split(" ")[1];
-                                handleMessages(stdIn, in, out);
+                                System.out.println("Autenticação bem-sucedida. A obter lista de salas...");
+                                out.println("LIST_ROOMS"); 
+                                String roomsResponse = in.readLine(); 
+                                if (roomsResponse != null && roomsResponse.startsWith("ROOMS")) {
+                                    String roomsList = roomsResponse.substring(6); 
+                                    System.out.println("Salas disponíveis: " + roomsList);
+                                } else {
+                                    System.out.println("Erro ao obter lista de salas.");
+                                }
+                                handleMessages(stdIn, in, out); 
                             } else {
                                 System.out.println("Autenticação falhou. Tente novamente.");
                                 continue;
