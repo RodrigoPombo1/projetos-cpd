@@ -107,7 +107,6 @@ public class ClientHandler implements Runnable {
                         if (room != null) {
                             room.addListener(this);
                             session.setCurrentRoom(roomName);
-                            /* C
                             if (room instanceof AiRoom) {
                                 out.println("JOINED_AI " + roomName);
                                 if (server.getOllamaClient().isAvailable()) {
@@ -116,9 +115,8 @@ public class ClientHandler implements Runnable {
                                     out.println("AI is not reachable");
                                 }
                             } else {
-                            */
                                 out.println("JOINED " + roomName);
-                            // }
+                            }
                             room.broadcast("[" + session.getUsername() + " entrou na sala]");
                         } else {
                             out.println("ERROR Room does not exist");
@@ -131,15 +129,13 @@ public class ClientHandler implements Runnable {
                     if (session != null && parts.length == 2) {
                         String roomName = parts[1];
                         if (server.getRoom(roomName) == null) {
-                            /* C
                             boolean isAi = roomName.length() >= 2 && roomName.regionMatches(true, 0, "AI", 0, 2);
                             if (isAi) {
                                 AiRoom aiRoom = new AiRoom(roomName, server.getOllamaClient());
                                 server.addRoom(roomName, aiRoom);
                             } else {
-                            */
                                 server.addRoom(roomName, new Room(roomName));
-                            // }
+                            }
                             session.setCurrentRoom(roomName);
                             out.println("CREATED " + roomName);
                         } else {
@@ -155,14 +151,12 @@ public class ClientHandler implements Runnable {
                         if (currentRoomName != null) {
                             Room room = server.getRoom(currentRoomName);
                             if (room != null) {
-                                /* C
                                 if (room instanceof AiRoom aiRoom) {
                                     aiRoom.onUserMessage(session.getUsername(), parts[1]);
                                 } else {
-                                */
                                     String message = session.getUsername() + ": " + parts[1];
                                     room.broadcast(message);
-                                // }
+                                }
                             }
                         } else {
                             out.println("ERROR Not in a room");

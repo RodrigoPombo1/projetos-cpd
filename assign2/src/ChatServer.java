@@ -17,13 +17,11 @@ public class ChatServer {
     private final ReadWriteLock rwLock = new ReentrantReadWriteLock();
     private final Lock readLock = rwLock.readLock();
     private final Lock writeLock = rwLock.writeLock();
-    // private final OllamaClient ollama; 
+    private final OllamaClient ollama; 
 
-    /*
     public OllamaClient getOllamaClient() {
         return ollama;
     }
-    */
 
     public ChatServer(int port, String userFile) throws IOException {
         this.port = port;
@@ -31,7 +29,7 @@ public class ChatServer {
         this.sessions = new HashMap<>();
         this.sessionsLock = new java.util.concurrent.locks.ReentrantLock();
         this.executor = Executors.newVirtualThreadPerTaskExecutor();
-        // this.ollama = new OllamaClient("http://localhost:11434"); 
+        this.ollama = new OllamaClient("http://localhost:11434"); 
         // this.ollama = null; 
         this.running = true;
     }
