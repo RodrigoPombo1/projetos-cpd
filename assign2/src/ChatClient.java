@@ -1,5 +1,11 @@
 import java.io.*;
 import java.net.*;
+import javax.net.ssl.*;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.X509TrustManager;
+import java.security.SecureRandom;
+import java.security.cert.X509Certificate;
 
 public class ChatClient {
     private static String token = null;
@@ -12,67 +18,83 @@ public class ChatClient {
 
         try (BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in))) {
             while (true) {
-                try (Socket socket = new Socket(hostname, port);
-                     PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-                     BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+                try {
+                    //  trust manager that trusts all certificates
+                    TrustManager[] trustAllCerts = new TrustManager[] {
+                        new X509TrustManager() {
+                            public X509Certificate[] getAcceptedIssuers() { return null; }
+                            public void checkClientTrusted(X509Certificate[] certs, String authType) { }
+                            public void checkServerTrusted(X509Certificate[] certs, String authType) { }
+                        }
+                    };
 
-                    if (token != null) {
-                        // Tenta reconectar com o token
-                        int attempts = 0;
-                        boolean reconnected = false;
-                        while (attempts < MAX_RECONNECT_ATTEMPTS && !reconnected) {
-                            attempts++;
-                            System.out.println("Tentativa de reconexão " + attempts + " de " + MAX_RECONNECT_ATTEMPTS + "...");
-                            out.println("RECONNECT " + token);
-                            String response = in.readLine();
-                            if (response != null && response.equals("RECONNECT_SUCCESS")) {
-                                reconnected = true;
-                            } else {
-                                System.out.println("Reconexão falhou na tentativa " + attempts + ".");
-                                if (attempts < MAX_RECONNECT_ATTEMPTS) {
-                                    try {
-                                        Thread.sleep(RECONNECT_DELAY_MS);
-                                    } catch (InterruptedException e) {
-                                        Thread.currentThread().interrupt();
-                                        System.err.println("Thread interrompida durante sleep: " + e.getMessage());
+                    // Initialize SSL context
+                    SSLContext sslContext = SSLContext.getInstance("TLS");
+                    sslContext.init(null, trustAllCerts, new SecureRandom());
+                    SSLSocketFactory factory = sslContext.getSocketFactory();
+
+                    try (SSLSocket socket = (SSLSocket) factory.createSocket(hostname, port);
+                         PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+                         BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+
+                        if (token != null) {
+                            // Tenta reconectar com o token
+                            int attempts = 0;
+                            boolean reconnected = false;
+                            while (attempts < MAX_RECONNECT_ATTEMPTS && !reconnected) {
+                                attempts++;
+                                System.out.println("Tentativa de reconexão " + attempts + " de " + MAX_RECONNECT_ATTEMPTS + "...");
+                                out.println("RECONNECT " + token);
+                                String response = in.readLine();
+                                if (response != null && response.equals("RECONNECT_SUCCESS")) {
+                                    reconnected = true;
+                                } else {
+                                    System.out.println("Reconexão falhou na tentativa " + attempts + ".");
+                                    if (attempts < MAX_RECONNECT_ATTEMPTS) {
+                                        try {
+                                            Thread.sleep(RECONNECT_DELAY_MS);
+                                        } catch (InterruptedException e) {
+                                            Thread.currentThread().interrupt();
+                                            System.err.println("Thread interrompida durante sleep: " + e.getMessage());
+                                        }
                                     }
                                 }
                             }
+
+                            if (reconnected) {
+                                // Reconexão bem-sucedida
+                                handleMessages(stdIn, in, out);
+                                continue;
+                            } else {
+                                System.out.println("Todas as tentativas de reconexão falharam. Por favor, autentique-se novamente.");
+                                token = null; // Só reseta o token após todas as tentativas falharem antes, senao dps o pombo tem q meter as credencias again
+                            }
                         }
 
-                        if (reconnected) {
-                            // Reconexão bem-sucedida
-                            handleMessages(stdIn, in, out);
-                            continue;
-                        } else {
-                            System.out.println("Todas as tentativas de reconexão falharam. Por favor, autentique-se novamente.");
-                            token = null; // Só reseta o token após todas as tentativas falharem antes, senao dps o pombo tem q meter as credencias again
+                        // Autenticação inicial se token for null
+                        if (token == null) {
+                            System.out.println("Digite o username:");
+                            String username = stdIn.readLine();
+                            System.out.println("Digite a password:");
+                            String password = stdIn.readLine();
+
+                            out.println("AUTH " + username + " " + password);
+                            String response = in.readLine();
+                            System.out.println("Server response: " + (response != null ? response : "null"));
+                            if (response == null) {
+                                System.out.println("Erro: Servidor não respondeu. Tente novamente.");
+                                continue;
+                            }
+                            if (response.startsWith("AUTH_SUCCESS")) {
+                                token = response.split(" ")[1];
+                                handleMessages(stdIn, in, out);
+                            } else {
+                                System.out.println("Autenticação falhou. Tente novamente.");
+                                continue;
+                            }
                         }
+
                     }
-
-                    // Autenticação inicial se token for null
-                    if (token == null) {
-                        System.out.println("Digite o username:");
-                        String username = stdIn.readLine();
-                        System.out.println("Digite a password:");
-                        String password = stdIn.readLine();
-
-                        out.println("AUTH " + username + " " + password);
-                        String response = in.readLine();
-                        System.out.println("Server response: " + (response != null ? response : "null"));
-                        if (response == null) {
-                            System.out.println("Erro: Servidor não respondeu. Tente novamente.");
-                            continue;
-                        }
-                        if (response.startsWith("AUTH_SUCCESS")) {
-                            token = response.split(" ")[1];
-                            handleMessages(stdIn, in, out);
-                        } else {
-                            System.out.println("Autenticação falhou. Tente novamente.");
-                            continue;
-                        }
-                    }
-
                 } catch (IOException e) {
                     System.err.println("Erro de I/O, tentando reconectar em 2 segundos: " + e.getMessage());
                     try {
@@ -80,6 +102,8 @@ public class ChatClient {
                     } catch (InterruptedException ie) {
                         Thread.currentThread().interrupt();
                     }
+                } catch (Exception e) {
+                    System.err.println("Erro de SSL: " + e.getMessage());
                 }
             }
         } catch (IOException e) {
