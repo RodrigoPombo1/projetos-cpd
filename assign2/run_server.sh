@@ -1,4 +1,3 @@
 #!/bin/bash
 
-cd bin
-java -cp ".:..lib/json.jar" ChatServer 12345
+java -Djavax.net.debug=ssl -cp "bin:lib/json.jar" ChatServer 12345

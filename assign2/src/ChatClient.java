@@ -1,9 +1,7 @@
 import java.io.*;
 import java.net.*;
 import javax.net.ssl.*;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.TrustManager;
-import javax.net.ssl.X509TrustManager;
+
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
 
@@ -19,19 +17,21 @@ public class ChatClient {
         try (BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in))) {
             while (true) {
                 try {
-                    //  trust manager that trusts all certificates
-                    TrustManager[] trustAllCerts = new TrustManager[] {
-                        new X509TrustManager() {
-                            public X509Certificate[] getAcceptedIssuers() { return null; }
-                            public void checkClientTrusted(X509Certificate[] certs, String authType) { }
-                            public void checkServerTrusted(X509Certificate[] certs, String authType) { }
-                        }
-                    };
+                    // //  trust manager that trusts all certificates
+                    // TrustManager[] trustAllCerts = new TrustManager[] {
+                    //     new X509TrustManager() {
+                    //         public X509Certificate[] getAcceptedIssuers() { return null; }
+                    //         public void checkClientTrusted(X509Certificate[] certs, String authType) { }
+                    //         public void checkServerTrusted(X509Certificate[] certs, String authType) { }
+                    //     }
+                    // };
 
-                    // Initialize SSL context
-                    SSLContext sslContext = SSLContext.getInstance("TLS");
-                    sslContext.init(null, trustAllCerts, new SecureRandom());
-                    SSLSocketFactory factory = sslContext.getSocketFactory();
+                    // // Initialize SSL context
+                    // SSLContext sslContext = SSLContext.getInstance("TLS");
+                    // sslContext.init(null, trustAllCerts, new SecureRandom());
+                    // SSLSocketFactory factory = sslContext.getSocketFactory();
+
+                    SSLSocketFactory factory = (SSLSocketFactory) SSLSocketFactory.getDefault();
 
                     try (SSLSocket socket = (SSLSocket) factory.createSocket(hostname, port);
                          PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
@@ -108,6 +108,8 @@ public class ChatClient {
             }
         } catch (IOException e) {
             System.err.println("Erro fatal ao ler input: " + e.getMessage());
+        } catch (Exception e) {
+            System.err.println("Erro inesperado: " + e.getMessage());
         }
     }
 
@@ -120,6 +122,8 @@ public class ChatClient {
                 }
             } catch (IOException e) {
                 System.err.println("Conexão perdida: " + e.getMessage());
+            } catch (Exception e) {
+                System.err.println("Erro ao ler mensagens do servidor: " + e.getMessage());
             }
         });
         reader.start();

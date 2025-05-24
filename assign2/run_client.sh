@@ -1,4 +1,3 @@
 #!/bin/bash
 
-cd bin
-java -cp ".:..lib/json.jar" ChatClient
+java -Djavax.net.debug=ssl -Djavax.net.ssl.trustStore=src/client.truststore -Djavax.net.ssl.trustStorePassword=changeit -cp "bin:lib/json.jar" ChatClient

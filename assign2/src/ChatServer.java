@@ -35,7 +35,7 @@ public class ChatServer {
     }
 
     public void start() throws IOException {
-        System.setProperty("javax.net.ssl.keyStore", "server.keystore");
+        System.setProperty("javax.net.ssl.keyStore", "src/server.keystore");
         System.setProperty("javax.net.ssl.keyStorePassword", "juzwy1-Dihcak-ciwnag");
         SSLServerSocketFactory factory = (SSLServerSocketFactory) SSLServerSocketFactory.getDefault();
         try (SSLServerSocket serverSocket = (SSLServerSocket) factory.createServerSocket(port)) {
@@ -90,7 +90,7 @@ public class ChatServer {
         }
         try {
             int port = Integer.parseInt(args[0]);
-            ChatServer server = new ChatServer(port, "../src/users.txt");
+            ChatServer server = new ChatServer(port, "src/users.txt");
             server.start();
         } catch (IOException e) {
             System.err.println("Failed to start server: " + e.getMessage());

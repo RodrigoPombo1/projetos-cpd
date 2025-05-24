@@ -1,11 +1,16 @@
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.FileInputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.security.KeyStore;
 import java.util.List;
+
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.TrustManagerFactory;
 
 public class OllamaClient {
     private final HttpClient http;
@@ -13,7 +18,28 @@ public class OllamaClient {
 
     public OllamaClient(String baseUrl) {
         this.baseUrl = baseUrl;
-        this.http = HttpClient.newHttpClient();
+        // try {
+        //     this.http = HttpClient.newHttpClient();
+        // } catch (Exception e) {
+        //     throw new RuntimeException("Failed to create HTTP client: " + e.getMessage(), e);
+        // }
+        try {
+            // Load your truststore
+            KeyStore trustStore = KeyStore.getInstance("PKCS12");
+            try (FileInputStream fis = new FileInputStream("src/client.truststore")) {
+                trustStore.load(fis, "changeit".toCharArray());
+            }
+            TrustManagerFactory tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+            tmf.init(trustStore);
+            SSLContext sslContext = SSLContext.getInstance("TLS");
+            sslContext.init(null, tmf.getTrustManagers(), null);
+
+            this.http = HttpClient.newBuilder()
+                .sslContext(sslContext)
+                .build();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to create HTTP client: " + e.getMessage(), e);
+        }
     }
 
     public String chat(List<Message> history) throws Exception {
@@ -38,6 +64,7 @@ public class OllamaClient {
 
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
         JSONObject responseJson = new JSONObject(resp.body());
+        // System.out.println("Ollama raw response: " + resp.body()); // TODO remove debug print
         return responseJson.getJSONObject("message").getString("content");
     }
 
