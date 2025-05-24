@@ -17,8 +17,6 @@ public class Room {
         listenersLock.lock();
         try {
             listeners.add(handler);
-        } catch (Exception e) {
-            System.out.println("Error adding listener: " + e.getMessage());
         } finally {
             listenersLock.unlock();
         }
@@ -28,8 +26,6 @@ public class Room {
         listenersLock.lock();
         try {
             listeners.remove(handler);
-        } catch (Exception e) {
-            System.out.println("Error removing listener: " + e.getMessage());
         } finally {
             listenersLock.unlock();
         }
@@ -41,8 +37,6 @@ public class Room {
             for (ClientHandler handler : listeners) {
                 handler.sendMessage(message);
             }
-        } catch (Exception e) {
-            System.out.println("Error broadcasting message: " + e.getMessage());
         } finally {
             listenersLock.unlock();
         }

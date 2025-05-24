@@ -2,8 +2,10 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 import java.util.concurrent.*;
-import java.util.concurrent.locks.*;
-import javax.net.ssl.*;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReadWriteLock;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 public class ChatServer {
     private final int port;
@@ -17,11 +19,13 @@ public class ChatServer {
     private final ReadWriteLock rwLock = new ReentrantReadWriteLock();
     private final Lock readLock = rwLock.readLock();
     private final Lock writeLock = rwLock.writeLock();
-    private final OllamaClient ollama; 
+    // private final OllamaClient ollama; 
 
+    /*
     public OllamaClient getOllamaClient() {
         return ollama;
     }
+    */
 
     public ChatServer(int port, String userFile) throws IOException {
         this.port = port;
@@ -29,17 +33,14 @@ public class ChatServer {
         this.sessions = new HashMap<>();
         this.sessionsLock = new java.util.concurrent.locks.ReentrantLock();
         this.executor = Executors.newVirtualThreadPerTaskExecutor();
-        this.ollama = new OllamaClient("http://localhost:11434"); 
-        // this.ollama = null;
+        // this.ollama = new OllamaClient("http://localhost:11434"); 
+        // this.ollama = null; 
         this.running = true;
     }
 
     public void start() throws IOException {
-        System.setProperty("javax.net.ssl.keyStore", "server.keystore");
-        System.setProperty("javax.net.ssl.keyStorePassword", "juzwy1-Dihcak-ciwnag");
-        SSLServerSocketFactory factory = (SSLServerSocketFactory) SSLServerSocketFactory.getDefault();
-        try (SSLServerSocket serverSocket = (SSLServerSocket) factory.createServerSocket(port)) {
-            System.out.println("Secure server started on port " + port);
+        try (ServerSocket serverSocket = new ServerSocket(port)) {
+            System.out.println("Server started on port " + port);
             while (running) {
                 Socket clientSocket = serverSocket.accept();
                 System.out.println("New client connected: " + clientSocket.getInetAddress());
@@ -72,8 +73,6 @@ public class ChatServer {
         sessionsLock.lock();
         try {
             sessions.put(token, session);
-        } catch (Exception e) {
-            System.out.println("Error adding session: " + e.getMessage());
         } finally {
             sessionsLock.unlock();
         }
@@ -101,8 +100,6 @@ public class ChatServer {
         roomsLock.lock();
         try {
             rooms.put(name, room);
-        } catch (Exception e) {
-            System.out.println("Error adding room: " + e.getMessage());
         } finally {
             roomsLock.unlock();
         }

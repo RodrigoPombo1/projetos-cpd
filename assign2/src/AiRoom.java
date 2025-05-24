@@ -19,8 +19,6 @@ public class AiRoom extends Room {
         historyLock.lock();
         try {
             history.add(new Message(Message.Role.USER, content));
-        } catch (Exception e) {
-            System.out.println("Error adding user message to history: " + e.getMessage());
         } finally {
             historyLock.unlock();
         }
@@ -30,9 +28,6 @@ public class AiRoom extends Room {
         historyLock.lock();
         try {
             snapshot = new ArrayList<>(history);
-        } catch (Exception e) {
-            System.out.println("Error creating snapshot of history: " + e.getMessage());
-            snapshot = new ArrayList<>(); // TODO check if it's ok to do this
         } finally {
             historyLock.unlock();
         }
@@ -47,8 +42,6 @@ public class AiRoom extends Room {
         historyLock.lock();
         try {
             history.add(new Message(Message.Role.ASSISTANT, botReply));
-        } catch (Exception e) {
-            System.out.println("Error adding bot reply to history: " + e.getMessage());    
         } finally {
             historyLock.unlock();
         }
