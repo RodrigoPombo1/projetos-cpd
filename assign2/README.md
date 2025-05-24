@@ -125,7 +125,13 @@ java ChatClient 12345
 In the root of the project (inside the assign2 directory):
 
 **Windows version**
-
+```cmd
+compile.bat
+```
+or
+```cmd
+javac -cp "lib\json.jar" -d bin src\*.java
+```
 **Linux/Mac version**
 ```bash
 ./compile.sh
@@ -143,7 +149,11 @@ In the root of the project (inside the assign2 directory):
 
 **Windows version**
 ```cmd
-java -cp ".;../lib/json.jar" ChatServer 12345
+run_server.bat
+```
+or
+```cmd
+java -cp "bin;lib/json.jar" ChatServer 12345
 ```
 **Linux/Mac version**
 ```bash
@@ -155,11 +165,16 @@ java -cp "bin:lib/json.jar" ChatServer 12345
 ```
 
 3. **Run the Chat Client**
-(Inside de bin folder)
+
+In the root of the project (inside the assign2 directory):
 
 **Windows version**
 ```cmd
-java -cp ".;../lib/json.jar" ChatClient
+run_client.bat
+```
+or
+```cmd
+java -Djavax.net.ssl.trustStore=src/client.truststore -Djavax.net.ssl.trustStorePassword=changeit -cp "bin;lib/json.jar" ChatClient
 ```
 **Linux/Mac version**
 ```bash
@@ -177,9 +192,11 @@ Run in separate terminals.  The client is currently hardcoded to authenticate as
 **Example Test Scenario**:
 1. Start the chat server:
 
+In the root of the project (inside the assign2 directory):
+
 **Windows version**
 ```cmd
-java -cp ".;../lib/json.jar" ChatServer 12345
+run_server.bat
 ```
 **Linux/Mac version**
 ```bash
@@ -190,15 +207,16 @@ java -cp ".;../lib/json.jar" ChatServer 12345
 
 2. Open a terminal and run the first client (user: pombo):
 
+In the root of the project (inside the assign2 directory):
+
 Windows version
 ```cmd
-java -cp ".;../lib/json.jar" ChatClient
+run_client.bat
 ```
 **Linux/Mac version**
 ```bash
 ./run_client.sh
 ```
-
 
 - Expected: Authenticates as "pombo" and shows `AUTH_SUCCESS <token>`.
 - Send: `LIST_ROOMS`
@@ -210,11 +228,11 @@ java -cp ".;../lib/json.jar" ChatClient
 - Send: `SEND_MESSAGE Hello`
   - Expected: `pombo: Hello`.
 
-3. Open another terminal, modify `ChatClient.java` to authenticate as "gueno" (e.g., change to `AUTH gueno securepass`), recompile (`javac ChatClient.java`), and run:
+3. Open another terminal so we can authenticate as "gueno" by running:
 
 **Windows version**
 ```cmd
-java -cp ".;../lib/json.jar" ChatClient
+run_client.bat
 ```
 **Linux/Mac version**
 ```bash
@@ -238,18 +256,8 @@ java -cp ".;../lib/json.jar" ChatClient
 5. Test error cases:
 - From the second client, send: `JOIN_ROOM nonexistent`
   - Expected: `ERROR Room does not exist`.
-- Send: `SEND_MESSAGE Test` without joining a room (edit `ChatClient.java` to skip joining, recompile, and run):
+- Send: `SEND_MESSAGE Test` without joining a room:
   - Expected: `ERROR Not in a room`.
-
-
-
-
-
-
-
-
-
-
 
 ## Testing Fault Tolerance
 
@@ -297,6 +305,7 @@ SEND_MESSAGE Olá, pombo!
 
 
 5. **Test Disconnection**
+
 - In Terminal 2, press `Ctrl+C` to disconnect "pombo".
 
 6. **Test Reconnection with Valid Token**
@@ -338,6 +347,7 @@ SEND_MESSAGE Olá, voltei!
 
 
 8. **Stop the Server**
+
 - In Terminal 1, press `Ctrl+C` to stop the server.
 
 
