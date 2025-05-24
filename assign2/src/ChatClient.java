@@ -19,7 +19,7 @@ public class ChatClient {
         try (BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in))) {
             while (true) {
                 try {
-                    // Create a trust manager that trusts all certificates
+                    //  trust manager that trusts all certificates
                     TrustManager[] trustAllCerts = new TrustManager[] {
                         new X509TrustManager() {
                             public X509Certificate[] getAcceptedIssuers() { return null; }

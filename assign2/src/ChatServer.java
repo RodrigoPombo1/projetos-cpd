@@ -30,7 +30,7 @@ public class ChatServer {
         this.sessionsLock = new java.util.concurrent.locks.ReentrantLock();
         this.executor = Executors.newVirtualThreadPerTaskExecutor();
         this.ollama = new OllamaClient("http://localhost:11434"); 
-        // this.ollama = null; 
+        // this.ollama = null;
         this.running = true;
     }
 
@@ -72,6 +72,8 @@ public class ChatServer {
         sessionsLock.lock();
         try {
             sessions.put(token, session);
+        } catch (Exception e) {
+            System.out.println("Error adding session: " + e.getMessage());
         } finally {
             sessionsLock.unlock();
         }
@@ -99,6 +101,8 @@ public class ChatServer {
         roomsLock.lock();
         try {
             rooms.put(name, room);
+        } catch (Exception e) {
+            System.out.println("Error adding room: " + e.getMessage());
         } finally {
             roomsLock.unlock();
         }
