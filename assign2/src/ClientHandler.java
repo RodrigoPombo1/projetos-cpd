@@ -223,6 +223,25 @@ public class ClientHandler implements Runnable {
                 }
                 break;
             }
+            case "LEAVE_ROOM": {
+                if (session == null) {
+                    out.println("ERROR Not authenticated");
+                    break;
+                }
+                String currentRoomName = session.getCurrentRoom();
+                if (currentRoomName == null) {
+                    out.println("ERROR Not in a room");
+                    break;
+                }
+                Room room = server.getRoom(currentRoomName);
+                if (room != null) {
+                    room.removeListener(this);
+                    room.broadcast("[" + session.getUsername() + " saiu da sala]");
+                }
+                session.setCurrentRoom(null);
+                out.println("LEFT_ROOM");
+                break;
+            }
             default: {
                 out.println("ERROR Unknown command");
                 break;

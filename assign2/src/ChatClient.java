@@ -44,7 +44,6 @@ public class ChatClient {
                          PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
                          BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
 
-                        // Only try reconnection if we have both token and username from previous session in THIS client instance
                         if (token != null && lastUsername != null) {
                             int attempts = 0;
                             boolean reconnected = false;
@@ -61,10 +60,10 @@ public class ChatClient {
                                         System.out.println("Server error: " + response);
                                         if (response.contains("Token expired") || response.contains("Invalid token")) {
                                             System.out.println("Invalid or expired token. Please authenticate again.");
-                                            clearToken(lastUsername); // Clear expired token
+                                            clearToken(lastUsername); 
                                             token = null;
-                                            lastUsername = null; // Reset username
-                                            break; // Exit loop, invalid or expired token
+                                            lastUsername = null; 
+                                            break; 
                                         }
                                     } else {
                                         System.out.println("Unexpected response: " + response);
@@ -87,13 +86,12 @@ public class ChatClient {
                                 continue;
                             } else {
                                 System.out.println("All reconnection attempts failed. Please authenticate again.");
-                                clearToken(lastUsername); // Clear token after failure
+                                clearToken(lastUsername); 
                                 token = null;
-                                lastUsername = null; // Reset username
+                                lastUsername = null; 
                             }
                         }
 
-                        // Initial authentication if token is null OR this is a fresh client instance
                         if (token == null) {
                             System.out.println("Type 'login' to authenticate or 'register' to create account:");
                             String choice = stdIn.readLine();
@@ -114,13 +112,10 @@ public class ChatClient {
                                 }
                             }
                             
-                            // Handle login
                             System.out.println("Enter username:");
                             username = stdIn.readLine();
-                            lastUsername = username; // Store username
+                            lastUsername = username; 
                             
-                            // Try to load existing token for this user only if this client instance doesn't have one
-                            // This allows resuming sessions but prevents cross-client token sharing
                             String existingToken = loadToken(username);
                             if (existingToken != null) {
                                 System.out.println("Found existing token for " + username + ". Attempting to use it...");
@@ -196,7 +191,7 @@ public class ChatClient {
     }
 
     private static void clearToken(String username) {
-        if (username == null) return; // Avoid null pointer
+        if (username == null) return; 
         String filePath = TOKEN_DIR + "/" + username + ".txt";
         File tokenFile = new File(filePath);
         if (tokenFile.exists()) {

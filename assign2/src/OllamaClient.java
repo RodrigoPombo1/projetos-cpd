@@ -24,7 +24,6 @@ public class OllamaClient {
         //     throw new RuntimeException("Failed to create HTTP client: " + e.getMessage(), e);
         // }
         try {
-            // Load your truststore
             KeyStore trustStore = KeyStore.getInstance("PKCS12");
             try (FileInputStream fis = new FileInputStream("src/client.truststore")) {
                 trustStore.load(fis, "changeit".toCharArray());
