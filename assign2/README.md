@@ -1,352 +1,118 @@
-# Sensor Data Collection System
+# Distributed Systems Chat System
 
-This project implements a client-server application for collecting sensor readings and providing statistics on these readings upon demand.
+Java-based client-server chat system using TCP for CPD 2024/2025. Supports user authentication, chat rooms, AI rooms with Ollama, and fault-tolerant reconnection.
 
-## Features
-- UDP implementation (Week 7)
-- TCP implementation with exponential backoff (Week 8)
-- Multithreaded TCP implementation (Week 9)
-- Sensor data collection and statistics
+## Requirements
+- Java SE 21+
+- `json.jar` (in `lib/`)
+- OpenSSL (for SSL keystore/truststore)
+- Ollama (for AI rooms, at `http://localhost:11434`)
+
+## Project Structure
+- `src/`: Source files (`*.java`)
+- `lib/`: `json.jar`
+- `bin/`: Compiled classes
+- `tokens/`: User session tokens
+- `src/users.txt`: User database (`username,hashed_password`)
+- `src/server.keystore`: Server SSL keystore
+- `src/client.truststore`: Client SSL truststore
+
+## Setup
+
+1. **Ollama**:
+   Start Ollama on `http://localhost:11434` with `llama3` model.
 
 ## Compilation
-
-Compile all Java files on the root:
-```
-javac -cp "lib/json.jar" -d bin src/*.java
-```
-
-## UDP Version (Week 7)
-
-### Running the UDP Server
-```
-java Server 8888 5
-```
-Where:
-- `8888` is the port number
-- `5` is the number of sensors to manage
-
-### UDP Client Operations
-
-Send data with a client:
-```
-java Client localhost 8888 put 0 25.5
-```
-
-Get statistics with a client:
-```
-java Client localhost 8888 get 0
-```
-
-## TCP Version (Week 8)
-
-### Running the TCP Server
-```
-java TCPServer 8888 5
-```
-Where:
-- `8888` is the port number
-- `5` is the number of sensors to manage
-
-### TCP Client Operations
-
-Send data with a TCP client:
-```
-java TCPClient localhost 8888 put 0 25.5
-```
-
-Get statistics with a TCP client:
-```
-java TCPClient localhost 8888 get 0
-```
-
-The TCP client implements exponential backoff to handle server unavailability. It will attempt to connect multiple times with increasing intervals between attempts.
-
-## Multithreaded Version (Week 9)
-
-### Running the Multithreaded Server
-```
-java MultithreadedServer 8888 5 500
-```
-Where:
-- `8888` is the port number
-- `5` is the number of sensors to manage
-- `500` is the simulated I/O delay in milliseconds (optional, default is 500ms)
-
-### Client Operations with Multithreaded Server
-
-The multithreaded server uses the same TCP client:
-```
-java TCPClient localhost 8888 put 0 25.5
-```
-
-```
-java TCPClient localhost 8888 get 0
-```
-
-### Testing Multithreaded Performance
-
-To demonstrate the advantage of multithreading, open multiple terminal windows and run client commands simultaneously. The multithreaded server will handle each request concurrently, while a single-threaded server would process them sequentially.
-
-Example test:
-1. Start the multithreaded server with a 2000ms delay:
-   ```
-   java MultithreadedServer 8888 5 2000
-   ```
-
-2. Open multiple terminals and run commands simultaneously:
-   ```
-   java TCPClient localhost 8888 get 0
-   ```
-
-3. Observe how the server handles multiple requests concurrently.
-
-
-LATEST UPDATE: initial chat system with user authentication
-
-1. Compile the Java Files
-```
-javac -cp "lib/json.jar" -d bin src/*.java
-```
-
-2. Run the Chat Server 
-```
-java ChatServer 12345
-```
-
-3. Run the Chat Client
-```
-java ChatClient 12345
-```
-
-## LATEST UPDATE: Initial Chat System with User Authentication
-
-1. **Compile the Java Files**
-
-In the root of the project (inside the assign2 directory):
-
-**Windows version**
-```cmd
-compile.bat
-```
-or
-```cmd
-javac -cp "lib\json.jar" -d bin src\*.java
-```
-**Linux/Mac version**
+From `assign2/`:
 ```bash
 ./compile.sh
 ```
-or
+Or:
 ```bash
 javac -cp "lib/json.jar" -d bin src/*.java
 ```
 
-
-
-2. **Run the Chat Server** 
-
-In the root of the project (inside the assign2 directory):
-
-**Windows version**
-```cmd
-run_server.bat
-```
-or
-```cmd
-java -cp "bin;lib/json.jar" ChatServer 12345
-```
-**Linux/Mac version**
+## Run Server
+From `assign2/`:
 ```bash
 ./run_server.sh
 ```
-or
+Or:
 ```bash
 java -cp "bin:lib/json.jar" ChatServer 12345
 ```
 
-3. **Run the Chat Client**
-
-In the root of the project (inside the assign2 directory):
-
-**Windows version**
-```cmd
-run_client.bat
-```
-or
-```cmd
-java -Djavax.net.ssl.trustStore=src/client.truststore -Djavax.net.ssl.trustStorePassword=changeit -cp "bin;lib/json.jar" ChatClient
-```
-**Linux/Mac version**
+## Run Client
+From `assign2/`:
 ```bash
 ./run_client.sh
 ```
-or
+Or:
 ```bash
 java -Djavax.net.ssl.trustStore=src/client.truststore -Djavax.net.ssl.trustStorePassword=changeit -cp "bin:lib/json.jar" ChatClient
 ```
 
-4. **Testing the Chat System**
+## Client Commands
+1. **Authentication**:
+   - `register`: Create account (prompts for username/password).
+   - `login`: Log in (prompts for username/password). Saves token in `tokens/`.
 
-Run in separate terminals.  The client is currently hardcoded to authenticate as user "pombo" with password "password123". To test with different users (e.g., "gueno"), modify `ChatClient.java` to change the authentication command (e.g., `AUTH gueno securepass`), recompile, and run.
+2. **Room Commands**:
+   - `LIST_ROOMS`: List available rooms.
+   - `CREATE_ROOM <name>`: Create a standard room.
+   - `CREATE_AI_ROOM <name> [prompt]`: Create an AI room with optional prompt.
+   - `JOIN_ROOM <name>`: Join a room.
+   - `LEAVE_ROOM`: Exit current room.
+   - `SEND_MESSAGE <text>`: Send message to current room.
 
-**Example Test Scenario**:
-1. Start the chat server:
-
-In the root of the project (inside the assign2 directory):
-
-**Windows version**
-```cmd
-run_server.bat
-```
-**Linux/Mac version**
-```bash
-./run_server.sh
-```
-
-- Expected: Server starts and listens on port 12345.
-
-2. Open a terminal and run the first client (user: pombo):
-
-In the root of the project (inside the assign2 directory):
-
-Windows version
-```cmd
-run_client.bat
-```
-**Linux/Mac version**
-```bash
-./run_client.sh
-```
-
-- Expected: Authenticates as "pombo" and shows `AUTH_SUCCESS <token>`.
-- Send: `LIST_ROOMS`
-  - Expected: `ROOMS ` (empty initially).
-- Send: `CREATE_ROOM testroom`
-  - Expected: `CREATED testroom`.
-- Send: `JOIN_ROOM testroom`
-  - Expected: `JOINED testroom` and `[pombo enters the room]`.
-- Send: `SEND_MESSAGE Hello`
-  - Expected: `pombo: Hello`.
-
-3. Open another terminal so we can authenticate as "gueno" by running:
-
-**Windows version**
-```cmd
-run_client.bat
-```
-**Linux/Mac version**
-```bash
-./run_client.sh
-```
-
-- Expected: Authenticates as "gueno" and shows `AUTH_SUCCESS <token>`.
-- Send: `LIST_ROOMS`
-  - Expected: `ROOMS testroom`.
-- Send: `JOIN_ROOM testroom`
-  - Expected: `JOINED testroom` and `[gueno enters the room]` (both clients see this).
-- Send: `SEND_MESSAGE Hi pombo`
-  - Expected: Both clients see `gueno: Hi pombo`.
-
-4. Test multi-user interaction:
-- From the first client, send: `SEND_MESSAGE Hi gueno`
-  - Expected: Both clients see `pombo: Hi gueno`.
-- From the first client, send: `JOIN_ROOM anotherroom`
-  - Expected: `JOINED anotherroom`, `[pombo enters the room]` in "anotherroom", and `[pombo leaves the room]` in "testroom" (second client sees the leave message).
-
-5. Test error cases:
-- From the second client, send: `JOIN_ROOM nonexistent`
-  - Expected: `ERROR Room does not exist`.
-- Send: `SEND_MESSAGE Test` without joining a room:
-  - Expected: `ERROR Not in a room`.
+## Example Usage
+1. Start server:
+   ```bash
+   ./run_server.sh
+   ```
+2. Start client 1:
+   ```bash
+   ./run_client.sh
+   ```
+   - Enter: `login`, `pombo`, `password123`
+   - Send: `CREATE_ROOM testroom`, `JOIN_ROOM testroom`, `SEND_MESSAGE Hello`
+   - Output: `JOINED testroom`, `[pombo entrou na sala]`, `pombo: Hello`
+3. Start client 2:
+   ```bash
+   ./run_client.sh
+   ```
+   - Enter: `login`, `gueno`, `securepass`
+   - Send: `LIST_ROOMS`, `JOIN_ROOM testroom`, `SEND_MESSAGE Hi pombo`
+   - Output: `ROOMS testroom`, `JOINED testroom`, `[gueno entrou na sala]`, `gueno: Hi pombo`
+4. Client 1: Send `LEAVE_ROOM`
+   - Output: `LEFT_ROOM`, client 2 sees `[pombo saiu da sala]`
 
 ## Testing Fault Tolerance
+1. Start server and client 1 (`pombo`):
+   ```bash
+   ./run_server.sh
+   ./run_client.sh
+   ```
+   - Log in: `pombo`, `password123`
+   - Send: `CREATE_ROOM testroom`, `JOIN_ROOM testroom`, `SEND_MESSAGE Olá`
+2. Start client 2 (`gueno`):
+   ```bash
+   ./run_client.sh
+   ```
+   - Log in: `gueno`, `securepass`
+   - Send: `JOIN_ROOM testroom`, `SEND_MESSAGE Hi pombo`
+3. Disconnect client 1: Press `Ctrl+C`.
+4. Restart client 1:
+   ```bash
+   ./run_client.sh
+   ```
+   - Enter: `pombo` (token auto-loaded)
+   - Send: `SEND_MESSAGE Olá de novo`
+   - Expected: Resumes session, both see `[pombo voltou à sala]`, `pombo: Olá de novo`
+5. Test invalid token:
+   - Delete `tokens/pombo.txt`
+   - Restart client 1, log in again: Forces new authentication.
 
-This section demonstrates the fault tolerance feature, including authentication, room creation, disconnection, reconnection with a valid token, and handling of invalid tokens.
-
-1. **Compile the Project**
-   - In Terminal 1:
-
-   cd ~/Gitlab/g12/assign2/src
-  javac -cp "../lib/json.jar" -d ../bin ChatClient.java ClientHandler.java ChatServer.java PasswordHasher.java Room.java Session.java UserDatabase.java
-
-
-2. **Start the Server**
-- In Terminal 1:
-
-cd ~/Gitlab/g12/assign2/bin
-java -cp ".:../lib/json.jar" ChatServer 12345
-
-
-3. **Run Client 1 ("pombo")**
-- In Terminal 2:
-
-cd ~/Gitlab/g12/assign2/bin
-java -cp ".:../lib/json.jar" ChatClient
-
-- Enter:
-pombo
-password123
-CREATE_ROOM testroom
-JOIN_ROOM testroom
-SEND_MESSAGE Olá, estou aqui!
-
-
-4. **Run Client 2 ("gueno")**
-- In Terminal 3:
-
-cd ~/Gitlab/g12/assign2/bin
-java -cp ".:../lib/json.jar" ChatClient
-
-- Enter:
-gueno
-securepass
-JOIN_ROOM testroom
-SEND_MESSAGE Olá, pombo!
-
-
-5. **Test Disconnection**
-
-- In Terminal 2, press `Ctrl+C` to disconnect "pombo".
-
-6. **Test Reconnection with Valid Token**
-- Edit `src/ChatClient.java` to set the token from step 3 (e.g., `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`):
-
-private static String token = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
-
-- In Terminal 2:
-
-cd ~/Gitlab/g12/assign2/src
-javac -cp "../lib/json.jar" -d ../bin ChatClient.java
-cd ~/Gitlab/g12/assign2/bin
-java -cp ".:../lib/json.jar" ChatClient
-
-- Enter:
-
-SEND_MESSAGE Olá de novo!
-
-
-7. **Test Invalid Token**
-- Edit `src/ChatClient.java` to set an invalid token:
-
-
-private static String token = "invalido";
-
-- In Terminal 2:
-
-cd ~/Gitlab/g12/assign2/src
-javac -cp "../lib/json.jar" -d ../bin ChatClient.java
-cd ~/Gitlab/g12/assign2/bin
-java -cp ".:../lib/json.jar" ChatClient
-
-- Enter:
-
-pombo
-password123
-JOIN_ROOM testroom
-SEND_MESSAGE Olá, voltei!
-
-
-8. **Stop the Server**
-
-- In Terminal 1, press `Ctrl+C` to stop the server.
-
+## Notes
+- Tokens expire after 30 minutes (we might change that in the future to support longer times).
+- AI rooms require Ollama running on Docker. 
