@@ -7,12 +7,19 @@ import java.security.cert.X509Certificate;
 
 public class ChatClient {
     private static String token = null;
+    private static String lastUsername = null; 
     private static final int MAX_RECONNECT_ATTEMPTS = 3;
     private static final int RECONNECT_DELAY_MS = 2000;
+    private static final String TOKEN_DIR = "tokens";
 
     public static void main(String[] args) {
         String hostname = "localhost";
         int port = 12345;
+
+        File tokenDir = new File(TOKEN_DIR);
+        if (!tokenDir.exists()) {
+            tokenDir.mkdirs();
+        }
 
         try (BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in))) {
             while (true) {
@@ -37,120 +44,167 @@ public class ChatClient {
                          PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
                          BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
 
-                        if (token != null) {
+                        // Only try reconnection if we have both token and username from previous session in THIS client instance
+                        if (token != null && lastUsername != null) {
                             int attempts = 0;
                             boolean reconnected = false;
                             while (attempts < MAX_RECONNECT_ATTEMPTS && !reconnected) {
                                 attempts++;
-                                System.out.println("Tentativa de reconexão " + attempts + " de " + MAX_RECONNECT_ATTEMPTS + "...");
+                                System.out.println("Reconnection attempt " + attempts + " of " + MAX_RECONNECT_ATTEMPTS + "...");
                                 out.println("RECONNECT " + token);
                                 String response = in.readLine();
                                 if (response != null) {
                                     if (response.equals("RECONNECT_SUCCESS")) {
                                         reconnected = true;
-                                        System.out.println("Reconexão bem-sucedida!");
+                                        System.out.println("Reconnection successful!");
                                     } else if (response.startsWith("ERROR")) {
-                                        System.out.println("Erro do servidor: " + response);
-                                        if (response.contains("Token expired")) {
-                                            System.out.println("Token expirou. Por favor, autentique-se novamente.");
+                                        System.out.println("Server error: " + response);
+                                        if (response.contains("Token expired") || response.contains("Invalid token")) {
+                                            System.out.println("Invalid or expired token. Please authenticate again.");
+                                            clearToken(lastUsername); // Clear expired token
                                             token = null;
-                                            break; // Sai do loop, pq o token expirou
-                                        } else if (response.contains("Invalid token")) {
-                                            System.out.println("Token inválido. Por favor, autentique-se novamente.");
-                                            token = null;
-                                            break;
+                                            lastUsername = null; // Reset username
+                                            break; // Exit loop, invalid or expired token
                                         }
                                     } else {
-                                        System.out.println("Resposta inesperada: " + response);
+                                        System.out.println("Unexpected response: " + response);
                                     }
                                 } else {
-                                    System.out.println("Servidor não respondeu.");
+                                    System.out.println("Server did not respond.");
                                 }
                                 if (!reconnected && attempts < MAX_RECONNECT_ATTEMPTS) {
                                     try {
                                         Thread.sleep(RECONNECT_DELAY_MS);
                                     } catch (InterruptedException e) {
                                         Thread.currentThread().interrupt();
-                                        System.err.println("Thread interrompida durante sleep: " + e.getMessage());
+                                        System.err.println("Thread interrupted during sleep: " + e.getMessage());
                                     }
                                 }
                             }
 
                             if (reconnected) {
-                                // Reconexão bem-sucedida
                                 handleMessages(stdIn, in, out);
                                 continue;
                             } else {
-                                System.out.println("Todas as tentativas de reconexão falharam. Por favor, autentique-se novamente.");
+                                System.out.println("All reconnection attempts failed. Please authenticate again.");
+                                clearToken(lastUsername); // Clear token after failure
                                 token = null;
+                                lastUsername = null; // Reset username
                             }
                         }
 
-                        // Autenticação inicial se token for null
+                        // Initial authentication if token is null OR this is a fresh client instance
                         if (token == null) {
-                            System.out.println("Digite 'login' para autenticar ou 'registar' para criar conta:");
+                            System.out.println("Type 'login' to authenticate or 'register' to create account:");
                             String choice = stdIn.readLine();
-                            if ("registar".equalsIgnoreCase(choice)) {
-                                System.out.println("Digite o username:");
-                                String username = stdIn.readLine();
-                                System.out.println("Digite a password:");
+                            String username = null;
+                            if ("register".equalsIgnoreCase(choice)) {
+                                System.out.println("Enter username:");
+                                username = stdIn.readLine();
+                                System.out.println("Enter password:");
                                 String password = stdIn.readLine();
                                 out.println("REGISTER " + username + " " + password);
                                 String response = in.readLine();
                                 if (response != null && "REGISTER_SUCCESS".equals(response)) {
-                                    System.out.println("Registo bem-sucedido! Faça login agora.");
+                                    System.out.println("Registration successful! Please login now.");
                                     continue;
                                 } else {
-                                    System.out.println("Erro no registo: " + (response != null ? response : "Servidor não respondeu"));
+                                    System.out.println("Registration error: " + (response != null ? response : "Server did not respond"));
                                     continue;
                                 }
                             }
-                            System.out.println("Digite o username:");
-                            String username = stdIn.readLine();
-                            System.out.println("Digite a password:");
+                            
+                            // Handle login
+                            System.out.println("Enter username:");
+                            username = stdIn.readLine();
+                            lastUsername = username; // Store username
+                            
+                            // Try to load existing token for this user only if this client instance doesn't have one
+                            // This allows resuming sessions but prevents cross-client token sharing
+                            String existingToken = loadToken(username);
+                            if (existingToken != null) {
+                                System.out.println("Found existing token for " + username + ". Attempting to use it...");
+                                token = existingToken;
+                                continue; 
+                            }
+                            
+                            System.out.println("Enter password:");
                             String password = stdIn.readLine();
 
                             out.println("AUTH " + username + " " + password);
                             String response = in.readLine();
                             System.out.println("Server response: " + (response != null ? response : "null"));
                             if (response == null) {
-                                System.out.println("Erro: Servidor não respondeu. Tente novamente.");
+                                System.out.println("Error: Server did not respond. Try again.");
                                 continue;
                             }
                             if (response.startsWith("AUTH_SUCCESS")) {
                                 token = response.split(" ")[1];
-                                System.out.println("Autenticação bem-sucedida. A obter lista de salas...");
+                                System.out.println("Authentication successful. Token saved for " + username);
+                                saveToken(username, token);
                                 out.println("LIST_ROOMS"); 
                                 String roomsResponse = in.readLine(); 
                                 if (roomsResponse != null && roomsResponse.startsWith("ROOMS")) {
                                     String roomsList = roomsResponse.substring(6); 
-                                    System.out.println("Salas disponíveis: " + roomsList);
+                                    System.out.println("Available rooms: " + roomsList);
                                 } else {
-                                    System.out.println("Erro ao obter lista de salas.");
+                                    System.out.println("Error getting room list.");
                                 }
                                 handleMessages(stdIn, in, out); 
                             } else {
-                                System.out.println("Autenticação falhou. Tente novamente.");
+                                System.out.println("Authentication failed. Try again.");
                                 continue;
                             }
                         }
 
                     }
                 } catch (IOException e) {
-                    System.err.println("Erro de I/O, tentando reconectar em 2 segundos: " + e.getMessage());
+                    System.err.println("I/O error, attempting reconnect in 2 seconds: " + e.getMessage());
                     try {
                         Thread.sleep(2000);
                     } catch (InterruptedException ie) {
                         Thread.currentThread().interrupt();
                     }
                 } catch (Exception e) {
-                    System.err.println("Erro de SSL: " + e.getMessage());
+                    System.err.println("SSL error: " + e.getMessage());
                 }
             }
         } catch (IOException e) {
-            System.err.println("Erro fatal ao ler input: " + e.getMessage());
+            System.err.println("Fatal error reading input: " + e.getMessage());
         } catch (Exception e) {
-            System.err.println("Erro inesperado: " + e.getMessage());
+            System.err.println("Unexpected error: " + e.getMessage());
+        }
+    }
+
+    private static void saveToken(String username, String token) {
+        String filePath = TOKEN_DIR + "/" + username + ".txt";
+        try (FileWriter fw = new FileWriter(filePath)) {
+            fw.write(token);
+        } catch (IOException e) {
+            System.err.println("Error saving token for " + username + ": " + e.getMessage());
+        }
+    }
+
+    private static String loadToken(String username) {
+        String filePath = TOKEN_DIR + "/" + username + ".txt";
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            return br.readLine();
+        } catch (IOException e) {
+            System.out.println("No token found for " + username);
+            return null;
+        }
+    }
+
+    private static void clearToken(String username) {
+        if (username == null) return; // Avoid null pointer
+        String filePath = TOKEN_DIR + "/" + username + ".txt";
+        File tokenFile = new File(filePath);
+        if (tokenFile.exists()) {
+            try {
+                tokenFile.delete();
+            } catch (SecurityException e) {
+                System.err.println("Error deleting token for " + username + ": " + e.getMessage());
+            }
         }
     }
 
@@ -162,9 +216,9 @@ public class ChatClient {
                     System.out.println(serverMessage);
                 }
             } catch (IOException e) {
-                System.err.println("Conexão perdida: " + e.getMessage());
+                System.err.println("Connection lost: " + e.getMessage());
             } catch (Exception e) {
-                System.err.println("Erro ao ler mensagens do servidor: " + e.getMessage());
+                System.err.println("Error reading messages from server: " + e.getMessage());
             }
         });
         reader.start();
