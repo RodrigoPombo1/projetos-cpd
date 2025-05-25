@@ -1,5 +1,5 @@
 public class Message {
-    public enum Role { USER, ASSISTANT }
+    public enum Role { USER, ASSISTANT, SYSTEM }
     public final Role role;
     public final String content;
 

@@ -61,10 +61,8 @@ public class ClientHandler implements Runnable {
             out.println("ERROR Invalid command format");
             return;
         }
-        Room room;
-        String roomName;
         switch (parts[0].toUpperCase()) {
-            case "RECONNECT":
+            case "RECONNECT": {
                 if (parts.length != 2) {
                     break;
                 }
@@ -75,7 +73,6 @@ public class ClientHandler implements Runnable {
                     System.out.println("Invalid token: " + token);
                     break;
                 }
-                // Verificar se o token expirou
                 long currentTime = System.currentTimeMillis();
                 if (currentTime - existingSession.getCreatedAt() > ChatServer.TOKEN_EXPIRATION_MS) {
                     out.println("ERROR Token expired");
@@ -88,7 +85,7 @@ public class ClientHandler implements Runnable {
                     out.println("NOT_IN_ROOM");
                     break;
                 }
-                room = server.getRoom(session.getCurrentRoom());
+                Room room = server.getRoom(session.getCurrentRoom());
                 if (room == null) {
                     out.println("ERROR Room does not exist");
                     break;
@@ -97,7 +94,8 @@ public class ClientHandler implements Runnable {
                 room.addListener(this);
                 room.broadcast("[" + session.getUsername() + " voltou à sala]");
                 break;
-            case "REGISTER":
+            }
+            case "REGISTER": {
                 if (parts.length != 2) {
                     out.println("ERROR Invalid REGISTER format");
                     break;
@@ -119,7 +117,8 @@ public class ClientHandler implements Runnable {
                     System.out.println("Registration error: " + e.getMessage()); // Log
                 }
                 break;
-            case "AUTH":
+            }
+            case "AUTH": {
                 if (parts.length != 2) {
                     out.println("ERROR Invalid AUTH format");
                     break;
@@ -131,7 +130,8 @@ public class ClientHandler implements Runnable {
                 }
                 handleAuthentication(authParts[0], authParts[1]);
                 break;
-            case "LIST_ROOMS":
+            }
+            case "LIST_ROOMS": {
                 if (session == null) {
                     out.println("ERROR Not authenticated: session == null");
                     break;
@@ -139,13 +139,14 @@ public class ClientHandler implements Runnable {
                 List<String> roomNames = server.listRooms();
                 out.println("ROOMS " + String.join(",", roomNames));
                 break;
-            case "JOIN_ROOM":
+            }
+            case "JOIN_ROOM": {
                 if (session == null || parts.length != 2) {
                     out.println("ERROR Invalid JOIN_ROOM command");
                     break;
                 }
-                roomName = parts[1];
-                room = server.getRoom(roomName);
+                String roomName = parts[1];
+                Room room = server.getRoom(roomName);
                 if (room == null) {
                     out.println("ERROR Room does not exist");
                     break;
@@ -164,28 +165,41 @@ public class ClientHandler implements Runnable {
                 }
                 out.println("AI has started");
                 break;
-            case "CREATE_ROOM":
+            }
+            case "CREATE_ROOM": {
                 if (session == null || parts.length != 2) {
                     out.println("ERROR Invalid CREATE_ROOM command");
                     break;
                 }
-                roomName = parts[1];
+                String roomName = parts[1];
                 if (server.getRoom(roomName) != null) {
                     out.println("ERROR Room already exists");
                     break;
                 }
-                boolean isAi = (roomName.length() >= 2) && roomName.regionMatches(true, 0, "AI", 0, 2);
-                if (isAi) {
-                    AiRoom aiRoom = new AiRoom(roomName, server.getOllamaClient());
-                    server.addRoom(roomName, aiRoom);
-                    out.println("CREATING AI ROOM: " + roomName);
-                } else {
-                    server.addRoom(roomName, new Room(roomName));
-                }
+                server.addRoom(roomName, new Room(roomName));
                 session.setCurrentRoom(roomName);
                 out.println("CREATED " + roomName);
                 break;
-            case "SEND_MESSAGE":
+            }
+            case "CREATE_AI_ROOM": {
+                if (session == null || parts.length != 2) {
+                    out.println("ERROR Invalid CREATE_AI_ROOM command");
+                    break;
+                }
+                String[] aiParts = parts[1].split(" ", 2);
+                String roomName = aiParts[0];
+                String prompt = aiParts.length == 2 ? aiParts[1] : null;
+                if (server.getRoom(roomName) != null) {
+                    out.println("ERROR Room already exists");
+                    break;
+                }
+                AiRoom aiRoom = prompt != null ? new AiRoom(roomName, server.getOllamaClient(), prompt) : new AiRoom(roomName, server.getOllamaClient());
+                server.addRoom(roomName, aiRoom);
+                session.setCurrentRoom(roomName);
+                out.println("CREATED_AI " + roomName);
+                break;
+            }
+            case "SEND_MESSAGE": {
                 if (session == null || parts.length != 2) {
                     out.println("ERROR Invalid SEND_MESSAGE command");
                     break;
@@ -195,9 +209,9 @@ public class ClientHandler implements Runnable {
                     out.println("ERROR Not in a room");
                     break;
                 }
-                room = server.getRoom(currentRoomName);
+                Room room = server.getRoom(currentRoomName);
                 if (room == null) {
-                    out.println("ERROR Message was sent from  a room that does not exist");
+                    out.println("ERROR Message was sent from a room that does not exist");
                     break;
                 }
                 if (room instanceof AiRoom aiRoom) {
@@ -208,9 +222,11 @@ public class ClientHandler implements Runnable {
                     room.broadcast(message);
                 }
                 break;
-            default:
+            }
+            default: {
                 out.println("ERROR Unknown command");
                 break;
+            }
         }
     }
 

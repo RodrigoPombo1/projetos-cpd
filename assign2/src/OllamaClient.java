@@ -50,7 +50,11 @@ public class OllamaClient {
         JSONArray messages = new JSONArray();
         for (Message m : history) {
             JSONObject node = new JSONObject();
-            node.put("role", m.role == Message.Role.USER ? "user" : "assistant");
+            node.put("role", switch (m.role) {
+                case USER -> "user";
+                case ASSISTANT -> "assistant";
+                case SYSTEM -> "system";
+            });
             node.put("content", m.content);
             messages.put(node);
         }

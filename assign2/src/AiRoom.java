@@ -8,9 +8,14 @@ public class AiRoom extends Room {
     private final Lock historyLock = new ReentrantLock();
     private final OllamaClient ollama;
 
-    public AiRoom(String name, OllamaClient ollama) {
+    public AiRoom(String name, OllamaClient ollama, String prompt) {
         super(name);
         this.ollama = ollama;
+        history.add(new Message(Message.Role.SYSTEM, prompt));
+    }
+
+    public AiRoom(String name, OllamaClient ollama) {
+        this(name, ollama, "You are a helpful AI assistant."); 
     }
 
     public void onUserMessage(String username, String content) {
